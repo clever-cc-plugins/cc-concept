@@ -20,15 +20,16 @@ Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay p
 
 Read the `## Context files` table in `CLAUDE.md`. Match the following needs against the **Summary** column semantically:
 
-- **Organization background** — business, market position, target offer, and the conversion goal(s): what the site wants visitors to do
+- **Organization background** — what the organization does and offers, market position, and the conversion goal(s): what the site wants visitors to do
 - **Target audience** — personas, customer segments, positioning
-- **Earlier SEO research** — an existing `seo-research.md` (clusters, conversion targets, term decisions, markets). If `-N` siblings of it exist (e.g. `seo-research-2.md`), ask now which one is current, per `../_shared/skill-contract.md` → Living context files, and load that one.
+- **Earlier SEO research** — an existing `seo-research.md` (clusters, conversion targets, term decisions, markets). Also check the filesystem for `context/seo-research*.md`, since siblings may be unregistered. If `-N` siblings exist (e.g. `seo-research-2.md`), ask now which one is current, per `../_shared/skill-contract.md` → Living context files, and load that one.
 
 Note silently if present; never ask. If `positioning` output is registered, prefer its Summary over organization background.
 
 **Tooling.** This skill uses these capabilities: Keyword data, SERP analysis, Domain metrics. Detect them per `../_shared/seo-tooling.md` → Detection, which also covers asking when two tools overlap and announcing gaps once.
 
 - **Keyword data available:** proceed to the tool-assisted workflow (Step 4a). Missing SERP analysis or Domain metrics degrade only their own parts, as Detection describes.
+- **No Keyword data, but SERP analysis or Domain metrics available:** gather keywords with the fallback workflow (Step 4b); the connected capabilities still do their own parts (intent check, domain calibration). The Detection gap announcement names Keyword data as missing.
 - **No capability available:** state once: "No SEO tool with keyword data is connected this session — continuing with interview-based topic gathering." Then use the fallback workflow (Step 4b). This is the skill's designed degrade path, not a failure. It is the only tooling message in this case: it replaces the gap announcement from Detection.
 
 ## Step 2: Briefing check — gated needs
@@ -41,7 +42,7 @@ Establish the scope. Ask only what Step 1 and earlier learnings don't already an
 
 - **Mode** — topic clusters (default), or term-variant comparison when the request is about which of two or more variants people search for (go to Step 4c after Step 3b).
 - **Markets** — which language and country combinations the site serves, whether each is an acquisition channel, and the host or path prefix that serves each (per `../_shared/seo-tooling.md` → Markets).
-- **Seeds** — tool-assisted: "What is your core topic or primary seed keyword(s)?" Fallback: "Briefly: what does your business do, and what core questions or pain points do your customers ask about most?" Term-variant mode: the variants to compare.
+- **Seeds** — tool-assisted: "What is your core topic or primary seed keyword(s)?" Fallback: "Briefly: what does your organization do, and what questions or problems do the people you serve ask about most?" Term-variant mode: the variants to compare.
 - **Conversion goal(s)** — if organization background doesn't name them: "What should visitors do on the site — buy, donate, sign up, apply, get in touch, something else?"
 
 ## Step 3b: Calibrate against the site
@@ -73,7 +74,7 @@ Proceed to Step 5 with the cluster table and the conversion-target table.
 
 ## Step 4b: Generate — Fallback Workflow (No Tool)
 
-If no tool delivers keyword data, run this three-track manual workflow. Based on `docs/research/seo-research.md` §3 (No-Tool Fallback Workflow). Every volume or difficulty judgment from this workflow is marked `estimate`, and every conversion target's intent verdict is `unverified`, with the manual check from Track B step 5 as the hint for checking it.
+If no tool delivers keyword data, run this three-track manual workflow. Based on `docs/research/seo-research.md` §3 (No-Tool Fallback Workflow). Every volume or difficulty judgment from this workflow is marked `estimate`, and every conversion target's intent verdict is `unverified` unless SERP analysis is connected, in which case run the intent check per `../_shared/seo-tooling.md` → Conversion goal and intent check. Without it, the manual check from Track B step 5 is the hint for checking a target by hand.
 
 ### Track A — Competitor-Content Keyword Inference
 
@@ -128,7 +129,7 @@ If no tool delivers keyword data, run this three-track manual workflow. Based on
 
 11. **Cluster by shared intent:** Group terms that would naturally be answered by the same page or series of related pages. A coherent cluster has shared semantic meaning and search intent, 6–12 supporting keywords per pillar, and coverage across funnel stages.
 
-12. **Conversion targets:** Mark the terms meant to bring visitors who take a conversion goal's action, each with the goal it serves and the verdict `unverified`.
+12. **Conversion targets:** Mark the terms meant to bring visitors who take a conversion goal's action, each with the goal it serves and an intent verdict as described at the top of this step.
 
 Proceed to Step 5 with the fallback cluster table and the conversion-target table.
 
@@ -175,7 +176,7 @@ If a cluster is incoherent or off-strategy, remove it or split it.
 
 ## Step 6: Delimited output
 
-Present the output in a single delimited block. Leave out sections the run didn't produce (e.g. a term-variant-only run shows only the sources header and Term decisions).
+Present the output in a single delimited block. Leave out sections the run didn't produce (e.g. a term-variant-only run shows the sources header, then the evidence tables and the recommendation from Step 4c instead of the cluster and conversion-target tables; Term decisions appear only once the user has decided).
 
 ```
 ─────────────────────────────────────────────────────────────────
@@ -207,7 +208,11 @@ Present the output in a single delimited block. Leave out sections the run didn'
 
 ## Step 7: Register output and log learnings
 
-Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions. If only Step 4c ran and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
+Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions. In term-variant mode, write only decided terms; if no term was decided this session, write nothing. If only Step 4c ran, a term was decided and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
+
+**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted.
+
+**Which file.** If Step 1 found siblings and the user picked one as current, write to that file instead of `context/seo-research.md`. Then offer to re-point the Context-files row to it and to retire the rows of the other files, so downstream skills load the current one.
 
 Confirm the file was written. If the `## Context files` table in `CLAUDE.md` has no row for it yet, add one; never add a second row. Use this format:
 

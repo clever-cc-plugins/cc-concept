@@ -19,8 +19,8 @@ Each SEO skill declares which capabilities it uses. `seo-research` uses Keyword 
 
 1. **Find candidates.** Look through the tools available in the session, including deferred tools that show only a name. Match candidates by name (e.g. `keyword`, `serp`, `domain`, `rank`).
 2. **Confirm.** Load a candidate's schema (for deferred tools, via the tool-search mechanism) and confirm from its description and parameters that it delivers the capability. A name alone is not enough.
-3. **Build the capability map** (capability → tool) for the declared capabilities only.
-4. **Resolve overlaps.** If two tools deliver the same capability, ask once which one to use for it, and store the answer as a learning. Don't ask again for capabilities that only one tool delivers.
+3. **Build the capability map** (capability → provider) for the declared capabilities only. A provider is one MCP server or product; it may serve a capability through several functions (e.g. one for ideas from a seed, one for looking up a given keyword list). In this file, "tool" means a provider.
+4. **Resolve overlaps.** If two providers deliver the same capability, ask once which one to use for it (skip the question when a recalled learning already records the choice), and store the answer as a learning. Several functions of one provider are never an overlap.
 5. **Announce gaps once.** If any declared capability is missing, say so in one message that names each gap and what it means for the output, e.g. "No SERP tool connected: the intent of conversion targets will be marked `unverified`." Never mention capabilities the skill doesn't declare. When every declared capability is present, say nothing about tooling.
 
 If no tool delivers any declared capability, the skill runs its interview-based fallback; this is a designed path, not a failure.
@@ -29,9 +29,9 @@ If no tool delivers any declared capability, the skill runs its interview-based 
 
 Difficulty only means something relative to the site that wants to rank. With Domain metrics available, fetch per site (see Markets): authority score, organic traffic estimate, number of ranking keywords, and the keywords the site already ranks in the top 10 for.
 
-**Same scale.** Difficulty scales differ by tool, so the baseline and the candidate keywords must come from the same tool. Run the baseline's top-10 keywords through the Keyword data tool to get their difficulty on its scale. If that isn't possible (e.g. the tool can't look up a given list of keywords), mark every realism tier `estimate`. Never compare difficulty values from different tools.
+**Same scale.** Difficulty scales differ by tool, so the baseline and the candidate keywords must come from the same tool. When the same provider delivers Keyword data and Domain metrics, its difficulty values already share one scale: no re-scoring needed. Otherwise, re-score the baseline with the Keyword data tool: take the site's top-10 keywords, exclude brand terms, keep the 30 with the most estimated traffic, and look up their difficulty in the candidates' market. If re-scoring isn't possible (e.g. the tool can't look up a given list of keywords), don't compute _B_: use the fallback below, and use the authority score to choose new, established or strong instead of asking when the domain tool provides one. Never compare difficulty values from different tools.
 
-**Realism tiers.** Let _B_ be the highest difficulty among the site's top-10 keywords on the Keyword data tool's scale (0–100):
+**Realism tiers.** Let _B_ be the highest difficulty among the (re-scored) baseline keywords on the Keyword data tool's scale (0–100):
 
 - `realistic` — difficulty ≤ _B_
 - `long-term` — difficulty > _B_ and ≤ _B_ + 15
@@ -68,4 +68,4 @@ Every number must show where it came from.
 
 - **Source per table.** Every data table states the tool, the market and the retrieval date (YYYY-MM-DD) in its header when they're uniform, or per row when they're mixed.
 - **Missing is not zero.** Use exactly one of: `0` (the tool returned zero), `no data` (the tool returned nothing for this keyword), `not checked` (no query was made).
-- **Estimates are labeled.** Values from the interview-based fallback, from generic thresholds, or from mixed scales are marked `estimate`.
+- **Estimates are labeled.** Values from the interview-based fallback or from generic thresholds are marked `estimate`.

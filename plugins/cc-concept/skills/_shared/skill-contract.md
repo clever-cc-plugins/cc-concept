@@ -30,7 +30,7 @@ what it gates on, what it generates, and where it writes.
 Some context files are refreshed over time instead of being written once. A skill can opt in by naming this section in its Step 7; skills that don't name it keep the default rule of never overwriting and writing to a `-N` sibling (`-2`, `-3`, ...) instead.
 
 - **Front matter.** The file starts with front matter carrying `updated: YYYY-MM-DD`, set to the date of the latest write.
-- **Update in place.** If the file already exists, read it first. Rewrite the body as the current state, so the top of the file is always the current truth, and append one entry to a `## Change log` section at the end: the date, what changed, and why.
+- **Update in place.** If the file already exists, read it first. Rewrite the body as the current state, so the top of the file is always the current truth; parts this run didn't touch carry over unchanged. Then append one entry to a `## Change log` section at the end: the date, what changed, and why.
 - **Show before writing.** Before writing, show the user a short summary of what changes (added, changed and removed items, as the skill defines them) and get a yes.
 - **Siblings only for a separate scope.** Ask before creating a sibling file. A sibling is only for a genuinely separate scope, such as a different site or project, never for a refresh of the same one.
 - **Files written before this rule.** If the file has no `updated:` field, add it on the first update. If old `-N` siblings exist, list them and ask which one is current; update that one and don't merge the others automatically.

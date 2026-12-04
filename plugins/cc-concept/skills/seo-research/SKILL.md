@@ -22,14 +22,14 @@ Read the `## Context files` table in `CLAUDE.md`. Match the following needs agai
 
 - **Organization background** — business, market position, target offer, and the conversion goal(s): what the site wants visitors to do
 - **Target audience** — personas, customer segments, positioning
-- **Earlier SEO research** — an existing `seo-research.md` (clusters, conversion targets, term decisions, markets)
+- **Earlier SEO research** — an existing `seo-research.md` (clusters, conversion targets, term decisions, markets). If `-N` siblings of it exist (e.g. `seo-research-2.md`), ask now which one is current, per `../_shared/skill-contract.md` → Living context files, and load that one.
 
 Note silently if present; never ask. If `positioning` output is registered, prefer its Summary over organization background.
 
 **Tooling.** This skill uses these capabilities: Keyword data, SERP analysis, Domain metrics. Detect them per `../_shared/seo-tooling.md` → Detection, which also covers asking when two tools overlap and announcing gaps once.
 
 - **Keyword data available:** proceed to the tool-assisted workflow (Step 4a). Missing SERP analysis or Domain metrics degrade only their own parts, as Detection describes.
-- **No capability available:** state once: "No SEO tool with keyword data is connected this session — continuing with interview-based topic gathering." Then use the fallback workflow (Step 4b). This is the skill's designed degrade path, not a failure.
+- **No capability available:** state once: "No SEO tool with keyword data is connected this session — continuing with interview-based topic gathering." Then use the fallback workflow (Step 4b). This is the skill's designed degrade path, not a failure. It is the only tooling message in this case: it replaces the gap announcement from Detection.
 
 ## Step 2: Briefing check — gated needs
 

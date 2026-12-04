@@ -26,9 +26,7 @@ the **Summary** column semantically — never against a label or filename:
 - **Business goals/KPIs** — business objectives, targets, success metrics, growth stage
 - **Target audience** — positioning, audience profile, customer segments, buyer personas, organization background (prefer a `positioning` output file if registered)
 
-Note silently if present, never ask about: brand voice, existing content inventory, competitive
-landscape, and a prior strategy performance review (`strategy-performance-review` output) if
-registered — factor validated/invalidated pillar bets into the strategy.
+Note silently if present, never ask about: brand voice, existing content inventory, competitive landscape, SEO research (`seo-research` output: keyword-validated topic clusters, search volume, conversion targets, term decisions), and a prior strategy performance review (`strategy-performance-review` output) if registered — factor validated/invalidated pillar bets into the strategy. If SEO research is loaded, build each pillar's topic clusters from its keyword-validated topic clusters where they fit the pillar, prefer clusters marked `realistic`, and use its term decisions for naming.
 
 ## Step 2: Gating — Three-State Model
 

@@ -28,7 +28,7 @@ strategic frame, cc-content produces the pieces that execute it.
 | `plugins/cc-concept/skills/learnings-promotion/SKILL.md`         | Skill: Review .claude/learnings.md, promote, keep or retire cc-concept entries by source and relevance                     |
 | `plugins/cc-concept/skills/marketing-advisor/SKILL.md`           | Skill: Open-ended strategic advisor with cross-skill deferral and per-turn save-prompt                                     |
 | `plugins/cc-concept/skills/positioning/SKILL.md`                 | Positioning skill: generates brand positioning from a selected framework; delegates to competitive-research if needed      |
-| `plugins/cc-concept/skills/seo-research/SKILL.md`                | Skill: Build keyword-validated topic clusters using Ubersuggest MCP tools or fallback interview-based research             |
+| `plugins/cc-concept/skills/seo-research/SKILL.md`                | Skill: Build keyword-validated topic clusters with any connected SEO tool or interview fallback; compare keyword variants  |
 | `plugins/cc-concept/skills/strategy-onboarding/SKILL.md`         | Onboarding skill: registers context files and collects gated needs                                                         |
 | `plugins/cc-concept/skills/strategy-orchestrator/SKILL.md`       | Skill: Match a business goal to an engagement type and sequence the right subset/order of cc-concept and cc-content skills |
 | `plugins/cc-concept/skills/strategy-performance-review/SKILL.md` | Skill: Extract concept bets, verdict them against performance data, recommend re-runs                                      |

@@ -1,121 +1,79 @@
 ---
 name: seo-research
 description: >
-  Use this skill to build keyword-validated topic clusters for content planning.
-  Invoke when the user asks to "research keywords", "find SEO topics", "what should
-  we write about" backed by search demand, or when editorial-strategy is
-  about to generate pillars without any keyword data loaded. Uses the Ubersuggest
-  MCP tools when connected; falls back to an interview-based topic-gathering workflow
-  when they are not available — never blocks on their absence.
+  Use this skill to build keyword-validated topic clusters for content planning, or to compare keyword variants. Invoke when the user asks to "research keywords", "find SEO topics", "what should we write about" backed by search demand, "which spelling or term do people search for", "compare keyword variants", or when editorial-strategy is about to generate pillars without any keyword data loaded. Uses any connected SEO tool that delivers keyword data, SERP analysis or domain metrics; falls back to an interview-based topic-gathering workflow when none is connected — never blocks on their absence.
 allowed-tools: Read, Write, Edit, Bash
-argument-hint: "[optional: seed topic or list of seed keywords]"
+argument-hint: "[optional: seed topic, seed keywords, or keyword variants to compare]"
 ---
 
 # SEO Research & Topic-Cluster Skill
 
-This skill builds keyword-validated topic clusters, using professional SEO tools when available and gracefully degrading to interview-driven research when they are not. Topic clusters feed `editorial-strategy`'s pillar generation with actual search-demand signals.
+This skill builds keyword-validated topic clusters, using whatever SEO tools are connected and gracefully degrading to interview-driven research when none are. Topic clusters feed `editorial-strategy`'s pillar generation with actual search-demand signals. A second mode compares keyword variants (spellings, abbreviations, competing terms) with an evidence table.
 
-Adapts `../_shared/skill-contract.md`'s 8-step sequence. Step 1 includes MCP detection; Step 4 branches into tool-assisted or fallback workflow per the research in `docs/research/seo-research.md`.
+Adapts `../_shared/skill-contract.md`'s 8-step sequence. Tool detection, domain calibration, markets, conversion goals and provenance follow `../_shared/seo-tooling.md`; this file covers only what is specific to this skill. Step 4 branches into tool-assisted or fallback workflow per the research in `docs/research/seo-research.md`.
 
 ## Step 0: Recall learnings
 
-Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay particular attention to preferred seed topics, rejected frameworks, or discovered keyword patterns.
+Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay particular attention to preferred seed topics, rejected frameworks, discovered keyword patterns, the chosen tool per capability, markets and their acquisition-channel status, and earlier term decisions.
 
 ## Step 1: Load context and detect SEO tooling
 
-Read the `## Context files` table in `CLAUDE.md`. Match the following needs against
-the **Summary** column semantically:
+Read the `## Context files` table in `CLAUDE.md`. Match the following needs against the **Summary** column semantically:
 
-- **Organization background** — business, market position, target offer
+- **Organization background** — business, market position, target offer, and the conversion goal(s): what the site wants visitors to do
 - **Target audience** — personas, customer segments, positioning
+- **Earlier SEO research** — an existing `seo-research.md` (clusters, conversion targets, term decisions, markets)
 
-Note silently if present; never ask. If `positioning` output is registered,
-prefer its Summary over organization background.
+Note silently if present; never ask. If `positioning` output is registered, prefer its Summary over organization background.
 
-### MCP Tool Availability Detection
+**Tooling.** This skill uses these capabilities: Keyword data, SERP analysis, Domain metrics. Detect them per `../_shared/seo-tooling.md` → Detection, which also covers asking when two tools overlap and announcing gaps once.
 
-This skill works best with Ubersuggest MCP tools, but **never blocks on their absence**.
-
-Attempt to detect whether any Ubersuggest-family MCP tool is available in this session
-by checking your current system reminders for tool names matching the pattern
-`*Ubersuggest*keyword_suggestions` or similar (e.g.,
-`mcp__claude_ai_Ubersuggest__keyword_suggestions`). These tool names appear in your
-system reminders if the MCP server is connected.
-
-**If Ubersuggest tools are detected:** Proceed to the tool-assisted workflow
-(Step 4a below). Do not announce detection; proceed silently.
-
-**If Ubersuggest tools are not detected:** State once:
-
-> "SEO tooling isn't connected this session — continuing with interview-based topic gathering"
-
-Then proceed to the fallback workflow (Step 4b below). Do not treat this as a failure
-or block. This is the skill's designed degrade path, same as `blog-article`'s
-fallback when brand voice is unavailable.
+- **Keyword data available:** proceed to the tool-assisted workflow (Step 4a). Missing SERP analysis or Domain metrics degrade only their own parts, as Detection describes.
+- **No capability available:** state once: "No SEO tool with keyword data is connected this session — continuing with interview-based topic gathering." Then use the fallback workflow (Step 4b). This is the skill's designed degrade path, not a failure.
 
 ## Step 2: Briefing check — gated needs
 
-This skill gates on **zero required needs** (like `audience-personas`). Organization background and target audience improve the output but do not block it; the skill works standalone.
-
-If organization background or target audience are already loaded (Step 1), use them
-silently. If neither is present, proceed — the skill will ask one clarifying question
-per workflow (tool-assisted: seed keywords; fallback: core business questions).
+This skill gates on **zero required needs** (like `audience-personas`). Organization background and target audience improve the output but do not block it; the skill works standalone. Use whatever Step 1 loaded silently.
 
 ## Step 3: Calibrate
 
-Ask once to establish the scope:
+Establish the scope. Ask only what Step 1 and earlier learnings don't already answer, and ask it in one message:
 
-- **If tool-assisted:** "What is your core topic or primary seed keyword(s) for this
-  research?" Record the answer.
-- **If fallback:** "Briefly: What does your business do, and what core questions or
-  pain points do your customers ask about most?" Record the answer.
+- **Mode** — topic clusters (default), or term-variant comparison when the request is about which of two or more variants people search for (go to Step 4c after Step 3b).
+- **Markets** — which language and country combinations the site serves, whether each is an acquisition channel, and the host or path prefix that serves each (per `../_shared/seo-tooling.md` → Markets).
+- **Seeds** — tool-assisted: "What is your core topic or primary seed keyword(s)?" Fallback: "Briefly: what does your business do, and what core questions or pain points do your customers ask about most?" Term-variant mode: the variants to compare.
+- **Conversion goal(s)** — if organization background doesn't name them: "What should visitors do on the site — buy, donate, sign up, apply, get in touch, something else?"
+
+## Step 3b: Calibrate against the site
+
+Run domain calibration per `../_shared/seo-tooling.md` → Domain calibration, once per host from Step 3. The result is a realism baseline per host, or the labeled `estimate` fallback when Domain metrics is missing or the baseline is too thin.
 
 ## Step 4a: Generate — Tool-Assisted Workflow
 
-If Ubersuggest (or other keyword tool) MCP tools are available, run this workflow.
+Run this workflow per market that is an acquisition channel. Markets that aren't get no volume research. Based on `docs/research/seo-research.md` §1 (Tool-Assisted Workflow):
 
-Based on `docs/research/seo-research.md` §1 (Tool-Assisted Workflow):
+1. **Seed expansion:** Expand the seed keyword(s) from Step 3 with the Keyword data tool into related keywords, long-tail variations, and question variations, in the market's language and country.
 
-1. **Seed expansion:** Take the seed keyword(s) from Step 3 and use an available
-   Ubersuggest-family tool (e.g., `keyword_suggestions`, `keyword_ideas`) to expand
-   into a comprehensive list of related keywords, long-tail variations, and question
-   variations.
+2. **Data collection:** For each expanded keyword, pull (where available) search volume (and whether it is a country or a global figure), keyword difficulty, SERP features (featured snippets, People Also Ask, video packs, image packs, etc.), and search intent (informational, commercial, or transactional). Record values per `../_shared/seo-tooling.md` → Provenance.
 
-2. **Data collection:** For each expanded keyword, pull (where available):
-   - **Search volume** — estimated monthly searches
-   - **Keyword difficulty (or competition score)** — a 0–100 estimate of ranking
-     competitiveness
-   - **SERP features** — detected featured snippets, People Also Ask boxes, video
-     packs, image packs, etc.
-   - **Search intent** — classify as informational, commercial, or transactional
+3. **Parent-topic clustering:** Use the tool's clustering feature if it has one, or group keywords by SERP similarity: if the same top-ranking pages appear for two keywords, they belong in the same cluster.
 
-3. **Parent-topic clustering:** Use the tool's clustering feature (e.g., Ahrefs'
-   "Parent Topic," Semrush's keyword clusters) or manually group keywords by SERP
-   similarity: if the same top-ranking pages appear for two keywords, they belong in
-   the same cluster.
-
-4. **Content-gap analysis:** If the tool offers it, run a gap analysis against
-   competitor domains (if available) to identify high-opportunity keywords competitors
-   rank for but your business does not.
+4. **Content-gap analysis:** If the tool offers it, run a gap analysis against competitor domains to identify keywords competitors rank for but the site does not.
 
 5. **Prioritization:** Score candidate clusters by:
-   - Aggregate search volume across the cluster (prefer 500+ monthly searches combined)
-   - Average keyword difficulty relative to site authority (new sites: KD <30; mature
-     sites: KD <60)
-   - Strategic relevance to the business (does the topic fit what you sell/stand for?)
+   - Aggregate search volume across the cluster (prefer 500+ monthly searches combined in the market)
+   - Realism tier of the cluster's keywords from Step 3b (`realistic`, `long-term`, `not realistic`)
+   - Strategic relevance to the organization (does the topic fit what it offers and stands for?)
 
-6. **Cluster structure:** For each prioritized cluster, define:
-   - **Pillar topic** — the broad, high-volume keyword at the cluster's center
-   - **Cluster keywords** — 6–12 supporting long-tail variations with distinct intents
-   - **Rationale** — search volume, difficulty, SERP features present, and strategic
-     fit
+6. **Cluster structure:** For each prioritized cluster, define the pillar topic (the broad keyword at the cluster's center), 6–12 cluster keywords (supporting long-tail variations with distinct intents), and a rationale (volume, difficulty, realism, SERP features, strategic fit).
 
-Proceed to Step 5 with the tool-assisted cluster table.
+7. **Conversion targets:** Mark the keywords meant to bring visitors who take a conversion goal's action. Each names the goal it serves and gets an intent verdict per `../_shared/seo-tooling.md` → Conversion goal and intent check (`matches`, `ambiguous`, `mismatch`, or `unverified` without SERP analysis).
+
+Proceed to Step 5 with the cluster table and the conversion-target table.
 
 ## Step 4b: Generate — Fallback Workflow (No Tool)
 
-If Ubersuggest or other keyword tools are not available, run this three-track manual
-workflow. Based on `docs/research/seo-research.md` §3 (No-Tool Fallback Workflow):
+If no tool delivers keyword data, run this three-track manual workflow. Based on `docs/research/seo-research.md` §3 (No-Tool Fallback Workflow). Every volume or difficulty judgment from this workflow is marked `estimate`, and every conversion target's intent verdict is `unverified`, with the manual check from Track B step 5 as the hint for checking it.
 
 ### Track A — Competitor-Content Keyword Inference
 
@@ -166,91 +124,107 @@ workflow. Based on `docs/research/seo-research.md` §3 (No-Tool Fallback Workflo
 
 ### Consolidate and cluster
 
-10. **Merge all three tracks** into one spreadsheet with columns:
-    - Keyword/topic phrase
-    - Inferred intent (informational, commercial, transactional)
-    - Funnel stage (awareness, consideration, decision)
-    - Source(s) of the signal (competitor, PAA, autocomplete, forum, SME)
+10. **Merge all three tracks** into one list with columns: keyword or topic phrase, market, inferred intent (informational, commercial, transactional), funnel stage (awareness, consideration, decision), and source(s) of the signal (competitor, PAA, autocomplete, forum, SME).
 
-11. **Cluster by shared intent:** Group terms that would naturally be answered by the
-    same page or series of related pages. A coherent cluster has:
-    - Shared semantic meaning and search intent
-    - 6–12 supporting keywords per pillar
-    - Coverage across funnel stages (awareness, consideration, decision)
+11. **Cluster by shared intent:** Group terms that would naturally be answered by the same page or series of related pages. A coherent cluster has shared semantic meaning and search intent, 6–12 supporting keywords per pillar, and coverage across funnel stages.
 
-Proceed to Step 5 with the fallback cluster table.
+12. **Conversion targets:** Mark the terms meant to bring visitors who take a conversion goal's action, each with the goal it serves and the verdict `unverified`.
+
+Proceed to Step 5 with the fallback cluster table and the conversion-target table.
+
+## Step 4c: Generate — Term-Variant Comparison
+
+For questions like "which spelling do people search for?" or "local abbreviation or the English term?". Compare two or more variants per market:
+
+1. **Collect evidence per variant and market.** With Keyword data: volume (country or global), difficulty. With SERP analysis: whether the top results mean the same thing for each variant, or whether a variant belongs to a different topic. Without tools: autocomplete, People Also Ask and how competitors and the target audience write it, labeled as qualitative evidence.
+
+2. **Build the evidence table** per market, with provenance per `../_shared/seo-tooling.md` → Provenance (`0`, `no data` and `not checked` stay distinct):
+
+   ```
+   | Variant | Volume | Volume scope | Difficulty | SERP note | Tool | Retrieved |
+   | --- | --- | --- | --- | --- | --- | --- |
+   | [variant] | [number, 0, no data, or not checked] | [country / global] | [value or no data] | [what the results show; same meaning?] | [tool or "qualitative"] | [YYYY-MM-DD] |
+   ```
+
+3. **Recommend, don't decide.** Give a recommendation with its reasoning and a confidence level (high / medium / low), and say what would change it (e.g. brand rules for a market that isn't an acquisition channel). The decision stays with the user.
+
+4. **Record the decision.** Once the user decides, record it under `## Term decisions` in `seo-research.md` (Step 7): the chosen variant, the market, the date, and the evidence table it rests on.
+
+Proceed to Step 5 with the evidence tables.
 
 ## Step 5: Internal quality check
 
-Before showing output, review the generated clusters against these gates:
+Review the output in two passes before showing it.
 
-- **Completeness:** Each cluster has a pillar topic, 6–12 supporting keywords, and a
-  clear rationale.
-- **Coherence:** Keywords within each cluster share intent and would be answered by
-  related pages, not disparate topics.
-- **Strategic fit:** Clusters align with the business's actual offer and capabilities.
-- **Funnel coverage:** Clusters span awareness, consideration, and decision stages
-  (where applicable to the business model).
+**Non-negotiables** (all must pass; fix and re-check):
 
-Fix any gaps before proceeding. If a cluster is incoherent or off-strategy, remove it
-or split it.
+- Each cluster has a pillar topic, 6–12 supporting keywords, and a rationale.
+- Every data table names its tool, market and retrieval date (in the header or per row).
+- No missing value is shown as 0: missing values are `no data` or `not checked`.
+- Every row names its market, and every volume says country or global.
+- Every conversion target names the goal it serves and has an intent verdict.
+- When domain data exists, every keyword has a realism tier.
+
+**Quality review** (improve where reasonable; doesn't block on its own):
+
+- **Coherence:** Keywords within each cluster share intent and would be answered by related pages, not disparate topics.
+- **Strategic fit:** Clusters align with the organization's actual offer and conversion goals.
+- **Funnel coverage:** Clusters span awareness, consideration, and decision stages where the model calls for it.
+
+If a cluster is incoherent or off-strategy, remove it or split it.
 
 ## Step 6: Delimited output
 
-Present all topic clusters in a single delimited block using this table format:
+Present the output in a single delimited block. Leave out sections the run didn't produce (e.g. a term-variant-only run shows only the sources header and Term decisions).
 
 ```
 ─────────────────────────────────────────────────────────────────
 ## Topic Clusters for SEO & Content Planning
 ─────────────────────────────────────────────────────────────────
 
-| Pillar Topic | Seed Keywords | Estimated Demand Signal | Rationale |
-| --- | --- | --- | --- |
-| [Pillar keyword] | [comma-separated cluster keywords] | [Volume: X/mo, Difficulty: Y; or "Recurring PAA questions + competitor coverage" if fallback] | [Strategic fit: market opportunity, business relevance] |
-| ... | ... | ... | ... |
+**Sources:** Keyword data: [tool or "none — estimate"]; SERP analysis: [tool or "none"]; Domain metrics: [tool or "none"]. Retrieved: [YYYY-MM-DD]. Baseline: [per host: highest top-10 difficulty B, or "estimate (new/established/strong)"].
+
+| Market | Pillar Topic | Seed Keywords | Estimated Demand Signal | Realism | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| [de-DE] | [Pillar keyword] | [comma-separated cluster keywords] | [Volume: X/mo (country), Difficulty: Y; or "estimate: recurring PAA questions + competitor coverage"] | [realistic / long-term / not realistic] | [Strategic fit: opportunity, relevance to the offer] |
+
+### Conversion targets
+
+| Market | Keyword | Goal action | Intent verdict | Note |
+| --- | --- | --- | --- | --- |
+| [de-DE] | [keyword] | [e.g. donation] | [matches / ambiguous / mismatch / unverified] | [competing meanings, manual-check hint] |
+
+### Term decisions
+
+[Per decided term: market, chosen variant, date, evidence table.]
 
 ─────────────────────────────────────────────────────────────────
 ```
 
-Include:
-
-- **Pillar Topic:** The broad, central keyword for each cluster
-- **Seed Keywords:** 6–12 related, supporting long-tail variations
-- **Estimated Demand Signal:** If tool-assisted, state search volume and difficulty
-  (e.g., "850 searches/mo, KD 35"); if fallback, note the proxy signals (e.g., "Recurring
-  PAA questions + 3+ competitors covering this + SME confirmation")
-- **Rationale:** Why this cluster is worth investing in (market opportunity, strategic
-  fit to business, proof of demand)
+- **Estimated Demand Signal:** with tools, volume (country or global) and difficulty (e.g. "850/mo (country), KD 35"); in the fallback, the proxy signals marked `estimate` (e.g. "estimate: recurring PAA questions + 3 competitors covering this + SME confirmation").
+- **Realism:** the tier from Step 3b; marked `estimate` when calibration used the fallback.
+- **Rationale:** why the cluster is worth investing in.
 
 ## Step 7: Register output and log learnings
 
-Write the clusters document to `context/seo-research.md` by convention. **Apply
-collision-check logic:** if the file already exists, append a `-N` suffix before `.md`
-(try `-2`, then `-3`, etc.) until a unique filename is found. Never overwrite an
-existing file.
+Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions. If only Step 4c ran and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
 
-Confirm the file was created, then add a row to the `## Context files` table in
-`CLAUDE.md`. Use this format:
+Confirm the file was written. If the `## Context files` table in `CLAUDE.md` has no row for it yet, add one; never add a second row. Use this format:
 
 ```markdown
-| SEO research | `context/seo-research.md` | SEO research: keyword validation, topic clusters, search volume analysis, competitive keyword gaps, funnel-stage coverage |
+| SEO research | `context/seo-research.md` | SEO research: keyword validation, topic clusters, search volume analysis, conversion targets, term decisions, competitive keyword gaps, funnel-stage coverage |
 ```
 
-The Summary must explicitly name "keyword", "SEO", "topic cluster", and "search volume"
-— this wording is what makes the file legible to `editorial-strategy`'s Step 1
-context-loading without that skill needing an edit. It is functionally part of this
-requirement, not cosmetic.
+The Summary must explicitly name "keyword", "SEO", "topic cluster", and "search volume" — this wording is what makes the file legible to `editorial-strategy`'s Step 1 context-loading without that skill needing an edit. It is functionally part of this requirement, not cosmetic.
 
 Do **not** hand-edit the **Key Config Files** table — the pre-commit hook owns that sync.
 
-Store learnings per the contract's Step 7, tagged `[cc-concept:seo-research]`.
-Examples:
+Store learnings per the contract's Step 7, tagged `[cc-concept:seo-research]`. Examples:
 
 ```
 [cc-concept:seo-research] client markets B2B SaaS; avoid consumer-marketing keywords, prioritize "how to" and "vs" informational intents (stated) — 2026-07-20
-[cc-concept:seo-research] Ubersuggest MCP tools available in session; keyword difficulty threshold appropriate for a mature domain (KD up to 60) (inferred) — 2026-07-20
-[cc-concept:seo-research] interview revealed customers use "platform" more than "tool"; adjust keyword focus accordingly (inferred) — 2026-07-20
+[cc-concept:seo-research] two tools deliver keyword data; user chose the one with country-level volume for keyword data (stated) — 2026-07-20
+[cc-concept:seo-research] charity site: conversion goals are donation and volunteer sign-up; English version is not an acquisition channel (stated) — 2026-07-20
 ```
 
-If the session revealed a preferred seed topic, a keyword or clustering pattern, or a
-degrade-path detail, record it now.
+If the session revealed a preferred seed topic, a keyword or clustering pattern, a tool choice, a market decision, or a degrade-path detail, record it now.

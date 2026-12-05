@@ -59,7 +59,7 @@ Ask only what Steps 0–1 don't answer, in one message:
 Per market, fill slots in this order and stop when the budget is used up. A keyword counts once, in the earliest group it qualifies for. Each row gets a one-line reason.
 
 1. **`brand`** — organization and product names, common spellings and decided variants. At most 10 % of the budget.
-2. **`key-page`** — the primary keyword of every page with `key_page` = `yes` in the map. Where the column is empty: pages that serve a conversion goal plus the top 10 % of pages by clicks.
+2. **`key-page`** — the primary keyword of every page with `key_page` = `yes` in the map. Where the column is empty: pages that serve a conversion goal plus the top 10 % of pages by clicks. Order key pages by clicks, then by volume, so a cut drops the weakest.
 3. **`protective`** — keywords the site currently ranks for in positions 1–20 with clicks, those on pages being redirected first, then by clicks, descending. Without ranking data this group stays empty; say so.
 4. **`opportunity`** — primary and secondary keywords marked `realistic`, then `long-term`, by volume, descending.
 

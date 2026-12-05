@@ -1,9 +1,6 @@
 # cc-concept
 
-Marketing-strategy skills for Claude Code — positioning, competitive analysis,
-go-to-market planning, and campaign concepting. Distributed as a plugin via the
-clever-cc-plugins marketplace. Sits upstream of `cc-content`: cc-concept sets the
-strategic frame, cc-content produces the pieces that execute it.
+Marketing-strategy skills for Claude Code — positioning, competitive analysis, go-to-market planning, and campaign concepting. Distributed as a plugin via the clever-cc-plugins marketplace. Sits upstream of `cc-content`: cc-concept sets the strategic frame, cc-content produces the pieces that execute it.
 
 ## Key Config Files
 
@@ -11,6 +8,7 @@ strategic frame, cc-content produces the pieces that execute it.
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `.claude/format-markdown.sh`                                     | PostToolUse hook: formats Markdown files with prettier after edits                                                         |
 | `.claude/guard-secret-files.sh`                                  | PreToolUse hook: blocks reads/edits/writes of secret .env files                                                            |
+| `.claude/learnings.md`                                           | TODO: add description                                                                                                      |
 | `.claude/settings.json`                                          | Permissions, hooks, environment variables                                                                                  |
 | `.githooks/pre-commit`                                           | Secret scanning (gitleaks) + CLAUDE.md table sync                                                                          |
 | `.github/workflows/claude-code-review.yml`                       | Runs Claude code review on pull requests                                                                                   |
@@ -54,28 +52,17 @@ Files the cc-concept and cc-content skills create in consumer projects (this plu
 | Content strategy          | `context/content-strategy.md`          | Editorial framework, pillars, cadence from `editorial-strategy`; gates cc-content       |
 | Campaign brief / GTM plan | `context/brief.md` / `context/gtm.md`  | Campaign concept or launch plan from `campaign-concept` or `gtm-plan`                   |
 
-## Setup
-
-Install from the clever-cc-plugins marketplace:
-
-```
-/plugin marketplace add clever-cc-plugins/marketplace
-/plugin install cc-concept@clever-cc-plugins
-```
-
 ## Don't
 
 - Don't commit secrets or credentials to git
 - Don't use `--force` flags — fix the underlying issue instead
-- Don't modify CLAUDE.md directly when logging a correction — record it in `.claude/learnings.md`
 
 ## Learnings
 
-When the user corrects a mistake or points out a recurring issue, record a one-line
-summary in `.claude/learnings.md` by `plugins/cc-concept/skills/_shared/learnings-protocol.md`: add a source marker, and replace a contradicted entry instead of appending a second one.
+When the user corrects a mistake or points out a recurring issue, record a one-line summary in `.claude/learnings.md` by `plugins/cc-concept/skills/_shared/learnings-protocol.md`: add a source marker, and replace a contradicted entry instead of appending a second one.
 
 ## Compaction
 
 When compacting, preserve the list of modified files, test status, and open TODOs.
 
-<!-- cc-config: last-optimize-run: 2026-11-12 bdad4f1cb1b05d815b50b4265b32851ebd2b31f9 -->
+<!-- cc-config: last-optimize-run: 2026-12-05 06d6783e4c2bfaf9ac8bcf6a16705273d4b05cb3 -->

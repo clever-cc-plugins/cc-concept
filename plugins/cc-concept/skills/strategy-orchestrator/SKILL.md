@@ -60,10 +60,9 @@ Read the `## Context files` table in `CLAUDE.md` (if it exists). Match each row 
 - **SEO/keyword research** — context files labeled `SEO`, `keywords`, `topic clusters`, or `keyword research`
 - **Site keyword architecture** — a keyword map (`seo-keyword-map.md`: primary keyword per URL, redirects)
 - **Rank tracking** — a rank tracking set (`seo-tracking-set.md`)
+- **Brand voice** — context files whose Summary describes how texts sound (brand voice guide, tone of voice, writing style); judge by the Summary, since labels vary
 
 The keyword-map and tracking-set rows must not satisfy the **SEO/keyword research** stage, even though their labels mention keywords: they don't contain topic clusters.
-
-- **Brand voice** — context files whose Summary describes how texts sound (brand voice guide, tone of voice, writing style); judge by the Summary, since labels vary
 
 For each artifact you find, note its Summary column (the one-line description) — that's what you'll cite in Step 6 when marking it "skip".
 

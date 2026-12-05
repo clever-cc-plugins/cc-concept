@@ -2,7 +2,7 @@
 name: keyword-map
 description: >
   Use this skill to map a website's pages to keywords: one primary keyword per URL and market, secondary keywords, a title/H1 suggestion, status and redirects. Invoke when the user asks for a "keyword map", "which page targets which keyword", "keyword per URL", "map keywords to pages", a "cannibalization check", or a "redirect plan for the relaunch". Works for new sites, existing sites and relaunches, in any language and market setup, with any connected SEO tool or none; takes in existing keyword lists, crawler and Search Console exports. Writes a CSV for review in a spreadsheet plus a Markdown file with decisions and flags.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit, Bash, WebFetch
 argument-hint: "[optional: page list, sitemap file or URL, or site URL]"
 ---
 
@@ -31,7 +31,7 @@ url,market,status,redirect_to,nav_label,key_page,primary_keyword,secondary_keywo
 | `primary_keyword`    | Exactly one, or `none` for pages that shouldn't target search (imprint, privacy, thank-you, login, cart, `noindex` pages); `none` needs a `note` |
 | `secondary_keywords` | Separated by `\|`                                                                                                                                |
 | `title_h1`           | Suggestion                                                                                                                                       |
-| `volume`             | Per Provenance: a number, `0`, `no data`, `not checked`, or `estimate`                                                                           |
+| `volume`             | A whole number, `0`, `no data` or `not checked`; estimates are written as numbers and marked `estimate` in `source`                              |
 | `volume_scope`       | `country` or `global`                                                                                                                            |
 | `difficulty`         | On the Keyword data tool's scale                                                                                                                 |
 | `realism`            | `realistic`, `long-term`, `not realistic`; e.g. `realistic (estimate)` when calibrated by the fallback; `not checked` without difficulty         |
@@ -47,7 +47,7 @@ url,market,status,redirect_to,nav_label,key_page,primary_keyword,secondary_keywo
 
 There is deliberately no `tracked` column: `rank-tracking-set`'s file is the only record of what's tracked.
 
-**`context/seo-keyword-map.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: sources and calibration baseline per host; markets and their acquisition-channel status; rules applied; open flags (competing pages, label mismatches, conflicts, missing data); redirect plan; how to review; `## Change log`. The sources section lists the paths of the imported files (page inventories, keyword lists, ranking exports), so later runs and `rank-tracking-set` can read them again.
+**`context/seo-keyword-map.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: project type (new site, existing site or relaunch, with the relaunch go-live date if known); sources and calibration baseline per host; markets and their acquisition-channel status; rules applied; open flags (competing pages, label mismatches, conflicts, missing data); redirect plan; how to review; `## Change log`. The sources section lists the paths of the imported files (page inventories, keyword lists, ranking exports), so later runs and `rank-tracking-set` can read them again.
 
 The **how to review** section tells the team: open the CSV in a spreadsheet and save it back as "CSV UTF-8" under the same name, following `../_shared/seo-tooling.md` → Data imports (in decimal-comma locales such as German or French Excel, open it via _Data → From Text/CSV_); set `decision` to `approved` for rows that are right, or edit a row and set it to `changed`. In rows marked `approved` or `changed`, later runs never touch the decision columns (`status`, `redirect_to`, `nav_label`, `key_page`, `primary_keyword`, `secondary_keywords`, `title_h1`, `conversion_goal`, `note`); they only refresh the metric columns (`volume`, `volume_scope`, `difficulty`, `realism`, `intent`, `intent_verdict`, `current_position`, `current_clicks`, `source`, `retrieved`) with newer data.
 
@@ -97,7 +97,7 @@ Ask only what Steps 0–1 don't answer, in one message:
 - In rows marked `approved` or `changed`, no decision column was modified; only metric columns were refreshed.
 - In a relaunch, every `existing` page is kept, redirected or removed, or is listed as open.
 - Every `removed` row has a note.
-- Every row names its sources and retrieval date; no missing value is shown as 0.
+- Every value names its source, and every row with values has a retrieval date; rows without any measured values (planned pages, `none` rows) have `source` = `none` and an empty `retrieved`. No missing value is shown as 0.
 - The CSV has the header above, in order, follows the CSV format from Data imports, and its first three bytes are EF BB BF.
 
 **Quality review** (improve where reasonable):
@@ -119,6 +119,7 @@ Show a summary in chat, not the full table; the CSV is the deliverable:
 **Pages:** [n] per market · existing [n] · planned [n] · redirect [n] · removed [n] · none [n]
 **Decisions:** proposed [n] · approved [n] · changed [n]
 **Flags:** competing pages [n] · label mismatches [n] · conflicts [n] · open redirect decisions [n]
+**Caveats:** [data limits, e.g. "Search Console pages table only: no per-query rankings", missing capabilities]
 **Top opportunities:** [3–5 pages with realistic keywords and the most volume]
 
 ─────────────────────────────────────────────────────────────────
@@ -126,7 +127,7 @@ Show a summary in chat, not the full table; the CSV is the deliverable:
 
 ## Step 7: Register output and log learnings
 
-Write both files. The Markdown file follows `../_shared/skill-contract.md` → Living context files; the change summary shown before writing lists rows added, changed and newly flagged, so a hand edit someone forgot to mark as `changed` is seen before anything is written.
+Write both files. The Markdown file follows `../_shared/skill-contract.md` → Living context files; the change summary shown before writing lists rows added, updated and newly flagged, so a hand edit someone forgot to mark as `changed` is seen before anything is written.
 
 **Re-runs.** Read the CSV back first (either delimiter, normalized per Data imports). In rows marked `approved` or `changed`, the decision columns are locked and only the metric columns are refreshed (see the how-to-review rule above). In rows still `proposed`, keep the text cells as they are in the file unless new data for that page or a new flag requires a change; never reword for style, so a hand edit someone forgot to mark survives. Every cell that would change, in any row, appears in the change summary with its old and new value. New pages are appended as `proposed`. Pages missing from a new inventory are listed in the Markdown file and never deleted from the CSV.
 

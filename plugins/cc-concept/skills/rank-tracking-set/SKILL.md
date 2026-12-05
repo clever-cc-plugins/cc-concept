@@ -24,7 +24,7 @@ keyword,market,target_url,group,reason,volume,current_position,source,retrieved,
 - `decision` is `proposed`, `approved` or `changed`. In rows marked `approved` or `changed`, later runs never change `keyword`, `market`, `target_url`, `group` or `reason`; they only refresh the metric columns (`volume`, `current_position`, `source`, `retrieved`).
 - Missing values follow Provenance (`0`, `no data`, `not checked`); positions are rounded to whole numbers.
 
-**`context/seo-tracking-set.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: budget per market; selection rules; what was cut at the budget edge; review cadence and next review date; a paste-ready block per market (one keyword per line) for trackers without import; how to review (same as the keyword map: `decision` column, opening via _Data → From Text/CSV_ in decimal-comma locales); `## Change log`.
+**`context/seo-tracking-set.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: budget per market; selection rules; what was cut at the budget edge; review cadence and next review date; a paste-ready block per market (one keyword per line) for trackers without import; how to review (same as the keyword map: `decision` column, opening via _Data → From Text/CSV_ in decimal-comma locales); `## Review history` (per review date: keywords outside the top 100, so the swap rule can count cycles); `## Change log`.
 
 ## Step 0: Recall learnings
 
@@ -32,7 +32,7 @@ Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay p
 
 ## Step 1: Load context and detect SEO tooling
 
-Read the `## Context files` table in `CLAUDE.md` and note silently what's present:
+Read the `## Context files` table in `CLAUDE.md`. Match these needs against the Summary column semantically, and note silently what's present:
 
 - **Keyword map** — `seo-keyword-map.md` and its CSV (preferred source)
 - **Earlier SEO research** — `seo-research.md` (fallback source; also term decisions)
@@ -58,14 +58,14 @@ Ask only what Steps 0–1 don't answer, in one message:
 
 Per market, fill slots in this order and stop when the budget is used up. A keyword counts once, in the earliest group it qualifies for. Each row gets a one-line reason.
 
-1. **`brand`** — organization and product names, common spellings and decided variants. At most 10 % of the budget.
+1. **`brand`** — organization and product names, common spellings and decided variants: organization name first, then product names by clicks (or volume), then spellings. At most 10 % of the budget, rounded down, but at least 1 slot.
 2. **`key-page`** — the primary keyword of every page with `key_page` = `yes` in the map. Where the column is empty: pages that serve a conversion goal plus the top 10 % of pages by clicks. Order key pages by clicks, then by volume, so a cut drops the weakest.
 3. **`protective`** — keywords the site currently ranks for in positions 1–20 with clicks, those on pages being redirected first, then by clicks, descending. Without ranking data this group stays empty; say so. Take keyword positions from the queries table of a Search Console or Webmaster Tools export (or Domain metrics), never from page averages; `target_url` stays empty when the export has no query-per-page pairs.
 4. **`opportunity`** — primary and secondary keywords marked `realistic`, then `long-term`, by volume, descending. Without volume or realism data (no keyword tool), use Search Console queries in positions 11–30, ordered by impressions, and say the group is ordered that way; without those either, the group stays empty and the output says so.
 
-Pages with `primary_keyword` = `none` contribute nothing. When `seo-research.md` is the source instead of a map, groups 2–4 draw on its conversion targets and clusters, and `target_url` stays empty where no page is known.
+Pages with `primary_keyword` = `none` contribute nothing. When `seo-research.md` is the source instead of a map, groups 2–4 draw on its conversion targets and clusters, and `target_url` stays empty where no page is known. For `redirect` pages, use their `redirect_to` as `target_url` and keep their keywords in the `protective` group. `removed` pages are excluded from all groups.
 
-If a group doesn't fit, cut from its end and list the cut keywords in the Markdown file.
+Locked rows take their slots first. If they alone exceed the budget, keep them all, report the overage, and list the weakest locked rows (latest group, fewest clicks) as candidates to unlock; add no new rows. If a group doesn't fit, cut from its end; the Markdown file shows the count of cut keywords per group and the first 10 per group.
 
 **Review runs.** Rows marked `approved` or `changed` stay. Propose swaps as new `proposed` rows and list them: a keyword that hasn't ranked in the top 100 after two review cycles, a keyword whose page was removed, or an opportunity that now outranks a weaker row.
 
@@ -73,7 +73,7 @@ If a group doesn't fit, cut from its end and list the cut keywords in the Markdo
 
 **Non-negotiables** (all must pass; fix and re-check):
 
-- Per market, the number of rows is within the budget.
+- Per market, the number of rows is within the budget, unless locked rows alone exceed it (then the overage is reported).
 - Every row has a group and a reason; no keyword appears twice in a market.
 - In rows marked `approved` or `changed`, no decision column was modified; only metric columns were refreshed.
 - Keywords cut at the budget edge are listed.
@@ -92,7 +92,7 @@ If a group doesn't fit, cut from its end and list the cut keywords in the Markdo
 ─────────────────────────────────────────────────────────────────
 
 **[market]:** [used]/[budget] slots · brand [n] · key-page [n] · protective [n] · opportunity [n]
-**Cut at the budget edge:** [n] ([group])
+**Cut at the budget edge:** [n per group, e.g. key-page 5 · opportunity 140]
 **Proposed swaps:** [n]
 **Next review:** [YYYY-MM-DD]
 
@@ -105,7 +105,7 @@ If a group doesn't fit, cut from its end and list the cut keywords in the Markdo
 
 Write both files; the Markdown file follows Living context files, and the change summary lists rows added, changed and proposed for swap.
 
-**Review cadence.** Monthly for three months after a relaunch, otherwise quarterly. Write the next review date into the Markdown file.
+**Review cadence.** Monthly for three months after a relaunch, otherwise quarterly. Take the relaunch go-live date from the keyword map's project type, or ask in Step 3 if a relaunch is mentioned without one. Write the next review date into the Markdown file, and on each review add an entry to `## Review history`.
 
 **Apply (optional).** If a Rank tracking provider is connected, offer to add the `approved` keywords it doesn't track yet. Show the full list and the slot count first, and act only on an explicit yes. Add only, never remove: removing a keyword in most trackers deletes its ranking history. List keywords that should be removed for the user to do by hand. On a first run every row is still `proposed`: offer either to apply after the team has reviewed the CSV and run the skill again, or, if the user says to approve all in the chat, set those rows to `approved` in the CSV first and then apply them.
 

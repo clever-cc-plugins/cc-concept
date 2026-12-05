@@ -58,7 +58,11 @@ Read the `## Context files` table in `CLAUDE.md` (if it exists). Match each row 
 - **Campaign/GTM planning** — context files labeled `campaign concept`, `brief.md`, `campaign plan`, `GTM plan`, or `go-to-market`
 - **Content strategy** — context files labeled `content strategy`, `editorial plan`, `content pillars`, or `topic clusters`
 - **SEO/keyword research** — context files labeled `SEO`, `keywords`, `topic clusters`, or `keyword research`
+- **Site keyword architecture** — a keyword map (`seo-keyword-map.md`: primary keyword per URL, redirects)
+- **Rank tracking** — a rank tracking set (`seo-tracking-set.md`)
 - **Brand voice** — context files whose Summary describes how texts sound (brand voice guide, tone of voice, writing style); judge by the Summary, since labels vary
+
+The keyword-map and tracking-set rows must not satisfy the **SEO/keyword research** stage, even though their labels mention keywords: they don't contain topic clusters.
 
 For each artifact you find, note its Summary column (the one-line description) — that's what you'll cite in Step 6 when marking it "skip".
 
@@ -70,24 +74,28 @@ Using the engagement type from Step 1, consult `docs/research/strategy-orchestra
 
 Brand voice is not a stage in that matrix. Add it yourself: it is **required** whenever content production is required, and it comes after positioning, after editorial strategy and SEO research when the plan includes them, and before the first `cc-content` drafting skill, because every drafting skill loads the voice guide.
 
+Site keyword architecture and Rank tracking are not stages in that matrix either. Add **Site keyword architecture** (`/cc-concept:keyword-map`) when the goal involves a new website, a relaunch or a site restructure, after SEO research when both are in the plan. Add **Rank tracking** (`/cc-concept:rank-tracking-set`) only when the user wants positions watched, after the keyword map.
+
 ---
 
 ## Step 4: Map required stages to specific skills
 
 For each **required** or **optional** stage, map it to the skill(s) that produce it:
 
-| Value-chain stage             | Required skill(s)                                                                                                                     | Notes                                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **Audience/insight research** | `/cc-concept:audience-personas`                                                                                                       | Produces `context/audience-personas.md`; gates many downstream skills                           |
-| **Competitive research**      | `/cc-concept:competitive-research`                                                                                                    | Produces `context/competitive-landscape.md`; required for positioning and GTM                   |
-| **Positioning**               | `/cc-concept:positioning`                                                                                                             | Produces positioning statement and brand narrative; gates content strategy and campaign concept |
-| **Campaign/GTM planning**     | `/cc-concept:gtm-plan` (for product launch, market expansion, brand reposition) or `/cc-concept:campaign-concept` (for campaign push) | GTM produces a phased launch plan; campaign-concept produces a brief for cc-content             |
-| **Content strategy**          | `/cc-concept:editorial-strategy`                                                                                                      | Produces editorial framework (pillars, topics, cadence); gates all cc-content creation skills   |
-| **SEO/keyword research**      | `/cc-concept:seo-research`                                                                                                            | Optional but often feeds content strategy; produces validated topic clusters                    |
-| **Brand voice**               | `/cc-content:brand-voice`                                                                                                             | Builds or refines the voice guide every drafting skill loads; reuses positioning and personas   |
-| **Content production**        | `/cc-content:linkedin-post`, `/cc-content:blog-article`, `/cc-content:long-tail-copy`, etc.                                           | Format-specific drafting skills; routed through `/cc-content:atomize` if multiple formats       |
-| **Distribution**              | `/cc-content:atomize` (if multiple formats) or format-specific skills                                                                 | Multi-format repurposing; keeps claims consistent across channels                               |
-| **Measurement**               | `/cc-concept:strategy-performance-review` or `/cc-content:content-performance-review`                                                 | Strategic review (concept bets) vs. content-piece review (structural variants)                  |
+| Value-chain stage             | Required skill(s)                                                                                                                     | Notes                                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Audience/insight research** | `/cc-concept:audience-personas`                                                                                                       | Produces `context/audience-personas.md`; gates many downstream skills                                                       |
+| **Competitive research**      | `/cc-concept:competitive-research`                                                                                                    | Produces `context/competitive-landscape.md`; required for positioning and GTM                                               |
+| **Positioning**               | `/cc-concept:positioning`                                                                                                             | Produces positioning statement and brand narrative; gates content strategy and campaign concept                             |
+| **Campaign/GTM planning**     | `/cc-concept:gtm-plan` (for product launch, market expansion, brand reposition) or `/cc-concept:campaign-concept` (for campaign push) | GTM produces a phased launch plan; campaign-concept produces a brief for cc-content                                         |
+| **Content strategy**          | `/cc-concept:editorial-strategy`                                                                                                      | Produces editorial framework (pillars, topics, cadence); gates all cc-content creation skills                               |
+| **SEO/keyword research**      | `/cc-concept:seo-research`                                                                                                            | Optional but often feeds content strategy; produces validated topic clusters                                                |
+| **Site keyword architecture** | `/cc-concept:keyword-map`                                                                                                             | Optional; required for relaunches and new sites. Maps one primary keyword per URL, plans redirects; runs after SEO research |
+| **Rank tracking**             | `/cc-concept:rank-tracking-set`                                                                                                       | Optional; only when positions will be watched. Selects a budgeted tracking list; runs after the keyword map                 |
+| **Brand voice**               | `/cc-content:brand-voice`                                                                                                             | Builds or refines the voice guide every drafting skill loads; reuses positioning and personas                               |
+| **Content production**        | `/cc-content:linkedin-post`, `/cc-content:blog-article`, `/cc-content:long-tail-copy`, etc.                                           | Format-specific drafting skills; routed through `/cc-content:atomize` if multiple formats                                   |
+| **Distribution**              | `/cc-content:atomize` (if multiple formats) or format-specific skills                                                                 | Multi-format repurposing; keeps claims consistent across channels                                                           |
+| **Measurement**               | `/cc-concept:strategy-performance-review` or `/cc-content:content-performance-review`                                                 | Strategic review (concept bets) vs. content-piece review (structural variants)                                              |
 
 ---
 
@@ -100,6 +108,8 @@ For each required stage, check whether an artifact from Step 2 passes the skip t
 - **Positioning:** Skip if a positioning statement exists, was validated with customers (not just approved internally), and sales actually use its language.
 - **Content strategy:** Skip if a documented content plan exists and the content needs still fit it; redo if the plan is outdated or pillar mix has drifted.
 - **SEO/keyword research:** Skip if keyword-validated topic clusters already exist and are recent; consider a refresh if the market is shifting.
+- **Site keyword architecture:** Skip if a keyword map exists, covers the current page structure, and most rows are `approved`; redo before a relaunch or a large structure change.
+- **Rank tracking:** Skip if a tracking set exists and its next review date hasn't passed.
 - **Brand voice:** Skip if a voice guide is registered for the language and text types the plan needs. For a brand repositioning, or when the positioning was just changed, recommend refining the existing guide instead of skipping it.
 
 ---

@@ -17,21 +17,23 @@ A [Claude Code](https://claude.ai/code) plugin with marketing-strategy skills fo
 
 ## At a Glance
 
-| Skill                                     | What it does                                                                                                                                    |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/cc-concept:strategy-onboarding`         | Collects any strategic context that downstream skills need and the project lacks                                                                |
-| `/cc-concept:audience-personas`           | Develops one or more audience personas or ICPs from scratch via interview, or from customer data                                                |
-| `/cc-concept:positioning`                 | Develops product or company positioning and registers it as project context                                                                     |
-| `/cc-concept:competitive-research`        | Runs a standalone competitive audit covering messaging, positioning, SWOT, market gaps, and content-strategy opportunities                      |
-| `/cc-concept:seo-research`                | Builds keyword-validated topic clusters with any connected SEO tool, or with interview-driven research otherwise, and compares keyword variants |
-| `/cc-concept:campaign-concept`            | Builds a complete campaign concept (goals, audience, key messages, channel mix, creative brief) and hands it off as `brief.md`                  |
-| `/cc-concept:channel-advisor`             | Recommends a channel mix and tactics for a goal, audience, and budget                                                                           |
-| `/cc-concept:editorial-strategy`          | Produces an editorial planning framework (content pillars, topic clusters, mix, cadence) and registers it as context                            |
-| `/cc-concept:gtm-plan`                    | Structures a go-to-market launch plan: audience, positioning, channel sequence, messages, milestones                                            |
-| `/cc-concept:strategy-orchestrator`       | Matches a stated business goal to an engagement type and sequences the right `cc-concept` and `cc-content` skills, in the right order           |
-| `/cc-concept:marketing-advisor`           | Gives open-ended strategic advice for questions that don't fit a templated skill, and defers to the more specific skills above                  |
-| `/cc-concept:strategy-performance-review` | Reviews whether a positioning, channel-mix, content-strategy, GTM, or campaign bet played out, and recommends the next adjustment               |
-| `/cc-concept:learnings-promotion`         | Reviews accumulated `.claude/learnings.md` entries and promotes, keeps or retires entries by source and relevance                               |
+| Skill                                     | What it does                                                                                                                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/cc-concept:strategy-onboarding`         | Collects any strategic context that downstream skills need and the project lacks                                                                                                 |
+| `/cc-concept:audience-personas`           | Develops one or more audience personas or ICPs from scratch via interview, or from customer data                                                                                 |
+| `/cc-concept:positioning`                 | Develops product or company positioning and registers it as project context                                                                                                      |
+| `/cc-concept:competitive-research`        | Runs a standalone competitive audit covering messaging, positioning, SWOT, market gaps, and content-strategy opportunities                                                       |
+| `/cc-concept:seo-research`                | Builds keyword-validated topic clusters with any connected SEO tool, or with interview-driven research otherwise, and compares keyword variants                                  |
+| `/cc-concept:keyword-map`                 | Maps one primary keyword to each page and market in a spreadsheet-ready CSV, flags pages competing for the same keyword, and plans relaunch redirects with the rankings at stake |
+| `/cc-concept:rank-tracking-set`           | Selects which keywords to track within a slot budget, with a reason per keyword, and exports the list; adds it to a connected rank tracker only on request                       |
+| `/cc-concept:campaign-concept`            | Builds a complete campaign concept (goals, audience, key messages, channel mix, creative brief) and hands it off as `brief.md`                                                   |
+| `/cc-concept:channel-advisor`             | Recommends a channel mix and tactics for a goal, audience, and budget                                                                                                            |
+| `/cc-concept:editorial-strategy`          | Produces an editorial planning framework (content pillars, topic clusters, mix, cadence) and registers it as context                                                             |
+| `/cc-concept:gtm-plan`                    | Structures a go-to-market launch plan: audience, positioning, channel sequence, messages, milestones                                                                             |
+| `/cc-concept:strategy-orchestrator`       | Matches a stated business goal to an engagement type and sequences the right `cc-concept` and `cc-content` skills, in the right order                                            |
+| `/cc-concept:marketing-advisor`           | Gives open-ended strategic advice for questions that don't fit a templated skill, and defers to the more specific skills above                                                   |
+| `/cc-concept:strategy-performance-review` | Reviews whether a positioning, channel-mix, content-strategy, GTM, or campaign bet played out, and recommends the next adjustment                                                |
+| `/cc-concept:learnings-promotion`         | Reviews accumulated `.claude/learnings.md` entries and promotes, keeps or retires entries by source and relevance                                                                |
 
 Claude Code namespaces every plugin skill, so you invoke each one as `/cc-concept:<skill-name>`, for example `/cc-concept:positioning`.
 

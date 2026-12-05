@@ -47,9 +47,9 @@ url,market,status,redirect_to,nav_label,key_page,primary_keyword,secondary_keywo
 
 There is deliberately no `tracked` column: `rank-tracking-set`'s file is the only record of what's tracked.
 
-**`context/seo-keyword-map.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: sources and calibration baseline per host; markets and their acquisition-channel status; rules applied; open flags (competing pages, label mismatches, conflicts, missing data); redirect plan; how to review; `## Change log`.
+**`context/seo-keyword-map.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: sources and calibration baseline per host; markets and their acquisition-channel status; rules applied; open flags (competing pages, label mismatches, conflicts, missing data); redirect plan; how to review; `## Change log`. The sources section lists the paths of the imported files (page inventories, keyword lists, ranking exports), so later runs and `rank-tracking-set` can read them again.
 
-The **how to review** section tells the team: open the CSV in a spreadsheet (in decimal-comma locales such as German or French Excel via _Data → From Text/CSV_); set `decision` to `approved` for rows that are right, or edit a row and set it to `changed`; rows marked `approved` or `changed` are never modified by later runs.
+The **how to review** section tells the team: open the CSV in a spreadsheet and save it back as "CSV UTF-8" under the same name, following `../_shared/seo-tooling.md` → Data imports (in decimal-comma locales such as German or French Excel, open it via _Data → From Text/CSV_); set `decision` to `approved` for rows that are right, or edit a row and set it to `changed`. In rows marked `approved` or `changed`, later runs never touch the decision columns (`status`, `redirect_to`, `nav_label`, `key_page`, `primary_keyword`, `secondary_keywords`, `title_h1`, `conversion_goal`, `note`); they only refresh the metric columns (`volume`, `volume_scope`, `difficulty`, `realism`, `intent`, `intent_verdict`, `current_position`, `current_clicks`, `source`, `retrieved`) with newer data.
 
 ## Step 0: Recall learnings
 
@@ -84,21 +84,21 @@ Ask only what Steps 0–1 don't answer, in one message:
 1. **Import.** Read the page inventory and the existing data per `../_shared/seo-tooling.md` → Data imports, and show the column mapping once. On a re-run, read the existing CSV back first (see Re-runs).
 2. **Calibrate** per host per Domain calibration.
 3. **Current rankings** per existing page: a Search Console or Bing Webmaster Tools export first, Domain metrics second, otherwise `not checked`. With only page-level data (no query-per-page pairs), `current_position` is the page's average position across all its queries, and `source` says `page average`. Planned pages get `not checked` for `current_position` and `current_clicks`.
-4. **Assign**, per page and acquisition-channel market: one primary keyword (from existing rankings, `seo-research.md` clusters, Keyword data, or the page's content and purpose), secondary keywords, a title/H1 suggestion, metrics, realism, intent, and for conversion targets the goal they serve and an intent verdict per Conversion goal and intent check. Pages that shouldn't target search get `none` and a note. Markets that aren't acquisition channels get names by the brand's rules and no volume research. Term decisions from `seo-research.md` decide spelling. Rows marked `approved` or `changed` are never modified, only checked.
+4. **Assign**, per page and acquisition-channel market: one primary keyword (from existing rankings, `seo-research.md` clusters, Keyword data, or the page's content and purpose), secondary keywords, a title/H1 suggestion, metrics, realism, intent, and for conversion targets the goal they serve and an intent verdict per Conversion goal and intent check. Pages that shouldn't target search get `none` and a note. Markets that aren't acquisition channels get names by the brand's rules and no volume research. Term decisions from `seo-research.md` decide spelling. In rows marked `approved` or `changed`, decision columns are never modified, only checked; metric columns are refreshed.
 5. **Competing pages.** Within a market, flag pairs whose primary keywords are identical after normalization (case, singular/plural, hyphen/space/compound variants) or, when SERP analysis is available, whose top-10 results share 4 or more URLs. A flagged row stays `proposed`, with a note naming the competing URL. Rows with `primary_keyword` = `none` are skipped.
 6. **Label mismatches.** Where `nav_label` is known, flag rows whose label contains neither the primary keyword nor its decided variant. Skipped for markets that aren't acquisition channels and for `none` rows.
-7. **Relaunch.** Every `existing` page that won't stay needs `redirect` with a `redirect_to`, or `removed` with a note saying why its ranking is given up. Pages without a decision are listed as open at the top of the redirect plan, those with clicks first. The redirect plan lists per old URL: target, current position, clicks, and top queries where per-query data exists. For new sites with no existing pages, the redirect plan is left out.
+7. **Relaunch.** In a relaunch, an `existing` page is kept when its URL also appears in the planned structure. Every `existing` page whose URL doesn't needs `redirect` with a `redirect_to`, or `removed` with a note saying why its ranking is given up; where the skill can't propose either, the row keeps `existing`, its note says `open: no decision`, and it is listed as open at the top of the redirect plan, pages with clicks first. The redirect plan lists per old URL: target, current position, clicks, and top queries where per-query data exists. For new sites with no existing pages, the redirect plan is left out.
 
 ## Step 5: Internal quality check
 
 **Non-negotiables** (all must pass; fix and re-check):
 
 - Every row has exactly one primary keyword, or `none` with a note.
-- No row marked `approved` or `changed` was modified.
+- In rows marked `approved` or `changed`, no decision column was modified; only metric columns were refreshed.
 - In a relaunch, every `existing` page is kept, redirected or removed, or is listed as open.
 - Every `removed` row has a note.
 - Every row names its sources and retrieval date; no missing value is shown as 0.
-- The CSV has the header above, in order, and follows the CSV format from Data imports.
+- The CSV has the header above, in order, follows the CSV format from Data imports, and its first three bytes are EF BB BF.
 
 **Quality review** (improve where reasonable):
 
@@ -128,7 +128,7 @@ Show a summary in chat, not the full table; the CSV is the deliverable:
 
 Write both files. The Markdown file follows `../_shared/skill-contract.md` → Living context files; the change summary shown before writing lists rows added, changed and newly flagged, so a hand edit someone forgot to mark as `changed` is seen before anything is written.
 
-**Re-runs.** Read the CSV back first (either delimiter, normalized per Data imports). Rows marked `approved` or `changed` are locked. Rows still `proposed` may be updated, but every cell that would change appears in the change summary. New pages are appended as `proposed`. Pages missing from a new inventory are listed in the Markdown file and never deleted from the CSV.
+**Re-runs.** Read the CSV back first (either delimiter, normalized per Data imports). In rows marked `approved` or `changed`, the decision columns are locked and only the metric columns are refreshed (see the how-to-review rule above). In rows still `proposed`, keep the text cells as they are in the file unless new data for that page or a new flag requires a change; never reword for style, so a hand edit someone forgot to mark survives. Every cell that would change, in any row, appears in the change summary with its old and new value. New pages are appended as `proposed`. Pages missing from a new inventory are listed in the Markdown file and never deleted from the CSV.
 
 If the `## Context files` table in `CLAUDE.md` has no row for the map yet, add one; never a second row:
 

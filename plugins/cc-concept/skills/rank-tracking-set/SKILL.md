@@ -21,7 +21,7 @@ keyword,market,target_url,group,reason,volume,current_position,source,retrieved,
 ```
 
 - `group` is one of `brand`, `key-page`, `protective`, `opportunity`.
-- `decision` is `proposed`, `approved` or `changed`. Rows marked `approved` or `changed` are never modified by later runs.
+- `decision` is `proposed`, `approved` or `changed`. In rows marked `approved` or `changed`, later runs never change `keyword`, `market`, `target_url`, `group` or `reason`; they only refresh the metric columns (`volume`, `current_position`, `source`, `retrieved`).
 - Missing values follow Provenance (`0`, `no data`, `not checked`); positions are rounded to whole numbers.
 
 **`context/seo-tracking-set.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: budget per market; selection rules; what was cut at the budget edge; review cadence and next review date; a paste-ready block per market (one keyword per line) for trackers without import; how to review (same as the keyword map: `decision` column, opening via _Data → From Text/CSV_ in decimal-comma locales); `## Change log`.
@@ -38,7 +38,7 @@ Read the `## Context files` table in `CLAUDE.md` and note silently what's presen
 - **Earlier SEO research** — `seo-research.md` (fallback source; also term decisions)
 - **Organization background** — brand and product names, conversion goals
 - **An existing tracking set** — `seo-tracking-set.md` and its CSV
-- **Current rankings** — registered Search Console or Bing Webmaster Tools exports
+- **Current rankings** — registered Search Console or Bing Webmaster Tools exports, and the imported files listed in the keyword map's sources section. In the map, a `current_position` whose source says `page average` is not a keyword position: use it for ordering pages, never as a keyword's rank.
 
 **Tooling.** This skill uses these capabilities: Rank tracking (optional), Domain metrics, Keyword data. Detect them per `../_shared/seo-tooling.md` → Detection. If no Rank tracking provider is connected, the gap message says: "No rank tracker connected — the list will be exported for import or manual checks."
 
@@ -60,8 +60,8 @@ Per market, fill slots in this order and stop when the budget is used up. A keyw
 
 1. **`brand`** — organization and product names, common spellings and decided variants. At most 10 % of the budget.
 2. **`key-page`** — the primary keyword of every page with `key_page` = `yes` in the map. Where the column is empty: pages that serve a conversion goal plus the top 10 % of pages by clicks. Order key pages by clicks, then by volume, so a cut drops the weakest.
-3. **`protective`** — keywords the site currently ranks for in positions 1–20 with clicks, those on pages being redirected first, then by clicks, descending. Without ranking data this group stays empty; say so.
-4. **`opportunity`** — primary and secondary keywords marked `realistic`, then `long-term`, by volume, descending.
+3. **`protective`** — keywords the site currently ranks for in positions 1–20 with clicks, those on pages being redirected first, then by clicks, descending. Without ranking data this group stays empty; say so. Take keyword positions from the queries table of a Search Console or Webmaster Tools export (or Domain metrics), never from page averages; `target_url` stays empty when the export has no query-per-page pairs.
+4. **`opportunity`** — primary and secondary keywords marked `realistic`, then `long-term`, by volume, descending. Without volume or realism data (no keyword tool), use Search Console queries in positions 11–30, ordered by impressions, and say the group is ordered that way; without those either, the group stays empty and the output says so.
 
 Pages with `primary_keyword` = `none` contribute nothing. When `seo-research.md` is the source instead of a map, groups 2–4 draw on its conversion targets and clusters, and `target_url` stays empty where no page is known.
 
@@ -75,9 +75,9 @@ If a group doesn't fit, cut from its end and list the cut keywords in the Markdo
 
 - Per market, the number of rows is within the budget.
 - Every row has a group and a reason; no keyword appears twice in a market.
-- No row marked `approved` or `changed` was modified.
+- In rows marked `approved` or `changed`, no decision column was modified; only metric columns were refreshed.
 - Keywords cut at the budget edge are listed.
-- The CSV has the header above, in order, and follows the CSV format from Data imports.
+- The CSV has the header above, in order, follows the CSV format from Data imports, and its first three bytes are EF BB BF.
 
 **Quality review** (improve where reasonable):
 
@@ -107,7 +107,7 @@ Write both files; the Markdown file follows Living context files, and the change
 
 **Review cadence.** Monthly for three months after a relaunch, otherwise quarterly. Write the next review date into the Markdown file.
 
-**Apply (optional).** If a Rank tracking provider is connected, offer to add the `approved` keywords it doesn't track yet. Show the full list and the slot count first, and act only on an explicit yes. Add only, never remove: removing a keyword in most trackers deletes its ranking history. List keywords that should be removed for the user to do by hand.
+**Apply (optional).** If a Rank tracking provider is connected, offer to add the `approved` keywords it doesn't track yet. Show the full list and the slot count first, and act only on an explicit yes. Add only, never remove: removing a keyword in most trackers deletes its ranking history. List keywords that should be removed for the user to do by hand. On a first run every row is still `proposed`: offer either to apply after the team has reviewed the CSV and run the skill again, or, if the user says to approve all in the chat, set those rows to `approved` in the CSV first and then apply them.
 
 If the `## Context files` table in `CLAUDE.md` has no row for the set yet, add one; never a second row:
 

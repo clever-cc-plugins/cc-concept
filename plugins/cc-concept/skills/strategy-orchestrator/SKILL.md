@@ -75,6 +75,8 @@ Using the engagement type from Step 1, consult `docs/research/strategy-orchestra
 
 Brand voice is not a stage in that matrix. Add it yourself: it is **required** whenever content production is required, and it comes after positioning, after editorial strategy and SEO research when the plan includes them, and before the first `cc-content` drafting skill, because every drafting skill loads the voice guide.
 
+Site keyword architecture and Rank tracking are not stages in that matrix either. Add **Site keyword architecture** (`/cc-concept:keyword-map`) when the goal involves a new website, a relaunch or a site restructure, after SEO research when both are in the plan. Add **Rank tracking** (`/cc-concept:rank-tracking-set`) only when the user wants positions watched, after the keyword map.
+
 ---
 
 ## Step 4: Map required stages to specific skills

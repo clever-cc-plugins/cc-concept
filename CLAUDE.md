@@ -8,7 +8,7 @@ Marketing-strategy skills for Claude Code — positioning, competitive analysis,
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `.claude/format-markdown.sh`                                     | PostToolUse hook: formats Markdown files with prettier after edits                                                         |
 | `.claude/guard-secret-files.sh`                                  | PreToolUse hook: blocks reads/edits/writes of secret .env files                                                            |
-| `.claude/learnings.md`                                           | TODO: add description                                                                                                      |
+| `.claude/learnings.md`                                           | Logged corrections and stated preferences, reviewed by learnings-promotion and config audits                               |
 | `.claude/settings.json`                                          | Permissions, hooks, environment variables                                                                                  |
 | `.githooks/pre-commit`                                           | Secret scanning (gitleaks) + CLAUDE.md table sync                                                                          |
 | `.github/workflows/claude-code-review.yml`                       | Runs Claude code review on pull requests                                                                                   |

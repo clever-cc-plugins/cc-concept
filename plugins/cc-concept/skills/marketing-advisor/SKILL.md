@@ -29,13 +29,22 @@ This skill gates on nothing. It never asks an ask-once question and never labels
 
 Before answering, check whether the question falls squarely within a more specific skill's scope. Include this exact list:
 
-- `channel-advisor` — channel mix or tactics questions
+- `strategy-orchestrator` — a broad goal that needs several skills in sequence ("help us launch this", "where do we start?")
+- `audience-personas` — target audience, persona, or ICP questions
+- `competitive-research` — competitor, market-gap, or "who are we up against" questions
 - `positioning` — differentiation or value-proposition questions
+- `channel-advisor` — channel mix or tactics questions
 - `campaign-concept` — full campaign planning questions
+- `gtm-plan` — launch or go-to-market planning questions
+- `editorial-strategy` — content pillars, topic clusters, or publishing cadence questions
+- `seo-research` — keyword research, search demand behind topics, or keyword-variant questions
+- `keyword-map` — which page targets which keyword, overlapping pages (cannibalization), or relaunch redirects
+- `rank-tracking-set` — which keywords to track, or a rank-tracking budget
+- `strategy-performance-review` — whether a positioning, channel, content-strategy, GTM, or campaign bet played out against the numbers
 - `content-ideation` — content angle/inspiration questions (only if available in the current session's toolset)
 - `long-tail-copy` — drafting a specific piece of content (only if available in the current session's toolset)
 
-The two cc-content-* deferrals apply only if those skills are available in the current session's toolset (i.e. cc-content is installed) — never assume they exist. If a match is found, name the specific skill and suggest invoking it instead of answering inline. If the user says "answer anyway" (or similar), proceed with an inline answer regardless.
+Prefer the most specific match; use `strategy-orchestrator` only when the question spans several of these skills. The two cc-content deferrals (`content-ideation`, `long-tail-copy`) apply only if those skills are available in the current session's toolset (i.e. cc-content is installed) — never assume they exist. If a match is found, name the specific skill and suggest invoking it instead of answering inline. If the user says "answer anyway" (or similar), proceed with an inline answer regardless.
 
 ## Step 4: Generate
 

@@ -1,6 +1,6 @@
 # cc-concept
 
-Marketing-strategy skills for Claude Code — positioning, competitive analysis, go-to-market planning, and campaign concepting. Distributed as a plugin via the clever-cc-plugins marketplace. Sits upstream of `cc-content`: cc-concept sets the strategic frame, cc-content produces the pieces that execute it.
+Marketing-strategy skills for Claude Code — positioning, competitive analysis, SEO and keyword planning, go-to-market planning, and campaign concepting. Distributed as a plugin via the clever-cc-plugins marketplace. Sits upstream of `cc-content`: cc-concept sets the strategic frame, cc-content produces the pieces that execute it.
 
 ## Key Config Files
 

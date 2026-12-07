@@ -7,7 +7,7 @@
 
 # <img src="assets/icon.svg" width="40" height="40" align="top" alt="" />&nbsp;cc-concept
 
-A [Claude Code](https://claude.ai/code) plugin with marketing-strategy skills for positioning, campaign concepting, channel strategy, content strategy, go-to-market planning, and open-ended strategic advice. `cc-concept` produces the strategic frame that the `cc-content` skills then execute against. Positioning after the posts is like writing tests after the release: possible, but you find out late what's broken.
+A [Claude Code](https://claude.ai/code) plugin with marketing-strategy skills for positioning, campaign concepting, channel strategy, content strategy, SEO and keyword planning, go-to-market planning, and open-ended strategic advice. `cc-concept` produces the strategic frame that the `cc-content` skills then execute against. Positioning after the posts is like writing tests after the release: possible, but you find out late what's broken.
 
 `cc-concept` runs standalone and never requires `cc-content`, but it recognizes and reuses context that an existing `cc-content` project already provides.
 

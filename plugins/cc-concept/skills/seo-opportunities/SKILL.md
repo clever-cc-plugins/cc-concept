@@ -1,0 +1,202 @@
+---
+name: seo-opportunities
+description: >
+  Use this skill to find what to fix first on an existing website from its own search data: pages close to page one, pages that rank but don't get clicked, site audit issues on pages that get traffic, and key pages without impressions, ranked into a top 5 with a skip list. Invoke when the user asks for "SEO quick wins", "striking distance keywords", "low CTR pages", "which pages are close to page one", "what should we fix first for SEO", to "prioritize the site audit", for an "SEO opportunities" list, or "what changed since the last SEO review". Works from Search Console or Bing Webmaster Tools exports, or a connected Search Console tool; drafts title and meta suggestions that keep each page's primary keyword. Do NOT use it to research new keywords or topic clusters (seo-research) or to assign keywords to pages (keyword-map).
+allowed-tools: Read, Write, Edit, Bash, WebFetch
+argument-hint: "[optional: path to a Search Console export, or a site URL]"
+---
+
+# SEO Opportunities Skill
+
+This skill turns a site's own search data into a short, ranked fix list: a top 5 with a reason each, and a skip list that says what was left out and why. For pages that rank but don't get clicked, it drafts a new title and meta description that keeps the page's primary keyword. Run again later, it compares before and after for fixes marked as done, once enough time has passed to judge them. `seo-research` plans content and `keyword-map` plans the site's keyword architecture; this skill finds what to fix on the existing site.
+
+Adapts `../_shared/skill-contract.md`'s 8-step sequence. Detection, Markets, Provenance, Data imports and the CSV format follow `../_shared/seo-tooling.md`; tool calls that change data or spend credits follow its **Changing and paid actions** section. This file covers only what is specific to this skill.
+
+## Files
+
+**`context/seo-opportunities.csv`** — the data, in the CSV format from `../_shared/seo-tooling.md` → Data imports. One row per finding, with this header, exactly and in this order:
+
+```
+url,market,type,query,position,impressions,clicks,expected_clicks,potential_clicks,cause,issue,impact,effort,action,primary_keyword,current_title,suggested_title,current_meta,suggested_meta,source,period,retrieved,decision,done_on,baseline,note
+```
+
+| Column             | Content                                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `url`              | Absolute URL; for site-wide audit issues, the site's root URL                                                                     |
+| `market`           | Per `seo-tooling.md` → Markets, or `all` when the analysis runs site-wide                                                         |
+| `type`             | `striking-distance`, `ctr-gap`, `audit`, `indexing`, `content-gap`                                                                |
+| `query`            | The row's top query by impressions when query-per-page data exists; else empty                                                    |
+| `position`         | Average position in the period, rounded                                                                                           |
+| `impressions`      | Impressions in the period                                                                                                         |
+| `clicks`           | Clicks in the period                                                                                                              |
+| `expected_clicks`  | Impressions × the reference median CTR (see Step 4), rounded                                                                      |
+| `potential_clicks` | `expected_clicks` − `clicks`, never below 0                                                                                       |
+| `cause`            | `title-meta` or `serp-feature` for `ctr-gap` rows; else empty                                                                     |
+| `issue`            | The audit issue type for `audit` rows; else empty                                                                                 |
+| `impact`, `effort` | 1–3 each (see Step 4)                                                                                                             |
+| `action`           | One line: what to do                                                                                                              |
+| `primary_keyword`  | From the keyword map, or the top query (marked in `source`), or empty                                                             |
+| `current_title`    | Current title tag, or `not checked`                                                                                               |
+| `suggested_title`  | Suggestion for `ctr-gap` rows (and on request for `striking-distance` rows); else empty                                           |
+| `current_meta`     | Current meta description, or `not checked`                                                                                        |
+| `suggested_meta`   | As `suggested_title`                                                                                                              |
+| `source`           | Tools and files per value group, e.g. `perf: Search Console export (pages); audit: <tool>`; `estimate` where values are estimates |
+| `period`           | `YYYY-MM-DD..YYYY-MM-DD`                                                                                                          |
+| `retrieved`        | YYYY-MM-DD of the newest value in the row                                                                                         |
+| `decision`         | `proposed`, `approved`, `changed`, `done`, `skipped`                                                                              |
+| `done_on`          | YYYY-MM-DD the change went live; filled by the user                                                                               |
+| `baseline`         | Filled by the skill once: `position\|clicks\|impressions\|period` before the change                                               |
+| `note`             | Free text                                                                                                                         |
+
+There is deliberately no CTR column: the CSV format allows whole numbers only. CTR is recomputed from clicks and impressions and shown in percent only in the Markdown file and the chat summary.
+
+**Row key:** `url` + `market` + `type` + `query` + `issue`. **Locked** in rows not marked `proposed`: `action`, `primary_keyword`, `suggested_title`, `suggested_meta`, `note`, `decision`, `done_on`, `baseline`. **Metric columns** refresh on every run: `position`, `impressions`, `clicks`, `expected_clicks`, `potential_clicks`, `cause`, `current_title`, `current_meta`, `source`, `period`, `retrieved`. `impact` and `effort` refresh only in `proposed` rows.
+
+**`context/seo-opportunities.md`** — a living context file per `../_shared/skill-contract.md` → Living context files. Sections: sources and period; thresholds used (_I_, the CTR curve per position bucket, whether brand queries were left out); top 5 with action and reason; skip list; caveats; next run date; how to review; `## Results` (before/after per `done` row); `## Run history` (per run: date, period, total clicks and impressions, site CTR, candidates per type); `## Change log`.
+
+The **how to review** section tells the team: open the CSV in a spreadsheet and save it back as "CSV UTF-8" under the same name, following `../_shared/seo-tooling.md` → Data imports (in decimal-comma locales such as German or French Excel, open it via _Data → From Text/CSV_). Set `decision` to `approved` for rows to work on, edit a row and set it to `changed`, or set it to `skipped` to keep it out of future top 5 lists. Once a change is live, set `decision` to `done` and `done_on` to the go-live date: the next run fills `baseline` and later judges the change.
+
+## Step 0: Recall learnings
+
+Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay particular attention to brand names and spellings, markets, the chosen tool per capability, the usual export format, and findings the user skipped before.
+
+## Step 1: Load context and detect SEO tooling
+
+Read the `## Context files` table in `CLAUDE.md`. Match these needs against the **Summary** column semantically, and note silently what's present:
+
+- **Organization background** — brand and product names, conversion goals
+- **Keyword map** — `seo-keyword-map.md` and its CSV: primary keyword per URL, key pages, conversion goals per page
+- **Earlier SEO research** — `seo-research.md`: topic clusters with realism tiers, for content gaps
+- **Rank tracking set** — its `brand` group, for brand terms
+- **Brand voice** — for the wording of title and meta suggestions
+- **Search performance data** — registered Search Console or Bing Webmaster Tools exports, crawler exports, and the imported files listed in the keyword map's sources section
+- **An existing opportunities list** — `seo-opportunities.md` and its CSV
+
+**Tooling.** This skill uses these capabilities: Domain metrics (a connected Search Console or Bing Webmaster Tools tool counts, and is preferred), Site audit, SERP analysis (optional). Detect them per `../_shared/seo-tooling.md` → Detection. Without Site audit and without a crawler export with issue columns, `audit` rows are left out; without SERP analysis, every `ctr-gap` row gets `cause` = `title-meta`.
+
+## Step 2: Briefing check — gated needs
+
+This skill gates on **one** need: **search performance data** for the site, in this order of preference:
+
+1. A connected Search Console or Bing Webmaster Tools tool: query-per-page rows for the period.
+2. Exports: the pages table (required), the queries table (optional, for leaving out brand queries), or a per-page filtered export or an API-based export with query-per-page pairs.
+3. Domain metrics from another tool (rankings per URL): the estimate path (see Step 4).
+
+If none is available, ask once: "I need your site's search data. In Search Console, open Performance → Search results, set the date range to Last 3 months, and click Export (CSV or Excel). The export holds the queries and pages tables; send me the files or their paths." Without an answer, stop with one sentence: an opportunities list needs the site's own search data.
+
+## Step 3: Calibrate
+
+Ask only what Steps 0–2 don't answer, in one message:
+
+- **Period** — default: the last 3 full months, ending 3 days before today (Search Console data lags). An export's stated date range wins. Write the period into every table header.
+- **Markets** — per `../_shared/seo-tooling.md` → Markets, rows are assigned a market by host or path prefix. When several markets share host and paths, the analysis runs site-wide (`market` = `all`) and the output says so.
+- **Brand terms** — confirm the organization and product names found in context, and add common spellings.
+- **Conversion goals** — if neither organization background nor the keyword map names them.
+
+## Step 4: Generate
+
+**Import.** Read the data per `../_shared/seo-tooling.md` → Data imports and show the column mapping once. Recompute CTR from clicks and impressions. On a re-run, read the existing CSV back first (see Re-runs).
+
+**Threshold.** Let _T_ be the site's total impressions in the period. The impression threshold _I_ is 500 when _T_ ≥ 50,000; otherwise 1 % of _T_, at least 50. State the _I_ used in every output.
+
+**Site CTR curve.** The median CTR per rounded position bucket: 1, 2, 3, 4, 5, 6–10, from rows with impressions ≥ _I_/5. With query-level data, leave brand queries out (they inflate CTR): queries containing a brand term from Step 3. With page-level data only, they can't be left out: say the curve includes brand traffic. A bucket needs at least 10 rows; otherwise merge it with its neighbour (1–2, 3–5). A merged bucket with fewer than 10 rows has no median: the CTR gap for those positions is skipped and goes to the skip list as too little data. The **reference median** for `expected_clicks` of striking-distance rows is the best bucket at positions 1–3 that has a median.
+
+**Findings**, per market:
+
+1. **`striking-distance`** — average position 4–15 and impressions ≥ _I_. With query-per-page data, a row is a page plus its top query by impressions. With pages-only data, a row is a page and `query` stays empty: say that top queries need a per-page filtered export or a connector. Never name a top query the data doesn't contain.
+2. **`ctr-gap`** — positions 1–5, impressions ≥ _I_, and a CTR below 60 % of the bucket's median. `expected_clicks` uses the row's own bucket median. With SERP analysis, check the top query's SERP for features that take clicks (an AI answer, a featured snippet held by another site, ads, a local pack, videos): when present, `cause` = `serp-feature`, otherwise `title-meta`.
+3. **`audit`** — from Site audit or a crawler export with issue columns: one row per issue type and affected page with clicks > 0. Site-wide issues (robots.txt, sitemap, HTTPS, canonical setup) are one row with the site's root URL. Issues on pages without clicks are counted per issue type for the skip list, unless the page is a key page or serves a conversion goal: those stay rows. Starting a new crawl follows Changing and paid actions; an existing audit's results are read freely.
+4. **`indexing`** — key pages from the keyword map (`key_page` = `yes`, or pages that serve a conversion goal) with no impressions in the period. Action: check the page in URL Inspection.
+5. **`content-gap`** — clusters in `seo-research.md` marked `realistic` or `long-term` whose pillar keyword has no page in the keyword map (normalized for case, singular/plural and hyphen/space/compound variants). Without either file, leave this type out and say why.
+
+**Overlap.** A row at positions 4–5 that meets the `ctr-gap` rule is listed as `ctr-gap` only; otherwise as `striking-distance`. A page appears at most once per type and query.
+
+**Estimate path** (no Search Console or Webmaster Tools data, only Domain metrics): the keyword's search volume stands in for impressions and the tool's traffic estimate for clicks, both marked `estimate` in `source`; _I_ becomes a search volume of at least 50 per month; `expected_clicks` and `potential_clicks` are `not checked`, and impact ranks rows by volume instead. Only `striking-distance`, `audit` and `content-gap` run: skip `ctr-gap` (estimated clicks can't show a CTR gap) and `indexing` (estimates can't show a missing impression), and say why.
+
+**Lookups.** SERP checks and live-page fetches are limited to `ctr-gap` rows and the top 20 rows by priority, and follow `../_shared/seo-tooling.md` → Detection, step 6 (estimate the count, check the quota, ask above 50).
+
+**Scoring.**
+
+- **Impact** 1–3. `striking-distance` and `ctr-gap`: by `potential_clicks` within the run's rows of both types (top third = 3, middle = 2, bottom = 1; with fewer than 3 such rows, each gets 2). `audit`: the same thirds by clicks affected. `indexing`: 3 on pages that serve a conversion goal, else 2. `content-gap`: the realistic clusters with the most volume = 3, other realistic = 2, long-term = 1. A page that serves a conversion goal gets +1, capped at 3. `serp-feature` rows get −1, at least 1.
+- **Effort** 1–3. Title and meta = 1; on-page content work for striking distance = 2; audit by issue type (missing or duplicate metadata, alt text = 1; content or template fixes = 2; redirects, rendering, speed, structured data = 3); `indexing` = 1 (to check); `content-gap` = 3 (a new page).
+- **Priority** = impact − effort, higher first; ties by `potential_clicks`, then clicks. Rows marked `done` or `skipped` take no place.
+
+**Top 5** across all types and markets, each with its action and a one-line reason. The CSV holds all candidates.
+
+**Skip list**, grouped by reason, each group with its count and up to 5 examples: no traffic (audit issues on pages without clicks, per issue type); low impact for the effort; not realistic (content gaps); too little data (thin CTR buckets, the estimate path's skipped types); waiting (`done` rows still in their wait period); skipped by the team before.
+
+**Title and meta suggestions**, for `ctr-gap` rows, and for `striking-distance` rows when the user asks:
+
+- Current title and meta come from a crawler export if it has them, otherwise from the live page via web fetch, otherwise `not checked`, and then no suggestion.
+- The primary keyword comes from the page's keyword map row; without one, from the top query, and the output says so. Without either, or when the map row says `none`, no suggestion: the `note` says why.
+- One suggested title of at most 60 characters where possible, and one meta description of about 150–160 characters, in the brand voice when one is registered. The primary keyword appears in the title in its decided spelling (normalized match as above), and in the meta description where it reads naturally. The suggestion serves the page's conversion goal where it has one, and promises only what the page delivers. Alternatives only on request.
+
+**Re-runs and before/after.**
+
+- Read the CSV back first (either delimiter, normalized per Data imports). Locked columns are never changed. In rows still `proposed`, keep text cells as they are in the file unless new data requires a change; never reword for style, so a hand edit someone forgot to mark survives. Every cell that would change appears in the change summary with its old and new value. Rows no longer found in the new data stay in the file and are listed: they are never deleted.
+- **Baseline.** For a `done` row with an empty `baseline`, fill it once from the row's metric values as read from the file, before refreshing them.
+- **Minimum wait.** A `done` row is judged only when the data period starts at least 3 days after `done_on` and covers at least 28 days. With a connector, query the windows directly: the 28 days ending on `done_on` against the 28 days starting 3 days after it. With exports, the before side is `baseline` and the after side is the current period; while the period still includes days before the change, the verdict is `too early`, with the date from which it can be judged and the date range to export then.
+- **Verdict** per judged row: `improved`, `no change` or `worse`, from CTR and position (rates, not totals) and clicks per day, each relative to the site's own change between the same two windows. Never claim a cause: say what moved alongside the change. Write each verdict to `## Results`.
+- **Cadence.** Monthly is enough for most sites. Write the next run date into the Markdown file, no earlier than the date from which the oldest waiting `done` row can be judged.
+
+## Step 5: Internal quality check
+
+**Non-negotiables** (all must pass; fix and re-check):
+
+- The CSV has the header above, in order, follows the CSV format from Data imports, and its first three bytes are EF BB BF. It has no CTR column and only whole numbers.
+- Every number names its source and period; no missing value is shown as 0 (`no data`, `not checked`).
+- In rows not marked `proposed`, no locked column was modified.
+- Every suggested title contains the row's primary keyword in its decided spelling; no row has a suggestion without a keyword source.
+- No `query` is filled from data without query-per-page pairs.
+- The top 5 holds no `done` or `skipped` rows; every skip-list group names its reason and count.
+- No `done` row is judged before its minimum wait.
+
+**Quality review** (improve where reasonable):
+
+- Each action is concrete enough to hand to someone.
+- Suggestions read naturally and match what the page offers.
+- The top 5 is not five rows of the same kind unless the data says so.
+
+## Step 6: Delimited output
+
+Show a summary in chat, not the full table; the CSV is the deliverable:
+
+```
+─────────────────────────────────────────────────────────────────
+## SEO Opportunities — Summary
+─────────────────────────────────────────────────────────────────
+
+**Sources:** [data → tool or file], period [YYYY-MM-DD..YYYY-MM-DD], retrieved [YYYY-MM-DD].
+**Thresholds:** I = [n] impressions · CTR curve: [bucket: median %, ...] · brand queries [left out / included]
+**Candidates:** striking-distance [n] · ctr-gap [n] · audit [n] · indexing [n] · content-gap [n]
+
+**Top 5**
+1. [url] — [type] — [action] — [reason, e.g. "pos 6, 4,200 impressions, ~180 more clicks at top 3"]
+...
+
+**Skip list:** [reason: count, e.g. no traffic: 312 issues on 140 pages · too little data: CTR at positions 4–5]
+**Results:** [done rows: improved n · no change n · worse n · too early n, with the next judging date]
+**Caveats:** [data limits, e.g. "pages table only: no top queries", "CTR curve includes brand traffic"]
+**Next run:** [YYYY-MM-DD]
+
+─────────────────────────────────────────────────────────────────
+```
+
+## Step 7: Register output and log learnings
+
+Write both files. The Markdown file follows `../_shared/skill-contract.md` → Living context files; the change summary shown before writing lists rows added, updated, judged and no longer found, and every changed cell in existing rows.
+
+If the `## Context files` table in `CLAUDE.md` has no row for the list yet, add one; never a second row:
+
+```markdown
+| SEO opportunities | `context/seo-opportunities.md` | SEO opportunities: striking-distance pages, CTR gaps, audit issues by traffic, ranked top 5 and skip list, title/meta suggestions, before/after results; data in `context/seo-opportunities.csv` |
+```
+
+Do **not** hand-edit the **Key Config Files** table — the pre-commit hook owns that sync.
+
+Store learnings per the contract's Step 7, tagged `[cc-concept:seo-opportunities]`. Examples:
+
+```
+[cc-concept:seo-opportunities] team exports Search Console monthly as Excel with pages and queries sheets; brand terms include the old product name (stated) — 2026-12-14
+[cc-concept:seo-opportunities] charity site: donation and volunteer pages count as conversion pages; event pages expire, so audit issues on them are skipped (stated) — 2026-12-14
+```

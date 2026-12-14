@@ -28,6 +28,7 @@ Marketing-strategy skills for Claude Code — positioning, competitive analysis,
 | `plugins/cc-concept/skills/marketing-advisor/SKILL.md`           | Skill: Open-ended strategic advisor with cross-skill deferral and per-turn save-prompt                                     |
 | `plugins/cc-concept/skills/positioning/SKILL.md`                 | Positioning skill: generates brand positioning from a selected framework; delegates to competitive-research if needed      |
 | `plugins/cc-concept/skills/rank-tracking-set/SKILL.md`           | Skill: Select a budgeted rank-tracking keyword set with reasons; export it and optionally add it to a connected tracker    |
+| `plugins/cc-concept/skills/seo-opportunities/SKILL.md`           | TODO: add description                                                                                                      |
 | `plugins/cc-concept/skills/seo-research/SKILL.md`                | Skill: Build keyword-validated topic clusters with any connected SEO tool or interview fallback; compare keyword variants  |
 | `plugins/cc-concept/skills/strategy-onboarding/SKILL.md`         | Onboarding skill: registers context files and collects gated needs                                                         |
 | `plugins/cc-concept/skills/strategy-orchestrator/SKILL.md`       | Skill: Match a business goal to an engagement type and sequence the right subset/order of cc-concept and cc-content skills |

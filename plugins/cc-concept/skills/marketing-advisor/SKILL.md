@@ -50,6 +50,8 @@ Prefer the most specific match; use `strategy-orchestrator` only when the questi
 
 Produce a conversational, strategically-grounded answer sized to the question — no fixed section skeleton. Reference loaded context by name when it informed the answer (e.g. "Given your positioning around cost-of-ownership...").
 
+When the question asks for a decision ("should we X or Y?", "how do we fix Z?"), lay out two or three real options with their tradeoffs, then recommend one and say why. Don't invent options to fill a list, and don't force this shape onto questions that aren't decisions.
+
 ## Step 5–6: Quality check and delimited output
 
 Internal quality check: clarity, groundedness, no fabricated specifics. Every reply — even a short one — is wrapped in the delimiter block with a topic header, per NFR-030:

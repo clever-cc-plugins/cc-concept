@@ -96,6 +96,8 @@ For each bet with data, assign exactly one of: **Validated**, **Invalidated**,
 **Never average verdicts across bets into one score.** A channel plan with three
 validated channels and one invalidated one gets four separate verdicts, not a 75%.
 
+**Check what's behind a total before you rely on it.** If a bet's verdict rests on a summed or averaged number (channel total, campaign average), look at the two or three pieces, posts or weeks that move it most. One outlier can carry a whole channel, or hide that the rest failed. If the data has no breakdown, ask for one once; without it, say the verdict rests on a total.
+
 For each Validated or Inconclusive bet, note "no change needed" or a minor refinement.
 For each Invalidated bet, recommend re-running the specific upstream skill that
 produced the document, naming the specific adjustment (e.g. "re-run

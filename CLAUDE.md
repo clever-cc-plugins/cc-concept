@@ -28,7 +28,7 @@ Marketing-strategy skills for Claude Code — positioning, competitive analysis,
 | `plugins/cc-concept/skills/marketing-advisor/SKILL.md`           | Skill: Open-ended strategic advisor with cross-skill deferral and per-turn save-prompt                                     |
 | `plugins/cc-concept/skills/positioning/SKILL.md`                 | Positioning skill: generates brand positioning from a selected framework; delegates to competitive-research if needed      |
 | `plugins/cc-concept/skills/rank-tracking-set/SKILL.md`           | Skill: Select a budgeted rank-tracking keyword set with reasons; export it and optionally add it to a connected tracker    |
-| `plugins/cc-concept/skills/seo-opportunities/SKILL.md`           | TODO: add description                                                                                                      |
+| `plugins/cc-concept/skills/seo-opportunities/SKILL.md`           | Skill: Rank SEO fixes from Search Console data into a top 5 and skip list; title/meta suggestions; before/after            |
 | `plugins/cc-concept/skills/seo-research/SKILL.md`                | Skill: Build keyword-validated topic clusters with any connected SEO tool or interview fallback; compare keyword variants  |
 | `plugins/cc-concept/skills/strategy-onboarding/SKILL.md`         | Onboarding skill: registers context files and collects gated needs                                                         |
 | `plugins/cc-concept/skills/strategy-orchestrator/SKILL.md`       | Skill: Match a business goal to an engagement type and sequence the right subset/order of cc-concept and cc-content skills |
@@ -41,17 +41,18 @@ Marketing-strategy skills for Claude Code — positioning, competitive analysis,
 
 Files the cc-concept and cc-content skills create in consumer projects (this plugin repo has no `context/` directory of its own). Register new context files by running `/register-context` or by adding them manually to this table.
 
-| Label                     | Path                                   | Summary                                                                                 |
-| ------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------- |
-| Organization background   | `context/organization-background.md`   | Mission, market position, business model, constraints — gates all downstream skill work |
-| Audience personas         | `context/audience-personas.md`         | Buyer personas or ICPs from `audience-personas`; gates positioning, campaign, content   |
-| Competitive landscape     | `context/competitive-landscape.md`     | Competitor audit and market gaps from `competitive-research`; gates positioning         |
-| Brand positioning         | `context/positioning.md`               | Positioning statement and narrative from `positioning`; gates all downstream            |
-| SEO & topic research      | `context/seo-research.md`              | Keyword-validated topic clusters from `seo-research`; feeds content strategy            |
-| Keyword map               | `context/seo-keyword-map.md` + `.csv`  | Primary keyword per URL and market, redirects, cannibalization flags from `keyword-map` |
-| Rank tracking set         | `context/seo-tracking-set.md` + `.csv` | Budgeted tracked keywords with reasons and review cadence from `rank-tracking-set`      |
-| Content strategy          | `context/content-strategy.md`          | Editorial framework, pillars, cadence from `editorial-strategy`; gates cc-content       |
-| Campaign brief / GTM plan | `context/brief.md` / `context/gtm.md`  | Campaign concept or launch plan from `campaign-concept` or `gtm-plan`                   |
+| Label                     | Path                                    | Summary                                                                                                                        |
+| ------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Organization background   | `context/organization-background.md`    | Mission, market position, business model, constraints — gates all downstream skill work                                        |
+| Audience personas         | `context/audience-personas.md`          | Buyer personas or ICPs from `audience-personas`; gates positioning, campaign, content                                          |
+| Competitive landscape     | `context/competitive-landscape.md`      | Competitor audit and market gaps from `competitive-research`; gates positioning                                                |
+| Brand positioning         | `context/positioning.md`                | Positioning statement and narrative from `positioning`; gates all downstream                                                   |
+| SEO & topic research      | `context/seo-research.md`               | Keyword-validated topic clusters from `seo-research`; feeds content strategy                                                   |
+| Keyword map               | `context/seo-keyword-map.md` + `.csv`   | Primary keyword per URL and market, redirects, cannibalization flags from `keyword-map`                                        |
+| Rank tracking set         | `context/seo-tracking-set.md` + `.csv`  | Budgeted tracked keywords with reasons and review cadence from `rank-tracking-set`                                             |
+| SEO opportunities         | `context/seo-opportunities.md` + `.csv` | Ranked fix list (striking distance, CTR gaps, audit by traffic), title/meta suggestions, before/after from `seo-opportunities` |
+| Content strategy          | `context/content-strategy.md`           | Editorial framework, pillars, cadence from `editorial-strategy`; gates cc-content                                              |
+| Campaign brief / GTM plan | `context/brief.md` / `context/gtm.md`   | Campaign concept or launch plan from `campaign-concept` or `gtm-plan`                                                          |
 
 ## Don't
 

@@ -40,6 +40,7 @@ Before answering, check whether the question falls squarely within a more specif
 - `seo-research` — keyword research, search demand behind topics, or keyword-variant questions
 - `keyword-map` — which page targets which keyword, overlapping pages (cannibalization), or relaunch redirects
 - `rank-tracking-set` — which keywords to track, or a rank-tracking budget
+- `seo-opportunities` — what to fix first on an existing site from its search data: pages close to page one, low click-through rates, site audit priorities, or whether a past SEO fix worked
 - `strategy-performance-review` — whether a positioning, channel, content-strategy, GTM, or campaign bet played out against the numbers
 - `content-ideation` — content angle/inspiration questions (only if available in the current session's toolset)
 - `long-tail-copy` — drafting a specific piece of content (only if available in the current session's toolset)

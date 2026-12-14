@@ -60,9 +60,10 @@ Read the `## Context files` table in `CLAUDE.md` (if it exists). Match each row 
 - **SEO/keyword research** — context files labeled `SEO`, `keywords`, `topic clusters`, or `keyword research`
 - **Site keyword architecture** — a keyword map (`seo-keyword-map.md`: primary keyword per URL, redirects)
 - **Rank tracking** — a rank tracking set (`seo-tracking-set.md`)
+- **SEO quick wins** — an opportunities list (`seo-opportunities.md`: striking-distance pages, CTR gaps, ranked top 5)
 - **Brand voice** — context files whose Summary describes how texts sound (brand voice guide, tone of voice, writing style); judge by the Summary, since labels vary
 
-The keyword-map and tracking-set rows must not satisfy the **SEO/keyword research** stage, even though their labels mention keywords: they don't contain topic clusters.
+The keyword-map, tracking-set and opportunities rows must not satisfy the **SEO/keyword research** stage, even though their labels mention keywords: they don't contain topic clusters.
 
 For each artifact you find, note its Summary column (the one-line description) — that's what you'll cite in Step 6 when marking it "skip".
 
@@ -74,7 +75,7 @@ Using the engagement type from Step 1, consult `docs/research/strategy-orchestra
 
 Brand voice is not a stage in that matrix. Add it yourself: it is **required** whenever content production is required, and it comes after positioning, after editorial strategy and SEO research when the plan includes them, and before the first `cc-content` drafting skill, because every drafting skill loads the voice guide.
 
-Site keyword architecture and Rank tracking are not stages in that matrix either. Add **Site keyword architecture** (`/cc-concept:keyword-map`) when the goal involves a new website, a relaunch or a site restructure, after SEO research when both are in the plan. Add **Rank tracking** (`/cc-concept:rank-tracking-set`) only when the user wants positions watched, after the keyword map.
+Site keyword architecture and Rank tracking are not stages in that matrix either. Add **Site keyword architecture** (`/cc-concept:keyword-map`) when the goal involves a new website, a relaunch or a site restructure, after SEO research when both are in the plan. Add **Rank tracking** (`/cc-concept:rank-tracking-set`) only when the user wants positions watched, after the keyword map. Add **SEO quick wins** (`/cc-concept:seo-opportunities`) when the goal is more organic traffic from an existing site that has search data, after the keyword map when both are in the plan.
 
 ---
 
@@ -92,6 +93,7 @@ For each **required** or **optional** stage, map it to the skill(s) that produce
 | **SEO/keyword research**      | `/cc-concept:seo-research`                                                                                                            | Optional but often feeds content strategy; produces validated topic clusters                                                |
 | **Site keyword architecture** | `/cc-concept:keyword-map`                                                                                                             | Optional; required for relaunches and new sites. Maps one primary keyword per URL, plans redirects; runs after SEO research |
 | **Rank tracking**             | `/cc-concept:rank-tracking-set`                                                                                                       | Optional; only when positions will be watched. Selects a budgeted tracking list; runs after the keyword map                 |
+| **SEO quick wins**            | `/cc-concept:seo-opportunities`                                                                                                       | Optional; existing sites with search data. Ranks fixes into a top 5 with a skip list; runs after the keyword map            |
 | **Brand voice**               | `/cc-content:brand-voice`                                                                                                             | Builds or refines the voice guide every drafting skill loads; reuses positioning and personas                               |
 | **Content production**        | `/cc-content:linkedin-post`, `/cc-content:blog-article`, `/cc-content:long-tail-copy`, etc.                                           | Format-specific drafting skills; routed through `/cc-content:atomize` if multiple formats                                   |
 | **Distribution**              | `/cc-content:atomize` (if multiple formats) or format-specific skills                                                                 | Multi-format repurposing; keeps claims consistent across channels                                                           |
@@ -110,6 +112,7 @@ For each required stage, check whether an artifact from Step 2 passes the skip t
 - **SEO/keyword research:** Skip if keyword-validated topic clusters already exist and are recent; consider a refresh if the market is shifting.
 - **Site keyword architecture:** Skip if a keyword map exists, covers the current page structure, and most rows are `approved`; redo before a relaunch or a large structure change.
 - **Rank tracking:** Skip if a tracking set exists and its next review date hasn't passed.
+- **SEO quick wins:** Skip if `seo-opportunities.md` exists and its next run date hasn't passed.
 - **Brand voice:** Skip if a voice guide is registered for the language and text types the plan needs. For a brand repositioning, or when the positioning was just changed, recommend refining the existing guide instead of skipping it.
 
 ---

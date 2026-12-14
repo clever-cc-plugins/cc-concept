@@ -79,7 +79,7 @@ Every number must show where it came from.
 Read functions are used freely, within the quota rule in Detection.
 
 - **Changing data.** A function that deletes, removes or overwrites data in a connected tool (sitemaps, site properties, tracked keywords, audit projects, keyword lists) is called only after the user said yes to that specific call. Before asking, name what it will change and whether it can be undone. Removing is never offered as a cleanup step.
-- **Spending credits.** A function that spends paid credits or starts a crawl (e.g. a new site audit) also needs a yes, with the expected cost or quota use named first where the tool exposes it.
+- **Spending credits.** A function that spends paid credits or starts a crawl (e.g. a new site audit) also needs a yes, with the expected cost or quota use named first where the tool exposes it. A function that returns cached results and can also start a crawl or a paid lookup counts as starting one, unless a separate status function shows the results already exist.
 - **Stricter rules win.** A skill may be stricter: `rank-tracking-set` only ever adds keywords and never removes any.
 
 ## Data imports

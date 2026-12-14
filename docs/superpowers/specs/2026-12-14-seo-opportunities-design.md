@@ -132,7 +132,7 @@ url,market,type,query,position,impressions,clicks,expected_clicks,potential_clic
 - `period`: `YYYY-MM-DD..YYYY-MM-DD`. `position` is rounded.
 - `decision`: `proposed`, `approved`, `changed`, `done`, `skipped`. `done_on`: the date the change went live, filled by the user.
 - `baseline`: filled by the skill once, on the first run after `done_on` is set: `position|clicks|impressions|period` from the row's values before the change.
-- **Row key:** `url` + `market` + `type` + `query` + `issue`.
+- **Row key:** `url` + `market` + `type` + `issue`; `query` is a metric column, since the top query changes between runs (changed after the branch review).
 - **Locked** in rows not `proposed`: `action`, `primary_keyword`, `suggested_title`, `suggested_meta`, `note`, `decision`, `done_on`, `baseline`. Metric columns (`position`, `impressions`, `clicks`, `expected_clicks`, `potential_clicks`, `cause`, `current_title`, `current_meta`, `source`, `period`, `retrieved`) refresh. `impact` and `effort` refresh only in `proposed` rows.
 - Rows no longer found in new data stay in the file and are listed; they are never deleted.
 

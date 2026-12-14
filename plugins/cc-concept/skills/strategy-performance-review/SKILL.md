@@ -90,7 +90,7 @@ which bets remain unevaluated — never fabricate a verdict for a bet with no da
 
 ## Step 4: Verdict per bet
 
-**Check the review window first.** Every bet has a time to signal. Compare the date of the change or launch with the end of the data. For organic search bets (rankings, organic traffic, click-through rate), data that covers less than 28 days after the change, or that ends within 3 days of today (Search Console data lags), gives the verdict **Inconclusive (too early)**, with the date from which the bet can be judged. Positioning and brand bets need at least a quarter of data. Fixes to single pages are `/cc-concept:seo-opportunities`' job: refer page-level SEO questions there.
+**Check the review window first.** Every bet has a time to signal. Compare the date of the change or launch with the end of the data. For organic search bets (rankings, organic traffic, click-through rate), drop the last 3 days of the data first, because Search Console data for them is still incomplete; if what remains covers less than 28 days after the change, the verdict is **Inconclusive (too early)**, with the date from which the bet can be judged. Positioning and brand bets need at least a quarter of data. Fixes to single pages are `/cc-concept:seo-opportunities`' job: refer page-level SEO questions there.
 
 For each bet with data, assign exactly one of: **Validated**, **Invalidated**,
 **Inconclusive** — with the evidence cited. For each bet without data: **Unevaluated**.

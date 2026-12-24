@@ -10,8 +10,8 @@ Marketing-strategy skills for Claude Code — positioning, competitive analysis,
 | `.claude/guard-secret-files.sh`                                  | PreToolUse hook: blocks reads/edits/writes of secret .env files                                                            |
 | `.claude/learnings.md`                                           | Logged corrections and stated preferences, reviewed by learnings-promotion and config audits                               |
 | `.claude/settings.json`                                          | Permissions, hooks, environment variables                                                                                  |
-| `.githooks/pre-commit`                                           | Secret scanning (gitleaks) + CLAUDE.md table sync                                                                          |
-| `.github/workflows/claude-code-review.yml`                       | Runs Claude code review on pull requests                                                                                   |
+| `.githooks/pre-commit`                                           | CLAUDE.md table sync, then secret scanning (gitleaks)                                                                      |
+| `.github/workflows/claude-code-review.yml`                       | Reviews PRs from trusted authors: Claude reads files only, a separate job posts the comment                                |
 | `.github/workflows/claude.yml`                                   | Responds to `@claude` mentions in issues and PRs                                                                           |
 | `.github/workflows/release.yml`                                  | Calls the shared plugin-release workflow on push to main                                                                   |
 | `.gitignore`                                                     | Git ignore patterns                                                                                                        |

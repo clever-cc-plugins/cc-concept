@@ -30,7 +30,7 @@ Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay p
 
 ## Step 1: Look for a saved plan
 
-Look for `context/strategy-plan-*.md`, both in the `## Context files` table and on disk (a plan may be unregistered).
+Look for `context/strategy-plan-*.md`, both in the `## Context files` table and on disk (a plan may be unregistered). Compare the stated goal with each plan's `# Strategy plan:` title by meaning, not wording; if unsure whether it's the same goal, ask before starting a second plan.
 
 - **A saved plan matches the goal**, or no goal was given and there is exactly one plan: resume it. Take the goal, engagement type, steps and declined steps from the file, don't ask for them again, and continue with **Resuming a saved plan** below.
 - **No goal was given and there are several plans:** list their goals and ask which one to resume, or whether this is a new goal.
@@ -39,8 +39,8 @@ Look for `context/strategy-plan-*.md`, both in the `## Context files` table and 
 ### Resuming a saved plan
 
 1. Run Step 3 to see which artifacts exist now.
-2. Update each `pending` step:
-   - Mark it `done` if its output exists (registered, or at the skill's default path, such as `brief.md` in the project root) and passes the skip test in Step 6. If the step redoes an artifact that already existed when the plan was saved, its existence proves nothing: mark it `done` only if the artifact is dated after the plan's `created` date, otherwise ask.
+2. Recheck each `covered` step against the skip test in Step 6, and set it back to `pending` if its artifact is gone or no longer passes. Then update each `pending` step:
+   - Mark it `done` if its output exists (registered, or at the skill's default path, such as `brief.md` in the project root) and passes the skip test in Step 6. If the step redoes an existing artifact (its Note says so), its existence proves nothing: mark it `done` only if the artifact's front-matter `updated` date is later than the one in the Note, otherwise ask.
    - Steps that register no file (drafting, `atomize`, reviews) can't be checked this way. Ask once, in a single question, which of them are done.
    - Never mark a step `done` without a matching artifact or the user's word.
 3. If the goal or circumstances have changed, rerun Steps 4 to 6 and keep the statuses of steps that stay in the plan.
@@ -188,7 +188,7 @@ Ask once:
 
 > "Should I save this plan, so a later session can pick up where you left off? If so, are there optional steps you want to drop?"
 
-If no, write nothing. If yes, write `context/strategy-plan-<slug>.md` (slug from the goal, e.g. `strategy-plan-smb-launch.md`) as a living context file per `../_shared/skill-contract.md` → Living context files. A different goal is a separate scope and gets its own slug.
+If no, write nothing. If yes, write `context/strategy-plan-<slug>.md` (slug from the goal, e.g. `strategy-plan-smb-launch.md`) as a living context file per `../_shared/skill-contract.md` → Living context files. A different goal is a separate scope and gets its own slug (lowercase kebab-case: letters, digits and hyphens only). For a step that redoes an existing artifact, write `redo of <file> dated YYYY-MM-DD` in its Note (`undated` if it has no date).
 
 ```markdown
 ---
@@ -204,14 +204,15 @@ Engagement type: <type>
 | --- | ----------------------------- | -------- | -------- | ----------------------------- |
 | 1   | /cc-concept:audience-personas | yes      | covered  | audience-personas.md, current |
 | 2   | /cc-concept:positioning       | yes      | pending  |                               |
-| 3   | /cc-concept:seo-research      | optional | declined | no organic goal               |
+| 3   | /cc-concept:gtm-plan          | yes      | done     |                               |
+| 4   | /cc-concept:seo-research      | optional | declined | no organic goal               |
 
 ## Change log
 ```
 
 Status is one of `pending`, `done`, `covered` (skipped because an existing artifact passed the skip test) or `declined` (the user dropped it).
 
-If the `## Context files` table in `CLAUDE.md` has no row for this file, add one (create `CLAUDE.md` or the table if missing); never a second row:
+If the `## Context files` table in `CLAUDE.md` has no row for this file, add one (create `CLAUDE.md` or the table if missing); never a second row for the same file:
 
 ```
 | Strategy plan: <short goal> | `context/strategy-plan-<slug>.md` | Saved step sequence and progress for this goal; resume with `strategy-orchestrator`. Contains no research or strategy results |

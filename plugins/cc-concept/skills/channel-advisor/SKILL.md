@@ -6,7 +6,7 @@ description: >
   "which channels should we use", or wants a channel strategy for a goal or campaign.
   Produces recommended primary and supporting channels, tactical recommendations, and
   flags prerequisites the user may be missing.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit
 argument-hint: "[optional: goal or campaign this recommendation is for]"
 ---
 

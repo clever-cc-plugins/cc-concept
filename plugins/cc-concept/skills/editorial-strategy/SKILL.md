@@ -6,7 +6,7 @@ description: >
   for a "content strategy", "editorial plan", "content pillars", or "topic clusters".
   Produces a content strategy document and registers it as project context so
   cc-content skills can align individual pieces to it.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit
 argument-hint: "[optional: brief or focus for the content strategy]"
 ---
 

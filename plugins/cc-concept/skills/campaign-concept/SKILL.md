@@ -7,7 +7,7 @@ description: >
   brief", or names a campaign type (e.g. "plan a product launch campaign"). Produces
   a campaign concept and offers to save it as brief.md for cc-content skills to
   consume.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit, Bash(ls:*)
 argument-hint: "[--type product-launch|thought-leadership|seasonal-promotion|retention|lead-generation|brand-awareness]"
 ---
 

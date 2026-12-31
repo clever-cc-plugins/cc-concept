@@ -7,7 +7,7 @@ description: >
   naming a specific campaign, positioning, or channel task. Conducts a structured
   strategic conversation, defers to more specific skills when a question matches one,
   and offers to save decisions as learnings or new context files.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit
 argument-hint: "[strategic question or topic]"
 ---
 

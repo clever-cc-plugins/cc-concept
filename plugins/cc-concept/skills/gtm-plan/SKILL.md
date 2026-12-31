@@ -6,7 +6,7 @@ description: >
   milestones. Invoke when the user asks to "plan a launch", "go-to-market plan", "GTM
   plan", or names a launch type (e.g. "plan a feature release"). Produces a GTM plan and
   offers to save a brief.md-compatible campaign brief as a by-product.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit, Bash(ls:*)
 argument-hint: "[--type product-launch|feature-release|market-expansion]"
 ---
 

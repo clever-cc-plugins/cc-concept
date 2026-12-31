@@ -6,7 +6,7 @@ description: >
   "onboard for strategy", "set up strategy context", "add competitive context", or when
   a cc-concept skill reports a missing strategic need. Runs standalone and also
   recognises context an existing cc-content project already provides.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit, Glob, Grep
 argument-hint: "[optional: path to an existing file to register as strategic context]"
 ---
 
@@ -30,31 +30,15 @@ Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay p
 
 This skill runs inside the owner's project — an arbitrary repo that may already have its own
 structure, possibly with more than one `CLAUDE.md` at different levels (root plus nested ones
-for sub-brands or campaigns). Never assume a single root-level file. Scan the whole project:
+for sub-brands or campaigns). Never assume a single root-level file. Scan the whole project
+with file search, ignoring hits under `.git/` and `node_modules/`:
 
-```bash
-find . -name 'CLAUDE.md' -not -path '*/.git/*' -not -path '*/node_modules/*' | sort
-find . -type d -iname 'context' -not -path '*/.git/*' -not -path '*/node_modules/*' | sort
-```
-
-For each `context/`-like folder found, list its files too — the `## Context files` table only
-shows registered entries, and a folder can hold files nobody registered yet:
-
-```bash
-for d in <each context-like folder path from the find above>; do
-  echo "=== $d ==="
-  find "$d" -type f -name '*.md' | sort
-done
-```
-
-For each `CLAUDE.md` found, check whether it already has a `## Context files` table:
-
-```bash
-for f in <each CLAUDE.md path from the find above>; do
-  echo "=== $f ==="
-  grep -A 200 '## Context files' "$f" 2>/dev/null || echo "(no context table)"
-done
-```
+1. Find every `CLAUDE.md` (`**/CLAUDE.md`).
+2. Find the files in every `context/`-like folder (`**/[Cc]ontext/**/*.md`) — the
+   `## Context files` table only shows registered entries, and a folder can hold files
+   nobody registered yet.
+3. For each `CLAUDE.md` found, check whether it already has a `## Context files` table,
+   and read its rows.
 
 Keep the full list of discovered `CLAUDE.md` paths — Step 4 needs it to decide where each
 newly registered file belongs. Show the owner the full picture, grouped by location:

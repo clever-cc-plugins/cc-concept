@@ -6,7 +6,7 @@ description: >
   "work on positioning", "define our positioning", "write a positioning statement",
   "differentiate us from competitors", or "position the product". Produces a positioning
   document and registers it as project context.
-allowed-tools: Read, Write, Edit, Bash
+allowed-tools: Read, Write, Edit
 argument-hint: "[optional: brief or focus for the positioning work]"
 ---
 

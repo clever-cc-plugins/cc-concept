@@ -5,9 +5,10 @@ description: >
   specific skill — "help us launch this product", "we need to grow our LinkedIn
   presence", "reposition us against this new competitor" — and needs to know which
   order of cc-concept and cc-content skills to run, not a single deliverable.
-  Recommends and sequences skills; never invokes them automatically. Defers to
+  Recommends and sequences skills; never invokes them automatically. Can save the
+  plan and resume it later ("where were we?", "what's the next step?"). Defers to
   marketing-advisor for open-ended questions that aren't goal-shaped.
-allowed-tools: Read, Write, Edit
+allowed-tools: Read, Write, Edit, Glob
 argument-hint: "[the business goal, in the user's own words]"
 ---
 
@@ -27,7 +28,28 @@ Read `../_shared/learnings-protocol.md` and follow its **Recall** section. Pay p
 
 ---
 
-## Step 1: Classify the goal
+## Step 1: Look for a saved plan
+
+Look for `context/strategy-plan-*.md`, both in the `## Context files` table and on disk (a plan may be unregistered).
+
+- **A saved plan matches the goal**, or no goal was given and there is exactly one plan: resume it. Take the goal, engagement type, steps and declined steps from the file, don't ask for them again, and continue with **Resuming a saved plan** below.
+- **No goal was given and there are several plans:** list their goals and ask which one to resume, or whether this is a new goal.
+- **No plan matches:** this is a new goal. Continue with Step 2.
+
+### Resuming a saved plan
+
+1. Run Step 3 to see which artifacts exist now.
+2. Update each `pending` step:
+   - Mark it `done` if its output exists (registered, or at the skill's default path, such as `brief.md` in the project root) and passes the skip test in Step 6. If the step redoes an artifact that already existed when the plan was saved, its existence proves nothing: mark it `done` only if the artifact is dated after the plan's `created` date, otherwise ask.
+   - Steps that register no file (drafting, `atomize`, reviews) can't be checked this way. Ask once, in a single question, which of them are done.
+   - Never mark a step `done` without a matching artifact or the user's word.
+3. If the goal or circumstances have changed, rerun Steps 4 to 6 and keep the statuses of steps that stay in the plan.
+4. Show the plan in the Step 7 format with a status per step, and name the next `pending` step.
+5. If anything changed, show what changed and, after a yes, update the file per `../_shared/skill-contract.md` → Living context files. Then go to Step 9.
+
+---
+
+## Step 2: Classify the goal
 
 Ask once to name the stated business goal. If `$ARGUMENTS` contains a goal, use it directly; otherwise ask:
 
@@ -48,7 +70,7 @@ If the goal maps to exactly one type, use it. If it reasonably maps to two or mo
 
 ---
 
-## Step 2: Load and audit the context table
+## Step 3: Load and audit the context table
 
 Read the `## Context files` table in `CLAUDE.md` (if it exists). Match each row against the registered artifacts — look for:
 
@@ -63,15 +85,17 @@ Read the `## Context files` table in `CLAUDE.md` (if it exists). Match each row 
 - **SEO quick wins** — an opportunities list (`seo-opportunities.md`: striking-distance pages, CTR gaps, ranked top 5)
 - **Brand voice** — context files whose Summary describes how texts sound (brand voice guide, tone of voice, writing style); judge by the Summary, since labels vary
 
+A saved strategy plan (`strategy-plan-*.md`) satisfies **no** stage: it names every stage but contains none of their results.
+
 The keyword-map, tracking-set and opportunities rows must not satisfy the **SEO/keyword research** stage, even though their labels mention keywords: they don't contain topic clusters.
 
-For each artifact you find, note its Summary column (the one-line description) — that's what you'll cite in Step 6 when marking it "skip".
+For each artifact you find, note its Summary column (the one-line description) — that's what you'll cite in Step 7 when marking it "skip".
 
 ---
 
-## Step 3: Determine required value-chain stages
+## Step 4: Determine required value-chain stages
 
-Using the engagement type from Step 1, consult `docs/research/strategy-orchestrator.md` § _Stage-by-Stage Necessity Matrix_ (the table listing engagement types and which stages are Y/O/N). Identify which stages are **Y** (required) and **O** (optional but often valuable).
+Using the engagement type from Step 2, consult `docs/research/strategy-orchestrator.md` § _Stage-by-Stage Necessity Matrix_ (the table listing engagement types and which stages are Y/O/N). Identify which stages are **Y** (required) and **O** (optional but often valuable).
 
 Brand voice is not a stage in that matrix. Add it yourself: it is **required** whenever content production is required, and it comes after positioning, after editorial strategy and SEO research when the plan includes them, and before the first `cc-content` drafting skill, because every drafting skill loads the voice guide.
 
@@ -79,7 +103,7 @@ Site keyword architecture and Rank tracking are not stages in that matrix either
 
 ---
 
-## Step 4: Map required stages to specific skills
+## Step 5: Map required stages to specific skills
 
 For each **required** or **optional** stage, map it to the skill(s) that produce it:
 
@@ -101,9 +125,9 @@ For each **required** or **optional** stage, map it to the skill(s) that produce
 
 ---
 
-## Step 5: Check skip conditions
+## Step 6: Check skip conditions
 
-For each required stage, check whether an artifact from Step 2 passes the skip test. Per `docs/research/strategy-orchestrator.md` § _Skip-Signals_:
+For each required stage, check whether an artifact from Step 3 passes the skip test. Per `docs/research/strategy-orchestrator.md` § _Skip-Signals_:
 
 - **Audience research:** Skip if personas/ICPs exist, are <6–12 months old, built from primary research (not assumption), and sales/support describe the same customer.
 - **Competitive research:** Skip if a teardown exists, is <6 months old, covers the _same_ market you're addressing, and the category is stable.
@@ -117,7 +141,7 @@ For each required stage, check whether an artifact from Step 2 passes the skip t
 
 ---
 
-## Step 6: Generate the numbered execution plan
+## Step 7: Generate the numbered execution plan
 
 Output a delimited block (using triple backticks or a clear visual boundary) containing a numbered sequence. For each skill, include:
 
@@ -158,7 +182,44 @@ Goal: Launch a new software product to SMBs
 
 ---
 
-## Step 7: Offer to save learnings
+## Step 8: Offer to save the plan
+
+Ask once:
+
+> "Should I save this plan, so a later session can pick up where you left off? If so, are there optional steps you want to drop?"
+
+If no, write nothing. If yes, write `context/strategy-plan-<slug>.md` (slug from the goal, e.g. `strategy-plan-smb-launch.md`) as a living context file per `../_shared/skill-contract.md` → Living context files. A different goal is a separate scope and gets its own slug.
+
+```markdown
+---
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+---
+
+# Strategy plan: <goal in the user's words>
+
+Engagement type: <type>
+
+| #   | Step                          | Required | Status   | Note                          |
+| --- | ----------------------------- | -------- | -------- | ----------------------------- |
+| 1   | /cc-concept:audience-personas | yes      | covered  | audience-personas.md, current |
+| 2   | /cc-concept:positioning       | yes      | pending  |                               |
+| 3   | /cc-concept:seo-research      | optional | declined | no organic goal               |
+
+## Change log
+```
+
+Status is one of `pending`, `done`, `covered` (skipped because an existing artifact passed the skip test) or `declined` (the user dropped it).
+
+If the `## Context files` table in `CLAUDE.md` has no row for this file, add one (create `CLAUDE.md` or the table if missing); never a second row:
+
+```
+| Strategy plan: <short goal> | `context/strategy-plan-<slug>.md` | Saved step sequence and progress for this goal; resume with `strategy-orchestrator`. Contains no research or strategy results |
+```
+
+---
+
+## Step 9: Offer to save learnings
 
 At the end, ask once:
 
@@ -168,8 +229,10 @@ Record each learning per the protocol's **Writing** section, tagged `[cc-concept
 
 ---
 
-## Step 8: Close
+## Step 10: Close
 
 Summarize the engagement type, required count, and next step:
 
-> "Plan complete. You have [N] required steps and [M] optional/recommended steps. Run them in order; each skill will ask for context if it's missing and offer to register outputs so downstream skills can discover them."
+> "Plan complete. You have [N] required steps and [M] optional/recommended steps still open; next is [skill]. Run them in order; each skill will ask for context if it's missing and offer to register outputs so downstream skills can discover them."
+
+If the plan was saved, add that running `/cc-concept:strategy-orchestrator` again shows the progress and the next step.

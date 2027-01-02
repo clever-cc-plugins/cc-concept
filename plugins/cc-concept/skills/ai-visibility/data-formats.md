@@ -51,7 +51,7 @@ round,question_id,market,question,platform,checked_on,method,runs,with_answer,me
 | `wrong_statements` | Number of different wrong statements about the organization; each is described in `note`             |
 | `mention_share`    | `mentioned` ÷ `with_answer` in whole percent, or the share a tool delivers                           |
 | `competitors`      | Names found in the answers, separated by `\|`                                                        |
-| `cited_urls`       | Cited third-party pages, separated by `\|`, at most 10                                               |
+| `cited_urls`       | Cited pages of others, competitors' own included, separated by `\|`, at most 10                      |
 | `note`             | Doubtful hits, wrong statements, answers in another language                                         |
 
 Missing values follow `../_shared/seo-tooling.md` → Provenance: `no data` when the tool or the answer gave nothing, `not checked` when nobody looked. With `with_answer` = 0, `mention_share` is `no data`. When a tool delivers only a share, the counts are `no data`.

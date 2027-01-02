@@ -109,7 +109,7 @@ Ask only what Steps 0–2 don't answer, in one message:
 2. **`ctr-gap`** — positions 1–5, impressions ≥ _I_, and a CTR below 60 % of the bucket's median. `expected_clicks` uses the row's own bucket median. With SERP analysis, check the SERP of the row's query (or, without one, of its primary keyword) for features that take clicks (an AI answer, a featured snippet held by another site, ads, a local pack, videos): when present, `cause` = `serp-feature`, otherwise `title-meta`.
 3. **`audit`** — from Site audit or a crawler export with issue columns: one row per issue type and affected page with clicks > 0. Site-wide issues (robots.txt, sitemap, HTTPS, canonical setup) are one row with the site's root URL. Issues on pages without clicks are counted per issue type for the skip list, unless the page is a key page or serves a conversion goal: those stay rows. Starting a crawl follows Changing and paid actions. Some tools have no separate read function: in Ubersuggest, `site_audit` returns a cached report but can also start or restart a crawl (default cap 150 pages). There, call `site_audit_status` first; if it reports no audit, treat any `site_audit` call as starting a crawl that needs a yes, naming the page cap. Never pass `recrawl` = true without a yes.
 4. **`indexing`** — key pages from the keyword map (`key_page` = `yes`, or pages that serve a conversion goal) with no impressions in the period. Action: check the page in URL Inspection. When the pages table is cut off at 1,000 rows, a missing page may just be below the cut: don't flag it, and list the check as `not checked` in the caveats.
-5. **`content-gap`** — clusters in `seo-research.md` marked `realistic` or `long-term` whose pillar keyword has no page in the keyword map (normalized for case, singular/plural and hyphen/space/compound variants). Without either file, leave this type out and say why.
+5. **`content-gap`** — clusters in `seo-research.md` marked `realistic` or `long-term` whose pillar keyword has no page in the keyword map (normalized for case, singular/plural and hyphen/space/compound variants). Without either file, leave this type out and say why. Follow the verdicts in the file's `### Contribution check` table: a `skip` cluster gets no row and goes to the skip list; for an `open` cluster the action starts with "collect an own contribution first". If the file has no `### Contribution check` table, or a cluster has no verdict, treat the cluster as usable and don't present it as checked.
 
 **Overlap.** A row at positions 4–5 that meets the `ctr-gap` rule is listed as `ctr-gap` only; otherwise as `striking-distance`. A page appears at most once per type (audit rows: once per issue type).
 
@@ -121,11 +121,11 @@ Ask only what Steps 0–2 don't answer, in one message:
 
 - **Impact** 1–3. `striking-distance` and `ctr-gap`: by `potential_clicks` within the run's rows of both types (top third = 3, middle = 2, bottom = 1; with fewer than 3 such rows, each gets 2). `audit`: the same thirds by clicks affected. `indexing`: 3 on pages that serve a conversion goal, else 2. `content-gap`: the realistic clusters with the most volume = 3, other realistic = 2, long-term = 1. A page that serves a conversion goal gets +1, capped at 3. `serp-feature` rows get −1, at least 1.
 - **Effort** 1–3. Title and meta = 1; on-page content work for striking distance = 2; audit by issue type (missing or duplicate metadata, alt text = 1; content or template fixes = 2; redirects, rendering, speed, structured data = 3); `indexing` = 1 (to check); `content-gap` = 3 (a new page).
-- **Priority** = impact − effort, higher first; ties by `potential_clicks`, then clicks. Rows marked `done` or `skipped` take no place.
+- **Priority** = impact − effort, higher first; ties by `potential_clicks`, then clicks. Rows marked `done` or `skipped` take no place, nor do `content-gap` rows from an earlier run whose cluster is now `skip`.
 
 **Top 5** across all types and markets, each with its action and a one-line reason. The CSV holds all candidates.
 
-**Skip list**, grouped by reason, each group with its count and up to 5 examples: no traffic (audit issues on pages without clicks, per issue type); low impact for the effort; not realistic (content gaps); too little data (thin CTR buckets, the estimate path's skipped types); waiting (`done` rows still in their wait period); skipped by the team before.
+**Skip list**, grouped by reason, each group with its count and up to 5 examples: no traffic (audit issues on pages without clicks, per issue type); low impact for the effort; not realistic (content gaps); interchangeable, per SEO research (content gaps whose cluster is marked `skip`); too little data (thin CTR buckets, the estimate path's skipped types); waiting (`done` rows still in their wait period); skipped by the team before.
 
 **Title and meta suggestions**, for `ctr-gap` rows, and for `striking-distance` rows when the user asks:
 
@@ -151,7 +151,7 @@ Ask only what Steps 0–2 don't answer, in one message:
 - In rows not marked `proposed`, no locked column was modified, except filling an empty `baseline` once.
 - Every suggested title written in this run contains the row's primary keyword in its decided spelling; no row has a suggestion without a keyword source. Suggestions kept from the file are never rewritten to pass this check: a kept title without the keyword is listed in the change summary instead.
 - No `query` is filled from data without query-per-page pairs.
-- The top 5 holds no `done` or `skipped` rows; every skip-list group names its reason and count.
+- The top 5 holds no `done` or `skipped` rows and no `content-gap` row whose cluster is marked `skip`; every skip-list group names its reason and count.
 - No `done` row is judged before its minimum wait.
 
 **Quality review** (improve where reasonable):

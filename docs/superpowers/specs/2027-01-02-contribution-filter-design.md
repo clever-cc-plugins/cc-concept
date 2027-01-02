@@ -21,7 +21,7 @@ _Approved 2027-01-02. Follows the own-contribution check in cc-content (clever-c
 
 ## Approaches considered
 
-- **Judge in `seo-research`, read elsewhere (chosen):** one place for the rules; the other skills only read the verdict.
+- **Judge in `seo-research`, read elsewhere (chosen):** one place for the rules; the other skills only read the verdict. One exception: when the user brings a `skip` topic back in `editorial-strategy`, that skill writes their decision into the research file (section 2).
 - **Shared reference used by all skills:** every skill could judge, so verdicts could differ between files.
 - **Judge in `editorial-strategy`:** too late; the opportunities list would still recommend the topics.
 
@@ -59,13 +59,13 @@ The user can overrule any verdict; it is then written as `go (user's choice)` or
 
 **Tool instead of text.** If searchers want to calculate, compare or look something up, add a format hint: a calculator, a comparison tool or a searchable list.
 
-**Output.** A table `### Contribution check` after the cluster table, keyed by market and pillar topic. Clusters are listed by verdict (`go`, `open`, `not applicable`, `skip`), within a verdict `core` before `adjacent`, then by the existing score. Summary line: how many per verdict.
+**Output.** A table `### Contribution check` after the cluster table, keyed by market and pillar topic. Clusters are listed by verdict (`go`, `open`, `not applicable`, `skip`, `not checked`), within a verdict by fit (`core`, `adjacent`, `none`), then by the existing score. Summary line: how many per verdict.
 
 **Older files** without the table count as `not checked` for every cluster, and so does any cluster without a row, and the other skills treat them as before. Partial re-runs carry verdicts over unchanged. A cluster that was renamed, merged or split so that it answers a different question is judged anew; the verdict of a removed cluster goes with it.
 
 ### 2. `editorial-strategy`
 
-- Builds topic clusters only from `go`, `not applicable` and `not checked` clusters. Names `skip` clusters in one line as left out, with the way to bring them back.
+- Builds topic clusters only from `go`, `not applicable` and `not checked` clusters. Names `skip` clusters in one line as left out, with the way to bring them back. When the user names one, it plans the topic and, after a yes, sets the verdict to `go (user's choice)` in the SEO research file, by the rules for living context files.
 - Lists `open` clusters that fit a pillar as research tasks: the topic, what is missing, and who could know.
 - If a pillar has no usable cluster, it says so and shows its `open` topics instead of inventing some. If no cluster is usable at all, it says that the plan needs the research tasks first, and still delivers pillars, mix and cadence.
 - Step 3 asks once, in the same message as the calibration: "How many pieces a month can you back with something of your own, such as a case, data or an expert's time?" The cadence for original pieces stays at or below that number. Posts derived from an original piece don't count. Without an answer the cadence is marked `estimate`. This is not a third gate.

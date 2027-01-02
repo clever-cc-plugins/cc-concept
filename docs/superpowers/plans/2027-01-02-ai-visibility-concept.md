@@ -24,6 +24,7 @@
 
 ## Decisions added to the spec
 
+- `round` numbers a whole check round; `question` keeps the wording as asked. Reworded questions are left out of a comparison.
 - `with_answer` = 0: `mention_share` is `no data`.
 - `cited` counts a link to the organization's domain or a subdomain of it, after redirects.
 - In decided rows, later runs may refresh `page_status`, `cluster` and `source`.
@@ -114,7 +115,7 @@ test("seo-tooling knows the capability and protects replaced lists", () => {
 const QUESTIONS =
   "question_id,market,question,stage,kind,cluster,target_url,page_status,source,decision,note";
 const CHECKS =
-  "question_id,market,platform,checked_on,method,runs,with_answer,mentioned,cited,recommended,wrong_statements,mention_share,competitors,cited_urls,note";
+  "round,question_id,market,question,platform,checked_on,method,runs,with_answer,mentioned,cited,recommended,wrong_statements,mention_share,competitors,cited_urls,note";
 
 test("data formats define both headers and keep dropped questions", () => {
   const text = read("ai-visibility/data-formats.md");

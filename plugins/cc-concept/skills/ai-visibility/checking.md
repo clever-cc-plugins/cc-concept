@@ -6,11 +6,12 @@ The assistant never counts its own answer to a question as a measurement: it kno
 
 ## By tool
 
-1. Read the tool's current settings: which questions, markets and platforms it tracks.
+1. Read the tool's current settings: which questions, markets and platforms it tracks, and from which place it asks.
 2. Use its data for questions that match the set in meaning and market. The rest stays `not checked`.
 3. Adding questions, replacing its list or spending credits follows `../_shared/seo-tooling.md` → Changing and paid actions. Name the cost first.
 4. If the tool delivers only a share, leave the counts at `no data` and say "number of answers unknown" next to every result.
-5. If the name is ambiguous (an ordinary word, or also someone else's), a tool counts foreign hits too. Read its answer texts where it shows them and count yourself; otherwise call the shares doubtful in `note` and in the caveats.
+5. If the tool shows 0 answers for a question, or nothing for a platform, and doesn't say that it asked and got none, that question is `not checked` there, not `no AI answer`. It gets no row in the checks file.
+6. If the name is ambiguous (an ordinary word, or also someone else's), a tool counts foreign hits too. Read its answer texts where it shows them and count yourself; otherwise call the shares doubtful in `note` and in the caveats.
 
 ## By hand
 
@@ -37,6 +38,7 @@ Search the web for the unbranded questions and collect third-party pages that co
 - Being cited without being named counts as `cited`, not as `mentioned`, and the other way round.
 - `recommended` needs a suggestion ("a good option is …"). A bare list entry counts when the question asked for options.
 - Answers in another language than the question count; note the language.
+- If an answer starts from a place the question doesn't name ("near Lyon, I'd ask …"), it counts, but write the place into `note` and the caveats: the platform guessed where the asker is, and elsewhere it may name others. Never present such an answer as valid for the whole market.
 - A statement is wrong only if organization background, the organization's own website or the user says otherwise. Outdated counts as wrong. If these sources contradict each other, ask the user which one is right before judging. What can't be checked is reported as open.
 - Branded questions never count towards mentions, in no status, share or comparison, even though their rows hold the counts. They only show whether statements are right.
 
@@ -44,13 +46,13 @@ Search the web for the unbranded questions and collect third-party pages that co
 
 Per unbranded question and platform:
 
-| Status         | Rule                                        |
-| -------------- | ------------------------------------------- |
-| `present`      | Named in at least two thirds of the answers |
-| `unstable`     | Named, but less often                       |
-| `absent`       | Answers exist, never named                  |
-| `no AI answer` | `with_answer` is 0                          |
-| `not checked`  | Nobody looked                               |
+| Status         | Rule                                                  |
+| -------------- | ----------------------------------------------------- |
+| `present`      | Named in at least two thirds of the answers           |
+| `unstable`     | Named, but less often                                 |
+| `absent`       | Answers exist, never named                            |
+| `no AI answer` | The question was asked, and `with_answer` is 0        |
+| `not checked`  | Nobody looked, or the tool doesn't show that it asked |
 
 Compare counts, not rounded percentages. Always show the counts: "named in 2 of 6 answers". With only a share from a tool, 67 % or more is `present`, above 0 % `unstable`, and 0 % `absent`; write "number of answers unknown" in place of the counts. The labels describe these answers and aren't a statistical statement.
 
@@ -63,11 +65,13 @@ Look for causes for every unbranded question that isn't `present` and for every 
 | Page not reachable                         | robots.txt against `../_shared/ai-visibility.md` → Bots by purpose; `noindex` or snippet limits; no indexing, where webmaster data shows it | The web team fixes it. Explain which bot does what                                                                                                                                                                                                    |
 | No page answers the question               | `page_status` is `no page`                                                                                                                  | An existing page first; otherwise `/cc-concept:seo-research` or `/cc-concept:keyword-map`                                                                                                                                                             |
 | The page answers it only partly            | `page_status` is `partial`; name what's missing                                                                                             | Blog articles and landing pages: `/cc-content:content-refresh`. Other pages: a change brief (page, open questions, missing facts) for a person or `/cc-content:long-tail-copy`                                                                        |
-| Others are named through third-party pages | Cited pages name competitors, not the organization                                                                                          | Offsite plan                                                                                                                                                                                                                                          |
+| Others are named through independent pages | Cited pages that belong to none of the named companies name competitors, not the organization                                               | Offsite plan                                                                                                                                                                                                                                          |
+| Others are named through their own pages   | The cited pages belong to the named competitors                                                                                             | Compare the own page with them: what do they state that it doesn't (service, scope, proof)? Then as for a page that answers only partly, or not at all. If the own page already says it as clearly, the cause is unclear                              |
 | Wrong statement                            | Compare the cited pages with organization background                                                                                        | Correct the own page first if it is wrong too, then ask the cited site for a correction. If the own page is already right, say since when, and check again later. If no source is cited, the error sits in the model and may last until it is updated |
 | Unclear                                    | None of the above                                                                                                                           | Say so; check this question with more runs or on another platform                                                                                                                                                                                     |
 
 - **Limits of looking from outside.** Fetching a page doesn't reliably show its raw HTML. If main content seems to be missing, that is a suspicion for the web team to confirm in the page source, never a finding. A firewall that blocks bots can't be seen at all.
+- **Whose page it is.** Judge by who runs the site, not by the tool's label: without tracked competitors, a tool may call their sites "third party". Both rows can apply to one question.
 - **Cited pages.** Judge only pages you could read, or whose content the user described; mark the latter "according to the user". Fetch at most 20 without asking, the most often cited first. List the others as unread.
 - **Snippet limits** may be set on purpose. Ask before suggesting to lift them.
 

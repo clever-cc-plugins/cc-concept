@@ -183,3 +183,25 @@ test("locked rows keep their note, and brand tools are detected", () => {
   );
   assert.match(read("_shared/seo-tooling.md"), /`brand`/);
 });
+
+test("competitors' own pages point to own pages, not to the offsite plan", () => {
+  const causes = section(read("ai-visibility/checking.md"), "Causes");
+  const row = causes
+    .split("\n")
+    .find((line) => line.startsWith("| Others are named through their own"));
+  assert.ok(row);
+  assert.match(row, /own page/);
+  assert.doesNotMatch(row, /\| Offsite plan +\|/);
+  assert.match(causes, /tool's label/);
+});
+
+test("zero answers in a tool aren't taken for no AI answer", () => {
+  const text = read("ai-visibility/checking.md");
+  assert.match(section(text, "By tool"), /0 answers[^.]*`not checked`/);
+  assert.match(section(text, "Status"), /`no AI answer` +\|[^|]*asked/);
+});
+
+test("the place a question was asked from is checked", () => {
+  const text = read("ai-visibility/checking.md");
+  assert.match(section(text, "Counting"), /place the question doesn't name/);
+});

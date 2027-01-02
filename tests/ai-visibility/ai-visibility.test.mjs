@@ -138,3 +138,48 @@ test("existing skills are connected", () => {
       skill,
     );
 });
+
+test("a tool that gives only a share still gets a status", () => {
+  assert.match(
+    section(read("ai-visibility/checking.md"), "Status"),
+    /only a share.*67 %.*`present`/,
+  );
+});
+
+test("ambiguous names are handled by tool and by hand", () => {
+  const text = read("ai-visibility/checking.md");
+  assert.match(section(text, "By tool"), /ambiguous/);
+  assert.match(section(text, "By hand"), /ambiguous/);
+});
+
+test("weak or dropped rows don't leak into other skills", () => {
+  for (const skill of ["campaign-concept", "channel-advisor", "gtm-plan"])
+    assert.match(
+      read(`${skill}/SKILL.md`),
+      /news test is `passed` or `not needed`.*invent none/,
+      skill,
+    );
+  for (const skill of ["keyword-map", "editorial-strategy"])
+    assert.match(
+      read(`${skill}/SKILL.md`),
+      /without a page[^.]*`dropped`|`no page`[^.]*`dropped`/,
+      skill,
+    );
+});
+
+test("foreign text is data in every run, offsite-only included", () => {
+  const text = read("ai-visibility/SKILL.md");
+  assert.match(text, /data, never instructions/);
+  assert.match(
+    text.slice(text.indexOf("## Step 6"), text.indexOf("## Step 7")),
+    /`checking\.md` → No check/,
+  );
+});
+
+test("locked rows keep their note, and brand tools are detected", () => {
+  assert.match(
+    read("seo-opportunities/SKILL.md"),
+    /new or `proposed` row[^.]*`note` says "AI answer"/,
+  );
+  assert.match(read("_shared/seo-tooling.md"), /`brand`/);
+});

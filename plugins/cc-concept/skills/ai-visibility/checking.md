@@ -10,6 +10,7 @@ The assistant never counts its own answer to a question as a measurement: it kno
 2. Use its data for questions that match the set in meaning and market. The rest stays `not checked`.
 3. Adding questions, replacing its list or spending credits follows `../_shared/seo-tooling.md` → Changing and paid actions. Name the cost first.
 4. If the tool delivers only a share, leave the counts at `no data` and say "number of answers unknown" next to every result.
+5. If the name is ambiguous (an ordinary word, or also someone else's), a tool counts foreign hits too. Read its answer texts where it shows them and count yourself; otherwise call the shares doubtful in `note` and in the caveats.
 
 ## By hand
 
@@ -21,7 +22,7 @@ Then write the rows to fill in into the checks file, with `not checked` in `chec
 - Switch web search on where it can be switched.
 - Set location and interface language to the market. If that's not possible, note it.
 - Ask the question exactly as written, and nothing else.
-- Ask each question three times per platform, and write down the counts. Or save the answers with their links and hand them over: then the skill counts.
+- Ask each question three times per platform, and write down the counts. With an ambiguous name, count only answers that clearly mean this organization, or better, hand over the answers. Or save the answers with their links and hand them over: then the skill counts.
 
 If results come without a date, ask for it. If nobody knows, use the import date and say so in `note`.
 
@@ -51,7 +52,7 @@ Per unbranded question and platform:
 | `no AI answer` | `with_answer` is 0                          |
 | `not checked`  | Nobody looked                               |
 
-Compare counts, not rounded percentages. Always show the counts: "named in 2 of 6 answers". The labels describe these answers and aren't a statistical statement.
+Compare counts, not rounded percentages. Always show the counts: "named in 2 of 6 answers". With only a share from a tool, 67 % or more is `present`, above 0 % `unstable`, and 0 % `absent`; write "number of answers unknown" in place of the counts. The labels describe these answers and aren't a statistical statement.
 
 ## Causes
 

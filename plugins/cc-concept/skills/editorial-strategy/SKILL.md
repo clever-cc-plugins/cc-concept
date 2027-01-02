@@ -30,9 +30,9 @@ Note silently if present, never ask about: brand voice, existing content invento
 
 **Contribution verdicts.** SEO research may hold a `### Contribution check` table with a verdict per cluster. Follow it and don't judge the topics again:
 
-- Build topic clusters only from clusters marked `go` or `not applicable`, including `go (user's choice)`. Clusters without a verdict count as `not checked` and stay usable; don't present them as checked.
-- List `open` clusters that fit a pillar as research tasks: the topic, what is missing, and who could know. Where the table says `nothing`, write that the user has no material of their own, so a colleague or new research has to supply it, and don't ask the user again.
-- Name `skip` clusters in one line as left out, with the reason, and say that naming a topic brings it back.
+- Build topic clusters only from clusters marked `go` or `not applicable`, including `go (user's choice)`. Clusters without a verdict count as `not checked` and stay usable; don't present them as checked, and mention in one line that `/cc-concept:seo-research` can judge them.
+- List `open` clusters that fit a pillar as research tasks: the topic, what is missing, and who could know. Where the table says `nothing`, write that the user has no material of their own, so a colleague or new research has to supply it, and don't ask the user again. Write only what may be public: name roles, not people. Close the list with: "Once you have something for a topic, run `/cc-concept:seo-research` with it, then re-run this plan."
+- Name `skip` clusters, including `skip (user's choice)`, in one line as left out, with the reason, and say that naming a topic brings it back. When the user names one, plan it and, after a yes, set its verdict in the SEO research file to `go (user's choice)` per `../_shared/skill-contract.md` → Living context files.
 
 ## Step 2: Gating — Three-State Model
 
@@ -76,7 +76,7 @@ If the user provides a usable answer, proceed **non-degraded**. If the user decl
 
 Infer funnel stage and audience type from loaded context. Present a one-line inference summary and wait for user confirmation or correction before drafting. Include this example format: `"Audience: B2B mid-market · Goal: lead generation · Funnel focus: MOFU"`.
 
-In the same message, ask once, unless context or learnings answer it: "How many pieces a month can you back with something of your own, such as a case, data or an expert's time?" This is not a third gate: without an answer, continue and mark the cadence `estimate`.
+In the same message, ask once, unless context or learnings answer it: "How many pieces a month can you back with something of your own, such as a case, data or an expert's time?" This is not a third gate: without an answer, continue and mark the cadence `estimate`; base it on the material found in context. Write only the number and the kind of material into the plan: leave out customer names, personal names and internal figures from the answer unless the user clears them.
 
 ## Step 4: Generate
 
@@ -86,7 +86,7 @@ Apply Message House from `../_shared/campaign-frameworks.md`. **State the choice
 
 Produce a content strategy that includes:
 
-- **Content pillars** — at least two, each a Message House pillar, each with supporting topic clusters. If a pillar has no usable cluster in the SEO research, say so and show its `open` topics instead of inventing some. If no cluster is usable at all, say at the top that the research tasks come first, and still deliver pillars, mix and cadence.
+- **Content pillars** — at least two, each a Message House pillar, each with supporting topic clusters. Only when the SEO research has a `### Contribution check` table: if a pillar has no usable cluster, say so and show its `open` topics, if any, instead of inventing some. If no cluster is usable at all, say at the top that the research tasks come first or, without `open` topics, that the plan needs new topics from `/cc-concept:seo-research` or a left-out topic brought back. Still deliver pillars, mix and cadence.
 - **Research tasks** — the `open` topics per pillar, and the line on topics left out. Omit this without contribution verdicts.
 - **Content type mix** — a recommended mix of content types (e.g. blog, video, social, case study) with rationale tied to the inferred funnel stage (TOFU skews video/social; BOFU skews case studies/comparisons). Take up format hints from the SEO research, such as a calculator or a searchable list.
 - **Publishing cadence** — a suggested frequency per content type. Original pieces together stay at or below the number from Step 3; posts derived from an original piece don't count.
@@ -95,7 +95,7 @@ Produce a content strategy that includes:
 
 Review the generated content strategy for:
 
-- **Completeness**: All three elements above are present (at least two pillars, each with topic clusters or, where the SEO research offers no usable one, its research tasks; content type mix; publishing cadence).
+- **Completeness**: Pillars, mix and cadence are present (at least two pillars, each with topic clusters or, where the contribution verdicts leave none usable, a note saying so; content type mix; publishing cadence).
 - **Consistency**: All sections reinforce the same strategic focus and business goals.
 - **Clarity**: The pillars are defensible and grounded in context.
 - **Own contribution**: No `skip` or `open` topic is planned as a piece, and the cadence fits the number from Step 3 or is marked `estimate`.
@@ -130,7 +130,7 @@ Return the content strategy inside clear delimiters:
 
 ## Step 6.5: Register output
 
-Write the content strategy document to `context/content-strategy.md` by convention. **Apply collision-check logic**: if the file already exists, append a `-N` suffix before `.md` (try `-2`, then `-3`, etc.) until a filename that does not already exist is found. Never overwrite an existing file.
+Write the content strategy document to `context/content-strategy.md` by convention. **Apply collision-check logic**: if the file already exists, append a `-N` suffix before `.md` (try `-2`, then `-3`, etc.) until a filename that does not already exist is found. Never overwrite an existing file; only a file this run created may be updated, for example when the user brings a topic back.
 
 Confirm the file was created, then add a row to the `## Context files` table in `CLAUDE.md`. Use this format:
 

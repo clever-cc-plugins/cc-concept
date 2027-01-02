@@ -52,7 +52,7 @@
 
 **Files:** Modify `plugins/cc-concept/skills/seo-opportunities/SKILL.md` (finding 5, top 5, skip list), `plugins/cc-concept/skills/rank-tracking-set/SKILL.md` (Step 4, sentence on `seo-research.md` as source), `README.md` (rows of the skills whose described behavior changes)
 
-- [ ] **Step 1: Failing check.** In `seo-opportunities`: `interchangeable, per SEO research`, `collect an own contribution first`. In `rank-tracking-set`: a line with both `seo-research.md` and `skip`. In both: `not checked` near the new rule, for older files. Run, expect missing.
+- [ ] **Step 1: Failing check.** In `seo-opportunities`: `sorted out, per SEO research`, `collect an own contribution first`. In `rank-tracking-set`: a line with both `seo-research.md` and `skip`. In both: `not checked` near the new rule, for older files. Run, expect missing.
 - [ ] **Step 2:** Edit per spec §3; README one clause per row.
 - [ ] **Step 3:** Run the check, expect all found. `git diff` shows no changed CSV header. Commit: `✨ feat(seo-opportunities,rank-tracking-set): respect the contribution verdicts`.
 

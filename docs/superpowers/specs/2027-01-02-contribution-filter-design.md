@@ -51,7 +51,7 @@ A contribution is own data, first-hand experience, a position with a reason, an 
 3. `nothing`, and a short answer is enough → `skip`
 4. Everything else → `open`
 
-The verdict carries its reason in a column of its own. A `skip` that rests on an estimate says so. If the user names a contribution for a topic with fit `none`, it stays `skip`, and the skill says so and that the user can overrule it. An `open` topic the user has nothing for is recorded as such, and the user isn't asked again. What the user says counts as a source ("the user, this session").
+The verdict carries its reason in a column of its own. A `skip` that rests on an estimate says so. If the user names a contribution for a topic with fit `none`, it stays `skip`, and the skill says so and that the user can overrule it. An `open` topic the user has nothing for is recorded as such, and the user isn't asked again. What the user says counts as a source ("the user, YYYY-MM-DD").
 
 The user can overrule any verdict; it is then written as `go (user's choice)` or `skip (user's choice)`, and later runs keep it.
 
@@ -61,7 +61,7 @@ The user can overrule any verdict; it is then written as `go (user's choice)` or
 
 **Output.** A table `### Contribution check` after the cluster table, keyed by market and pillar topic. Clusters are listed by verdict (`go`, `open`, `not applicable`, `skip`), within a verdict `core` before `adjacent`, then by the existing score. Summary line: how many per verdict.
 
-**Older files** without the table count as `not checked` for every cluster, and the other skills treat them as before. Partial re-runs carry verdicts over unchanged. A cluster that was renamed, merged or split so that it answers a different question is judged anew; the verdict of a removed cluster goes with it.
+**Older files** without the table count as `not checked` for every cluster, and so does any cluster without a row, and the other skills treat them as before. Partial re-runs carry verdicts over unchanged. A cluster that was renamed, merged or split so that it answers a different question is judged anew; the verdict of a removed cluster goes with it.
 
 ### 2. `editorial-strategy`
 
@@ -73,9 +73,13 @@ The user can overrule any verdict; it is then written as `go (user's choice)` or
 
 ### 3. `seo-opportunities` and `rank-tracking-set`
 
-- `content-gap`: `skip` clusters produce no row; they appear in the skip list under "interchangeable, per SEO research" with count and examples. For `open` clusters the action starts with "collect an own contribution first".
-- On re-runs, an existing `proposed` content-gap row whose cluster is now `skip` stays in the file per the re-run rules, but takes no place in the top 5.
+- `content-gap`: `skip` clusters produce no row; they appear in the skip list under "sorted out, per SEO research" with count and examples. For `open` clusters the action starts with "collect an own contribution first".
+- On re-runs, an existing `proposed` content-gap row whose cluster is now `skip` stays in the file per the re-run rules, but takes no place in the top 5. A row the team already approved keeps its place, and the conflict is reported.
 - `rank-tracking-set`, when it draws on `seo-research.md` instead of a map, leaves `skip` clusters out of the `opportunity` group. Keywords the site already ranks for stay in `protective`.
+
+### User's choice and later contributions
+
+All consumers treat `go (user's choice)` as `go` and `skip (user's choice)` as `skip`. A contribution that turns up later goes in through a verdict update in `seo-research`, without new keyword research. `content-gap` rows are keyed by market, type and pillar topic, because they have no URL.
 
 ### Connection to cc-content
 

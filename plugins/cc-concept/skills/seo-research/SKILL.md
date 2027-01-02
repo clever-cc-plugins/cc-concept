@@ -157,15 +157,15 @@ Proceed to Step 5 with the evidence tables.
 
 ## Step 4d: Contribution check
 
-Volume and realism say whether a topic is worth ranking for, not whether this organization has anything to add to it. Judge every cluster whose intent is mainly informational before it goes into the output. Clusters with another main intent get the verdict `not applicable`: on product, service and contact pages the offer is the contribution. Skip this step in a run that only compares term variants.
+Volume and realism say whether a topic is worth ranking for, not whether this organization has anything to add to it. Judge every cluster this run researched whose intent is mainly informational before it goes into the output. Judge carried-over `not checked` clusters only when the user asks; offer it in one line. Clusters with another main intent get the verdict `not applicable`: on product, service and contact pages the offer is the contribution. Skip this step in a run that only compares term variants.
 
 **Judge per cluster:**
 
-- **Fit** — `core`: the offer helps with the problem behind the question. `adjacent`: same audience, but the offer doesn't address the problem. `none`: neither.
-- **Own contribution** — own data, first-hand experience, a position with a reason, an own tool or method, or a statement from a named expert, as one line with its source: a context file, or "the user, this session". General claims such as "years of experience" don't count. `nothing` when the user said there is nothing; `open` when nobody has said anything yet. Never guess one.
+- **Fit** — `core`: the offer helps with the problem behind the question. `adjacent`: same audience, but the offer doesn't address the problem. `none`: neither. If neither context nor the user has named the offer, ask for it in the same message as the table and mark no fit as `none` before the answer.
+- **Own contribution** — own data, first-hand experience, a position with a reason, an own tool or method, or a statement from a named expert, as one line with its source: a context file, or "the user, YYYY-MM-DD". General claims such as "years of experience" don't count. `nothing` when the user said there is nothing; `open` when nobody has said anything yet. Never guess one.
 - **Short answer enough** — `yes` or `no`. With SERP analysis: does an AI answer or a featured snippet settle the question? Otherwise judge from the question and mark it `(estimate)`.
 
-**Ask once, for all clusters.** Fill in what the loaded context supports. Then show the whole table in one message, and ask the user to correct anything in it, including the fit, and to add in a few words what only they can say per topic. There is no second round: rows the user doesn't address stay `open`. Don't ask again about rows an earlier run already answered, `nothing` included.
+**Ask once, for all clusters.** Split or remove incoherent clusters first. Fill in what the loaded context supports. Then show the whole table in one message, and ask the user to correct anything in it, including the fit, and to add in a few words what only they can say per topic. There is no second round: rows the user doesn't address stay `open`. Don't ask again about rows an earlier run already answered, `nothing` included.
 
 **Verdict, first match wins:**
 
@@ -176,7 +176,9 @@ Volume and realism say whether a topic is worth ranking for, not whether this or
 
 Give each verdict a short reason. High volume never overrules `skip`. When a `skip` rests on an estimate, the reason says so. When the user named a contribution for a topic with fit `none`, say that it stays `skip` because the offer doesn't address it, and that they can overrule this. The user can overrule any verdict at any time: write it as `go (user's choice)` or `skip (user's choice)`, and keep it in later runs.
 
-**Confidential details.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures (e.g. "leak searches logged in 2026", not the numbers) unless the user clears them. Say which details you left out, and store them nowhere else, learnings included.
+**Verdict updates only.** When the user only brings a contribution for a listed topic, overrules a verdict, or wants `not checked` clusters judged, skip Steps 3 to 4c, apply this step to those rows alone, and update the file per Step 7.
+
+**Confidential details.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures; for an expert, write the role (e.g. "leak searches logged in 2026", not the numbers) unless the user or the context file clears them. Say which details you left out, and store them nowhere else, learnings included.
 
 **Tool instead of text.** When searchers want to calculate, compare or look something up, add a format hint to the reason: a calculator, a comparison tool or a searchable list.
 
@@ -194,7 +196,7 @@ Review the output in two passes before showing it.
 - Every row names its market, and every volume says country or global.
 - Every conversion target names the goal it serves and has an intent verdict.
 - When domain data exists, every keyword has a realism tier.
-- Every cluster has a contribution verdict that follows the rules in Step 4d or is marked as the user's choice, and every named contribution has a source.
+- Every cluster this run researched has a contribution verdict that follows the rules in Step 4d or is marked as the user's choice; carried-over clusters keep theirs or stay `not checked`. Every named contribution has a source.
 
 **Quality review** (improve where reasonable; doesn't block on its own):
 
@@ -202,7 +204,7 @@ Review the output in two passes before showing it.
 - **Strategic fit:** Clusters align with the organization's actual offer and conversion goals.
 - **Funnel coverage:** Clusters span awareness, consideration, and decision stages where the model calls for it.
 
-If a cluster is incoherent, split it or remove it. An informational cluster that is off-strategy stays in the output as `skip`, so the decision is visible; remove any other off-strategy cluster.
+If a cluster is incoherent, split it or remove it. An informational cluster with fit `none` stays in the output as `skip`, so the decision is visible; remove an off-strategy cluster with another main intent.
 
 ## Step 6: Delimited output
 
@@ -223,7 +225,7 @@ Present the output in a single delimited block. Leave out sections the run didn'
 
 | Market | Pillar Topic | Fit | Own contribution | Short answer enough | Verdict | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| [de-DE] | [Pillar keyword] | [core / adjacent / none] | [one line — source; or open / nothing] | [yes / no, with (estimate) where judged without SERP data] | [go / open / skip / not applicable, or with (user's choice)] | [short reason, format hint] |
+| [de-DE] | [Pillar keyword] | [core / adjacent / none] | [one line — source; or open / nothing] | [yes / no, with (estimate) where judged without SERP data] | [go / open / skip / not applicable / not checked, or with (user's choice)] | [short reason, format hint] |
 
 [Count per verdict. For skip: "Name a topic to bring it back."]
 
@@ -243,20 +245,20 @@ Present the output in a single delimited block. Leave out sections the run didn'
 - **Estimated Demand Signal:** with tools, volume (country or global) and difficulty (e.g. "850/mo (country), KD 35"); in the fallback, the proxy signals marked `estimate` (e.g. "estimate: recurring PAA questions + 3 competitors covering this + SME confirmation").
 - **Realism:** the tier from Step 3b; marked `estimate` when calibration used the fallback.
 - **Rationale:** why the cluster is worth investing in.
-- **Order:** list the clusters in both tables by verdict (`go`, `open`, `not applicable`, `skip`), within a verdict `core` before `adjacent`, then by the score from Step 4a.
+- **Order:** list the clusters in both tables by verdict (`go`, `open`, `not applicable`, `skip`, `not checked`), within a verdict by fit (`core`, `adjacent`, `none`), then by the score from Step 4a, or in the fallback by the strength of the demand signals. `not applicable` rows get `—` for fit, own contribution and short answer.
 
 ## Step 7: Register output and log learnings
 
 Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions, every changed verdict, and the own contributions as they will be written. In term-variant mode, write only decided terms; if no term was decided this session, write nothing. If only Step 4c ran, a term was decided and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
 
-**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted. Contribution verdicts carry over with their cluster; clusters without one count as `not checked` and are listed last. If a cluster was renamed, merged or split so that it answers a different question, judge it anew, even if the old verdict was the user's choice, and say so. The verdict of a removed cluster goes with it.
+**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted. Contribution verdicts carry over with their cluster; clusters without one count as `not checked`. If a cluster was renamed, merged or split so that it answers a different question, judge it anew, even if the old verdict was the user's choice, drop the old volume and difficulty unless they were measured for the new pillar keyword, and say so. The verdict of a removed cluster goes with it.
 
 **Which file.** If Step 1 found siblings and the user picked one as current, write to that file instead of `context/seo-research.md`. Then offer to re-point the Context-files row to it and to retire the rows of the other files, so downstream skills load the current one.
 
 Confirm the file was written. If the `## Context files` table in `CLAUDE.md` has no row for it yet, add one; never add a second row. Use this format:
 
 ```markdown
-| SEO research | `context/seo-research.md` | SEO research: keyword validation, topic clusters, search volume analysis, conversion targets, term decisions, competitive keyword gaps, funnel-stage coverage |
+| SEO research | `context/seo-research.md` | SEO research: keyword validation, topic clusters, search volume analysis, own contributions per topic, conversion targets, term decisions, competitive keyword gaps, funnel-stage coverage |
 ```
 
 The Summary must explicitly name "keyword", "SEO", "topic cluster", and "search volume" — this wording is what makes the file legible to `editorial-strategy`'s Step 1 context-loading without that skill needing an edit. It is functionally part of this requirement, not cosmetic.

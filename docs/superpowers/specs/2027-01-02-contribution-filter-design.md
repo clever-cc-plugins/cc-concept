@@ -73,7 +73,7 @@ The user can overrule any verdict; it is then written as `go (user's choice)` or
 
 - `content-gap`: `skip` clusters produce no row; they appear in the skip list under "interchangeable, per SEO research" with count and examples. For `open` clusters the action starts with "collect an own contribution first".
 - On re-runs, an existing `proposed` content-gap row whose cluster is now `skip` stays in the file per the re-run rules, but takes no place in the top 5.
-- `rank-tracking-set`, when it draws on `seo-research.md` instead of a map, leaves `skip` clusters out.
+- `rank-tracking-set`, when it draws on `seo-research.md` instead of a map, leaves `skip` clusters out of the `opportunity` group. Keywords the site already ranks for stay in `protective`.
 
 ### Connection to cc-content
 

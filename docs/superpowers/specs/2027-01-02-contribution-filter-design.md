@@ -79,7 +79,7 @@ The user can overrule any verdict; it is then written as `go (user's choice)` or
 
 ### User's choice and later contributions
 
-All consumers treat `go (user's choice)` as `go` and `skip (user's choice)` as `skip`. A contribution that turns up later goes in through a verdict update in `seo-research`, without new keyword research. `content-gap` rows are keyed by market, type and pillar topic, because they have no URL.
+All consumers treat `go (user's choice)` as `go` and `skip (user's choice)` as `skip`. A contribution that turns up later goes in through a verdict update in `seo-research`, without new keyword research. `content-gap` rows are keyed by market, type and pillar topic, because they have no URL. Rows from older files are matched to their cluster once and get the pillar topic, so nothing is added twice.
 
 ### Connection to cc-content
 

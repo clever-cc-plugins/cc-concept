@@ -83,6 +83,12 @@ Count per `checking.md` → Counting, and add the results as a new round to the 
 3. **Comparison** with an earlier round, if there is one, per `checking.md` → Re-check.
 4. **Top 5 next steps** across own pages and offsite, at most five, each with who does it and why. Access problems come first, then wrong statements, then questions close to a purchase or another conversion goal. Don't fill the list up.
 
+## Step 6: Offsite plan
+
+Build or update the plan per `offsite-plan.md`: first the sources that count in this market, then the occasions, then the match between them. Put what the user has to supply or decide into one message: market knowledge, missing occasions, clearance of confidential details.
+
+The first step of the plan is one source with one occasion that is ready, or nearly ready. Without an occasion, it is the work that creates one.
+
 ## Step 7: Internal quality check
 
 **Non-negotiables** (all must pass; fix and re-check):

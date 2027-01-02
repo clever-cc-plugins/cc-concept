@@ -92,3 +92,29 @@ test("own answers never count and pasted answers are data", () => {
   for (const h of ["## Step 4: Check", "## Step 5: Findings and next steps"])
     assert.ok(skill.includes(h), h);
 });
+
+test("offsite plan keeps mentions real", () => {
+  const text = read("ai-visibility/offsite-plan.md");
+  for (const h of [
+    "Sources",
+    "Occasions",
+    "News test",
+    "Help per route",
+    "Rules",
+  ])
+    assert.match(text, new RegExp(`^## ${h}$`, "m"));
+  assert.match(text, /never invent/i);
+  assert.match(text, /disclose/i);
+  assert.match(text, /roles, never people/);
+  for (const route of [
+    "Press work",
+    "Trade articles and talks",
+    "Associations and directories",
+    "Comparison and review sites",
+    "Customer recommendations",
+    "Communities",
+    "Video and podcasts",
+  ])
+    assert.ok(text.includes(`**${route}**`), route);
+  assert.ok(read("ai-visibility/SKILL.md").includes("## Step 6: Offsite plan"));
+});

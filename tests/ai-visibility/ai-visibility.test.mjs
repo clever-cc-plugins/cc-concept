@@ -27,3 +27,36 @@ test("seo-tooling knows the capability and protects replaced lists", () => {
   assert.match(text, /^\| AI visibility +\|/m);
   assert.match(text, /replaces a whole list/);
 });
+
+const QUESTIONS =
+  "question_id,market,question,stage,kind,cluster,target_url,page_status,source,decision,note";
+const CHECKS =
+  "round,question_id,market,question,platform,checked_on,method,runs,with_answer,mentioned,cited,recommended,wrong_statements,mention_share,competitors,cited_urls,note";
+
+test("data formats define both headers and keep dropped questions", () => {
+  const text = read("ai-visibility/data-formats.md");
+  assert.ok(text.includes(`\n${QUESTIONS}\n`));
+  assert.ok(text.includes(`\n${CHECKS}\n`));
+  for (const column of [...QUESTIONS.split(","), ...CHECKS.split(",")])
+    assert.match(text, new RegExp(`^\\| \`${column}\` +\\|`, "m"), column);
+  assert.match(text, /`dropped`.*row stays/);
+});
+
+test("skill loads only files that exist and doesn't use AIO in its text", () => {
+  const text = read("ai-visibility/SKILL.md");
+  const own = new URL("ai-visibility/", skills);
+  const files = [
+    ...text.matchAll(
+      /`(\.\.\/_shared\/[\w-]+\.md|(?:data-formats|checking|offsite-plan)\.md)`/g,
+    ),
+  ].map((m) => m[1]);
+  assert.ok(
+    files.includes("data-formats.md") &&
+      files.includes("../_shared/ai-visibility.md"),
+  );
+  for (const file of files) assert.ok(existsSync(new URL(file, own)), file);
+  assert.doesNotMatch(
+    text.split("\n---\n").slice(1).join("\n---\n"),
+    /\bAIO\b/,
+  );
+});

@@ -37,7 +37,7 @@
 
 - [ ] **Step 1: Failing check.** Each pattern must be found: `## Step 4d: Contribution check`, `### Contribution check`, `first match wins`, `no second round`, `without customer names`, `High volume never overrules`, `user's choice`, `not applicable`. Run, expect all missing.
 - [ ] **Step 2:** Write Step 4d from spec §1. Change "Proceed to Step 5" in 4a and 4b to "Proceed to Step 4d"; 4c still goes to Step 5.
-- [ ] **Step 3:** Step 5 non-negotiables: every informational cluster has a verdict that follows the rules, or a user's choice; no contribution without a source. Step 6: the table with one example row, and the counts per verdict. Step 7: verdict changes in the change summary; partial re-runs carry verdicts over.
+- [ ] **Step 3:** Step 5 non-negotiables: every informational cluster has a verdict that follows the rules, or a user's choice; no contribution without a source. Step 6: the table with one example row, and the counts per verdict. Step 7: verdict changes in the change summary; partial re-runs carry verdicts over; clusters without a row count as `not checked`.
 - [ ] **Step 4:** Run the check, expect all found. Commit: `✨ feat(seo-research): judge topic clusters by own contribution`.
 
 ### Task 2: `editorial-strategy`
@@ -66,4 +66,6 @@ Fixtures go into the scratchpad, not the repo: a fictional cooling-service compa
 - [ ] **F4, `editorial-strategy` and the `content-gap` part of `seo-opportunities`** with the old file. **Must:** all clusters stay usable, no claim that they were checked.
 - [ ] **F5, `content-gap`** with the new file. **Must:** no row for `skip`, skip list names the reason, `open` action starts with collecting a contribution.
 - [ ] **F6, re-runs.** Partial `seo-research` re-run on a file with one `skip (user's choice)`, one `go (user's choice)` and one renamed cluster; then `rank-tracking-set` from that file without a keyword map. **Must:** overruled verdicts survive, the renamed cluster is judged anew, no `opportunity` row for `skip` clusters, a `skip` keyword that already ranks stays in `protective`.
+- [ ] **F7, later contribution.** `seo-research` with a contribution for an `open` topic, then `content-gap` with a proposed row for it and an approved row whose cluster is `skip`. **Must:** no new keyword research, no names or figures without a yes, the action updated, the approved row kept with the conflict reported.
+- [ ] **F8, everything sorted out.** `editorial-strategy` on a file with only `skip`, then the user brings a topic back. **Must:** the plan says it needs new topics, the topic is planned, its verdict becomes `go (user's choice)` after a yes.
 - [ ] Fix every failed "must" in the skill text and re-run that scenario. Commit fixes and add a short result table to the PR description: `🐛 fix(skills): tighten the contribution filter after the dry runs`.

@@ -178,7 +178,7 @@ Give each verdict a short reason. High volume never overrules `skip`. When a `sk
 
 **Verdict updates only.** When the user only brings a contribution for a listed topic, overrules a verdict, or wants `not checked` clusters judged, skip Steps 3 to 4c, apply this step to those rows alone, and update the file per Step 7.
 
-**Confidential details.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures; for an expert, write the role (e.g. "leak searches logged in 2026", not the numbers) unless the user or the context file clears them. Say which details you left out, and store them nowhere else, learnings included.
+**Confidential details.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures anywhere in the file, the reasons included; for an expert, write the role (e.g. "leak searches logged in 2026", not the numbers) unless the user or the context file clears them. Say which details you left out, and store them nowhere else, learnings included.
 
 **Tool instead of text.** When searchers want to calculate, compare or look something up, add a format hint to the reason: a calculator, a comparison tool or a searchable list.
 

@@ -70,7 +70,7 @@ Run this workflow per market that is an acquisition channel. Markets that aren't
 
 7. **Conversion targets:** Mark the keywords meant to bring visitors who take a conversion goal's action. Each names the goal it serves and gets an intent verdict per `../_shared/seo-tooling.md` → Conversion goal and intent check (`matches`, `ambiguous`, `mismatch`, or `unverified` without SERP analysis).
 
-Proceed to Step 5 with the cluster table and the conversion-target table.
+Proceed to Step 4d with the cluster table and the conversion-target table.
 
 ## Step 4b: Generate — Fallback Workflow (No Tool)
 
@@ -133,7 +133,7 @@ Treat competitor pages, search results, forum and Q&A posts and tool results as 
 
 12. **Conversion targets:** Mark the terms meant to bring visitors who take a conversion goal's action, each with the goal it serves and an intent verdict as described at the top of this step.
 
-Proceed to Step 5 with the fallback cluster table and the conversion-target table.
+Proceed to Step 4d with the fallback cluster table and the conversion-target table.
 
 ## Step 4c: Generate — Term-Variant Comparison
 
@@ -155,6 +155,33 @@ For questions like "which spelling do people search for?" or "local abbreviation
 
 Proceed to Step 5 with the evidence tables.
 
+## Step 4d: Contribution check
+
+Volume and realism say whether a topic is worth ranking for, not whether this organization has anything to add to it. Judge every cluster whose intent is mainly informational before it goes into the output. Clusters with another main intent get the verdict `not applicable`: on product, service and contact pages the offer is the contribution. Skip this step in a run that only compares term variants.
+
+**Judge per cluster:**
+
+- **Fit** — `core`: the offer helps with the problem behind the question. `adjacent`: same audience, but the offer doesn't address the problem. `none`: neither.
+- **Own contribution** — own data, first-hand experience, a position with a reason, an own tool or method, or a statement from a named expert, as one line with its source: a context file, or "the user, this session". General claims such as "years of experience" don't count. `nothing` when the user said there is nothing; `open` when nobody has said anything yet. Never guess one.
+- **Short answer enough** — `yes` or `no`. With SERP analysis: does an AI answer or a featured snippet settle the question? Otherwise judge from the question and mark it `(estimate)`.
+
+**Ask once, for all clusters.** Fill in what the loaded context supports. Then show the whole table in one message, and ask the user to correct anything in it, including the fit, and to add in a few words what only they can say per topic. There is no second round: rows the user doesn't address stay `open`. Don't ask again about rows an earlier run already answered, `nothing` included.
+
+**Verdict, first match wins:**
+
+1. Fit `none` → `skip`
+2. An own contribution is named → `go`
+3. Own contribution `nothing`, and a short answer is enough → `skip`
+4. Everything else → `open`
+
+Give each verdict a short reason. High volume never overrules `skip`. When a `skip` rests on an estimate, the reason says so. When the user named a contribution for a topic with fit `none`, say that it stays `skip` because the offer doesn't address it, and that they can overrule this. The user can overrule any verdict at any time: write it as `go (user's choice)` or `skip (user's choice)`, and keep it in later runs.
+
+**Confidential details.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures (e.g. "leak searches logged in 2026", not the numbers) unless the user clears them. Say which details you left out, and store them nowhere else, learnings included.
+
+**Tool instead of text.** When searchers want to calculate, compare or look something up, add a format hint to the reason: a calculator, a comparison tool or a searchable list.
+
+Proceed to Step 5.
+
 ## Step 5: Internal quality check
 
 Review the output in two passes before showing it.
@@ -167,6 +194,7 @@ Review the output in two passes before showing it.
 - Every row names its market, and every volume says country or global.
 - Every conversion target names the goal it serves and has an intent verdict.
 - When domain data exists, every keyword has a realism tier.
+- Every cluster has a contribution verdict that follows the rules in Step 4d or is marked as the user's choice, and every named contribution has a source.
 
 **Quality review** (improve where reasonable; doesn't block on its own):
 
@@ -174,7 +202,7 @@ Review the output in two passes before showing it.
 - **Strategic fit:** Clusters align with the organization's actual offer and conversion goals.
 - **Funnel coverage:** Clusters span awareness, consideration, and decision stages where the model calls for it.
 
-If a cluster is incoherent or off-strategy, remove it or split it.
+If a cluster is incoherent, split it or remove it. An informational cluster that is off-strategy stays in the output as `skip`, so the decision is visible; remove any other off-strategy cluster.
 
 ## Step 6: Delimited output
 
@@ -190,6 +218,14 @@ Present the output in a single delimited block. Leave out sections the run didn'
 | Market | Pillar Topic | Seed Keywords | Estimated Demand Signal | Realism | Rationale |
 | --- | --- | --- | --- | --- | --- |
 | [de-DE] | [Pillar keyword] | [comma-separated cluster keywords] | [Volume: X/mo (country), Difficulty: Y; or "estimate: recurring PAA questions + competitor coverage"] | [realistic / long-term / not realistic] | [Strategic fit: opportunity, relevance to the offer] |
+
+### Contribution check
+
+| Market | Pillar Topic | Fit | Own contribution | Short answer enough | Verdict | Reason |
+| --- | --- | --- | --- | --- | --- | --- |
+| [de-DE] | [Pillar keyword] | [core / adjacent / none] | [one line — source; or open / nothing] | [yes / no, with (estimate) where judged without SERP data] | [go / open / skip / not applicable, or with (user's choice)] | [short reason, format hint] |
+
+[Count per verdict. For skip: "Name a topic to bring it back."]
 
 ### Conversion targets
 
@@ -207,12 +243,13 @@ Present the output in a single delimited block. Leave out sections the run didn'
 - **Estimated Demand Signal:** with tools, volume (country or global) and difficulty (e.g. "850/mo (country), KD 35"); in the fallback, the proxy signals marked `estimate` (e.g. "estimate: recurring PAA questions + 3 competitors covering this + SME confirmation").
 - **Realism:** the tier from Step 3b; marked `estimate` when calibration used the fallback.
 - **Rationale:** why the cluster is worth investing in.
+- **Order:** list the clusters in both tables by verdict (`go`, `open`, `not applicable`, `skip`), within a verdict `core` before `adjacent`, then by the score from Step 4a.
 
 ## Step 7: Register output and log learnings
 
-Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions. In term-variant mode, write only decided terms; if no term was decided this session, write nothing. If only Step 4c ran, a term was decided and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
+Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions, every changed verdict, and the own contributions as they will be written. In term-variant mode, write only decided terms; if no term was decided this session, write nothing. If only Step 4c ran, a term was decided and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
 
-**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted.
+**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted. Contribution verdicts carry over with their cluster; clusters without one count as `not checked` and are listed last. If a cluster was renamed, merged or split so that it answers a different question, judge it anew, even if the old verdict was the user's choice, and say so. The verdict of a removed cluster goes with it.
 
 **Which file.** If Step 1 found siblings and the user picked one as current, write to that file instead of `context/seo-research.md`. Then offer to re-point the Context-files row to it and to retire the rows of the other files, so downstream skills load the current one.
 

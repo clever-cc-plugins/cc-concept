@@ -28,6 +28,12 @@ the **Summary** column semantically — never against a label or filename:
 
 Note silently if present, never ask about: brand voice, existing content inventory, competitive landscape, SEO research (`seo-research` output: keyword-validated topic clusters, search volume, conversion targets, term decisions), and a prior strategy performance review (`strategy-performance-review` output) if registered — factor validated/invalidated pillar bets into the strategy. If SEO research is loaded, build each pillar's topic clusters from its keyword-validated topic clusters where they fit the pillar, prefer clusters marked `realistic`, and use its term decisions for naming.
 
+**Contribution verdicts.** SEO research may hold a `### Contribution check` table with a verdict per cluster. Follow it and don't judge the topics again:
+
+- Build topic clusters only from clusters marked `go` or `not applicable`, including `go (user's choice)`. Clusters without a verdict count as `not checked` and stay usable; don't present them as checked.
+- List `open` clusters that fit a pillar as research tasks: the topic, what is missing, and who could know. Where the table says `nothing`, write that the user has no material of their own, so a colleague or new research has to supply it, and don't ask the user again.
+- Name `skip` clusters in one line as left out, with the reason, and say that naming a topic brings it back.
+
 ## Step 2: Gating — Three-State Model
 
 This skill gates on **exactly two** needs: **business goals** and **target audience**.
@@ -70,6 +76,8 @@ If the user provides a usable answer, proceed **non-degraded**. If the user decl
 
 Infer funnel stage and audience type from loaded context. Present a one-line inference summary and wait for user confirmation or correction before drafting. Include this example format: `"Audience: B2B mid-market · Goal: lead generation · Funnel focus: MOFU"`.
 
+In the same message, ask once, unless context or learnings answer it: "How many pieces a month can you back with something of your own, such as a case, data or an expert's time?" This is not a third gate: without an answer, continue and mark the cadence `estimate`.
+
 ## Step 4: Generate
 
 Apply Message House from `../_shared/campaign-frameworks.md`. **State the choice before generating:**
@@ -78,17 +86,19 @@ Apply Message House from `../_shared/campaign-frameworks.md`. **State the choice
 
 Produce a content strategy that includes:
 
-- **Content pillars** — at least two, each a Message House pillar, each with supporting topic clusters.
-- **Content type mix** — a recommended mix of content types (e.g. blog, video, social, case study) with rationale tied to the inferred funnel stage (TOFU skews video/social; BOFU skews case studies/comparisons).
-- **Publishing cadence** — a suggested frequency per content type.
+- **Content pillars** — at least two, each a Message House pillar, each with supporting topic clusters. If a pillar has no usable cluster in the SEO research, say so and show its `open` topics instead of inventing some. If no cluster is usable at all, say at the top that the research tasks come first, and still deliver pillars, mix and cadence.
+- **Research tasks** — the `open` topics per pillar, and the line on topics left out. Omit this without contribution verdicts.
+- **Content type mix** — a recommended mix of content types (e.g. blog, video, social, case study) with rationale tied to the inferred funnel stage (TOFU skews video/social; BOFU skews case studies/comparisons). Take up format hints from the SEO research, such as a calculator or a searchable list.
+- **Publishing cadence** — a suggested frequency per content type. Original pieces together stay at or below the number from Step 3; posts derived from an original piece don't count.
 
 ## Step 5–6: Quality check and delimited output
 
 Review the generated content strategy for:
 
-- **Completeness**: All three elements above are present (at least two pillars, each with topic clusters; content type mix; publishing cadence).
+- **Completeness**: All three elements above are present (at least two pillars, each with topic clusters or, where the SEO research offers no usable one, its research tasks; content type mix; publishing cadence).
 - **Consistency**: All sections reinforce the same strategic focus and business goals.
 - **Clarity**: The pillars are defensible and grounded in context.
+- **Own contribution**: No `skip` or `open` topic is planned as a piece, and the cadence fits the number from Step 3 or is marked `estimate`.
 
 Fix any gaps before proceeding.
 

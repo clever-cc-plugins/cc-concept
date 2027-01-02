@@ -24,9 +24,11 @@ Five skills apply a named framework from general knowledge, with no dedicated `d
 | `strategy-onboarding`         | None                                           | Interview and setup process skill; no framework to research                                                                                                                                                                            |
 | `strategy-performance-review` | None                                           | Bet-verdict process skill; no framework to research                                                                                                                                                                                    |
 
+One prompt covers a topic that cuts across skills instead of a single skill's framework: [ai-search-visibility.md](ai-search-visibility.md) researches visibility in AI-generated answers (GEO/AIO), as the basis for extending the SEO skills of cc-concept and cc-content.
+
 ## Using a Prompt
 
 1. Open the prompt file for the skill you want to strengthen.
 2. Paste the delimited prompt block into a "deep research" AI tool (Claude, ChatGPT, Gemini, Perplexity, or similar).
-3. Save the response as Markdown under `docs/research/<skill-name>.md`, following the existing convention (see `docs/research/audience-personas.md` and its siblings).
+3. Save the response as Markdown under `docs/research/<prompt-file-name>.md`, following the existing convention (see `docs/research/audience-personas.md` and its siblings).
 4. Use the research to refine the relevant `_shared/*-frameworks.md` file (or the skill file itself for `gtm-plan`'s launch-type logic). Validate the frameworks already in use, add any well-evidenced ones that the research surfaces, and correct anything the current version got wrong.

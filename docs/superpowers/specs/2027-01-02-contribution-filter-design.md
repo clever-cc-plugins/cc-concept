@@ -51,15 +51,17 @@ A contribution is own data, first-hand experience, a position with a reason, an 
 3. `nothing`, and a short answer is enough → `skip`
 4. Everything else → `open`
 
+The verdict carries its reason in a column of its own. A `skip` that rests on an estimate says so. If the user names a contribution for a topic with fit `none`, it stays `skip`, and the skill says so and that the user can overrule it. An `open` topic the user has nothing for is recorded as such, and the user isn't asked again. What the user says counts as a source ("the user, this session").
+
 The user can overrule any verdict; it is then written as `go (user's choice)` or `skip (user's choice)`, and later runs keep it.
 
-**Confidential material.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures ("leak searches logged in 2026", not the numbers), unless the user clears them.
+**Confidential material.** `seo-research.md` is usually committed. Write contributions without customer names, personal names or internal figures ("leak searches logged in 2026", not the numbers), unless the user clears them. The user sees this version before the file is written, and withheld details are stored nowhere else.
 
 **Tool instead of text.** If searchers want to calculate, compare or look something up, add a format hint: a calculator, a comparison tool or a searchable list.
 
 **Output.** A table `### Contribution check` after the cluster table, keyed by market and pillar topic. Clusters are listed by verdict (`go`, `open`, `not applicable`, `skip`), within a verdict `core` before `adjacent`, then by the existing score. Summary line: how many per verdict.
 
-**Older files** without the table count as `not checked` for every cluster, and the other skills treat them as before. Partial re-runs carry verdicts over unchanged.
+**Older files** without the table count as `not checked` for every cluster, and the other skills treat them as before. Partial re-runs carry verdicts over unchanged. A cluster that was renamed, merged or split so that it answers a different question is judged anew; the verdict of a removed cluster goes with it.
 
 ### 2. `editorial-strategy`
 

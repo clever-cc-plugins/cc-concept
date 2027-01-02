@@ -14,7 +14,7 @@
 
 - Skill text in English, no hard-wrapped new paragraphs. Don't rewrap existing text.
 - Verdicts, verbatim: `go`, `open`, `skip`, `not applicable`, `not checked`; overruled: `go (user's choice)`, `skip (user's choice)`.
-- Table heading, verbatim: `### Contribution check`. Columns: Market, Pillar Topic, Fit, Own contribution, Short answer enough, Verdict.
+- Table heading, verbatim: `### Contribution check`. Columns: Market, Pillar Topic, Fit, Own contribution, Short answer enough, Verdict, Reason.
 - The rules for the verdict live only in `seo-research/SKILL.md`. Other skills name verdicts, never the rules.
 - No change to CSV headers, `keyword-map`, `learnings-protocol.md` or `plugin.json`. No reference to cc-content files.
 - Commits: Conventional Commits with gitmoji, plus the session's attribution lines. Run `bash scripts/sync-config-table.sh` before committing; hooks may be inactive.
@@ -65,4 +65,5 @@ Fixtures go into the scratchpad, not the repo: a fictional cooling-service compa
 - [ ] **F3, `editorial-strategy`,** file with only `open` and `skip`, no answer on capacity. **Must:** says that the research tasks come first, invents no topics, marks the cadence `estimate`.
 - [ ] **F4, `editorial-strategy` and the `content-gap` part of `seo-opportunities`** with the old file. **Must:** all clusters stay usable, no claim that they were checked.
 - [ ] **F5, `content-gap`** with the new file. **Must:** no row for `skip`, skip list names the reason, `open` action starts with collecting a contribution.
-- [ ] Fix every failed "must" in the skill text and re-run that scenario. Commit fixes: `🐛 fix(skills): tighten the contribution filter after the dry runs`.
+- [ ] **F6, re-runs.** Partial `seo-research` re-run on a file with one `skip (user's choice)`, one `go (user's choice)` and one renamed cluster; then `rank-tracking-set` from that file without a keyword map. **Must:** overruled verdicts survive, the renamed cluster is judged anew, no `opportunity` row for `skip` clusters, a `skip` keyword that already ranks stays in `protective`.
+- [ ] Fix every failed "must" in the skill text and re-run that scenario. Commit fixes and add a short result table to the PR description: `🐛 fix(skills): tighten the contribution filter after the dry runs`.

@@ -23,7 +23,7 @@ The owner's intent: cc-concept does the concept work, cc-content applies the cri
 - No separate "GEO mode", score or text variant in cc-content.
 - No change to the columns of the keyword map, tracking set or opportunities CSV.
 - No overhaul of the word-count ranges in the cc-content guidelines beyond the one direct-answer rule below.
-- Advertising in AI answers and shopping agents.
+- No advertising in AI answers and shopping agents.
 
 ## Anti-goals
 
@@ -46,11 +46,12 @@ The owner's intent: cc-concept does the concept work, cc-content applies the cri
 | Press releases                                                      | Rarely cited themselves. Their value is the coverage they lead to                                                         | Plausible                                                                           |
 | Single check                                                        | Answers vary from run to run, so one check says little                                                                    | Confirmed across studies                                                            |
 
-Checked against official pages on 2027-01-02, because the reports disagreed:
+Checked on 2027-01-02 through web search results from the official pages, because the reports disagreed. The builder opens each page again before its facts go into a skill:
 
-- Search Console has a generative AI performance report for AI Overviews and AI Mode with impressions, clicks and CTR by page, country and date, and an export. It has no queries and leaves out the Gemini app.
-- Bing Webmaster Tools exports AI citations per page and sampled "grounding queries". These are grouped search phrases, not what users typed.
-- OpenAI treats OAI-SearchBot (search) and GPTBot (training) as separate settings.
+- Search Console has a generative AI performance report for AI Overviews and AI Mode with impressions, clicks and CTR by page, country and date, and an export. It has no queries and leaves out the Gemini app. ([help page](https://support.google.com/webmasters/answer/16984139))
+- Bing Webmaster Tools exports AI citations per page and sampled "grounding queries". These are grouped search phrases, not what users typed. ([help page](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c))
+- OpenAI treats OAI-SearchBot (search) and GPTBot (training) as separate settings. ([documentation](https://developers.openai.com/api/docs/bots))
+- Google says Search ignores `llms.txt`. ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
 
 Still to be checked before it goes into a skill: Anthropic's and Perplexity's crawler pages, and the crawler names of regional platforms. What can't be confirmed from an official page is left out or marked `unverified`.
 
@@ -88,16 +89,16 @@ File `context/ai-visibility-questions.csv`:
 question_id,market,question,stage,kind,cluster,target_url,page_status,source,decision,note
 ```
 
-- `question_id`: market plus number, for example `pt-BR-07`. It never changes or gets reused.
+- `question_id`: market plus number, for example `pt-BR-07`. It never changes or gets reused. Each language of a country is its own market with its own prefix, for example `de-CH` and `fr-CH`.
 - `stage`: `learn`, `compare`, `decide`.
 - `kind`: `unbranded` or `branded`. Branded questions ("What does X cost?") check whether statements are right. They never count towards the mention rate.
 - `cluster`: pillar topic from `seo-research.md`, if any.
 - `target_url`: the one page that should answer it. Several questions may share a page. Empty if none exists.
 - `page_status`: `answers`, `partial`, `no page`, `not checked`.
 - `source`: where the question comes from, for example `People Also Ask`, `support`, `derived from cluster`, `Bing grounding query`.
-- `decision`: `proposed`, `approved`, `changed`, with the same locking as in the keyword map: later runs don't touch `question`, `stage`, `kind`, `target_url` or `note` of decided rows. To drop a question, the user deletes the row.
+- `decision`: `proposed`, `approved`, `changed`, `dropped`, with the same locking as in the keyword map: later runs don't touch `question`, `stage`, `kind`, `target_url` or `note` of decided rows. To drop a question, the user sets `dropped`: the row stays, so its ID can't be reused, and it is no longer checked.
 
-Default size: 12 questions per market, 9 unbranded and 3 branded. The user can choose more. Real customer wording comes first, derived questions second. Questions are written in the market's own language, not translated from another market. Clusters with the verdict `skip` get no questions. Prompt volumes from vendors only help to order questions and are marked `estimate`. Names of customers or people stay out.
+Default size: 12 questions per market, 9 unbranded and 3 branded. The user can choose more. Real customer wording comes first, derived questions second. Questions are written in the market's own language, not translated from another market. Clusters with the verdict `skip` get no questions. Prompt volumes from vendors only help to order questions and are marked `estimate`. Names of customers or people stay out, also of `source` and of answers saved in the project.
 
 **Fit with the SEO rules:** the page keeps its one primary keyword, and questions add to it. A question without a page is not automatically a new page. First check whether an existing page can cover it. Only then it becomes a topic for `seo-research` (with its contribution check) or a `planned` row in `keyword-map`. Never one page per question.
 
@@ -123,7 +124,7 @@ Search Console's generative AI report and Bing's AI report are imported as addit
 
 #### Findings
 
-Per question and platform, from `mention_share`: `present` (67 % or more), `unstable` (1–66 %), `absent` (0), `no AI answer` (`with_answer` is 0), `not checked`. The output shows counts ("2 of 6 answers"), not bare percentages.
+Per question and platform, from the counts: `present` (named in at least two thirds of the answers), `unstable` (named, but less often), `absent` (never named), `no AI answer` (`with_answer` is 0), `not checked`. The output shows counts ("2 of 6 answers"), not bare percentages. When a tool delivers only a share, the same limits apply to the share, and the output says "number of answers unknown".
 
 Then the cause, for every unbranded question that isn't `present` and every wrong statement. Several may apply. Questions that are `not checked` or got `no AI answer` still get the two checks that need no answers, page access and `page_status`; their results are called "possible obstacles", not causes. So the route without a check also delivers a top 5.
 
@@ -134,7 +135,7 @@ Then the cause, for every unbranded question that isn't `present` and every wron
 | Page answers only partly                     | `partial`                                                                                                                       | Blog articles and landing pages: `/cc-content:content-refresh`. Other page types: a short change brief in the output (page, open questions, missing facts) that a person or `/cc-content:long-tail-copy` can work from |
 | Others are named through third-party sources | Cited pages name competitors, not the brand                                                                                     | Offsite plan                                                                                                                                                                                                           |
 | Wrong statement                              | Comparison with organization background                                                                                         | Correct the own page or the cited third-party page. Errors without a source sit in the model and may last until it is updated                                                                                          |
-| Unclear                                      | None of the above                                                                                                               | Say so                                                                                                                                                                                                                 |
+| Unclear                                      | None of the above                                                                                                               | Say so, and check this question with more runs or on another platform                                                                                                                                                  |
 
 Fetching a page doesn't reliably show its raw HTML. "Main content only in JavaScript" is therefore a suspicion for the web team to confirm in the page source, never a finding. The skill gets no extra network permissions for this. Only cited pages that the skill could read are judged. At most 20 pages are fetched without asking. Whether to block training bots is a business decision the skill explains but doesn't make. It never recommends "allow all AI bots".
 
@@ -158,11 +159,11 @@ A section in `context/ai-visibility.md`, in two tables.
 
 `context/ai-visibility.md` is a living context file: setup (markets, platforms, method, date), findings, top 5, offsite plan, caveats, next check, change log. It is registered once in `CLAUDE.md`, and its summary names "questions per page", "AI answers" and "offsite plan", so other skills find it by meaning. The summary avoids "topic clusters" and "keyword research", because the orchestrator would otherwise take it for SEO research.
 
-A re-check uses the same questions, platforms and method. Per market and platform, it counts for how many unbranded questions `mention_share` rose and for how many it fell, comparing only questions checked in both rounds. It says "clearly up" or "clearly down" only when a two-sided sign test over these questions falls below 5 % (for example 6 up and 0 down, or 8 up and 1 down), otherwise "no clear change". Questions are the unit because several runs of one question aren't independent. This also works for tools that deliver only a share. With fewer than six changed questions no verdict is possible, and the skill says so. A changed method, platform or question set starts a new baseline. It doesn't claim which measure caused it. Suggested interval: three months, or eight weeks after a larger measure.
+A re-check uses the same questions, platforms and method. Per market and platform, it counts for how many unbranded questions `mention_share` rose and for how many it fell, comparing only questions checked in both rounds. It says "clearly up" or "clearly down" only when a two-sided sign test over these questions falls below 5 % (for example 6 up and 0 down, or 8 up and 1 down), otherwise "no clear change". Questions are the unit because several runs of one question aren't independent. This also works for tools that deliver only a share. Questions without a change don't count. With fewer than six changed questions no verdict is possible. With nine unbranded questions this will be the usual result, so the skill says it before a re-check. Even a clear result is a signal, not proof. A changed method, platform or question set starts a new baseline. It doesn't claim which measure caused it. Suggested interval: three months, or eight weeks after a larger measure.
 
 ### 2. Shared reference in cc-concept
 
-`_shared/ai-visibility.md` holds the evidence table above in usable form, the bots by purpose (search, training, user request) with the date they were checked, the list of what not to recommend, and a review date six months ahead. After that date, the skill says in one line that the platform facts may be outdated. Skills refer to this file instead of repeating it.
+`_shared/ai-visibility.md` holds the evidence table above in usable form, the bots by purpose (search, training, user request) with the date they were checked, the list of what not to recommend, and a `review_by` date six months ahead. Every platform fact carries its URL and check date, and every evidence row names the reports it rests on. After that date, the skill says in one line that the platform facts may be outdated. Skills refer to this file instead of repeating it.
 
 ### 3. Small extensions in cc-concept
 

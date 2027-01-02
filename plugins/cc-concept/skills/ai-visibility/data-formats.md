@@ -18,7 +18,7 @@ question_id,market,question,stage,kind,cluster,target_url,page_status,source,dec
 | `stage`       | `learn`, `compare` or `decide`                                                                                                                                                        |
 | `kind`        | `unbranded`, or `branded` when the question names the organization or its products                                                                                                    |
 | `cluster`     | Pillar topic from `seo-research.md`, else empty                                                                                                                                       |
-| `target_url`  | The one page that should answer the question; several questions may share a page. Empty if there is none                                                                              |
+| `target_url`  | The one page that should answer the question; several questions may share a page. Empty if there is none or it isn't known; `page_status` says which                                  |
 | `page_status` | `answers`, `partial`, `no page` or `not checked`                                                                                                                                      |
 | `source`      | Where the question comes from, e.g. `People Also Ask`, `support`, `sales`, `Search Console Insights`, `Bing grounding query`, `derived from cluster`. No names of people or customers |
 | `decision`    | `proposed`, `approved`, `changed` or `dropped`                                                                                                                                        |
@@ -28,7 +28,7 @@ question_id,market,question,stage,kind,cluster,target_url,page_status,source,dec
 
 ## Checks
 
-`context/ai-visibility-checks.csv`, one row per round, question and platform. A new round adds rows; older rows are never overwritten.
+`context/ai-visibility-checks.csv`, one row per round, question and platform. A new round adds rows; older rows are never overwritten. Rows prepared for a check by hand hold `not checked` until the results are filled in.
 
 ```
 round,question_id,market,question,platform,checked_on,method,runs,with_answer,mentioned,cited,recommended,wrong_statements,mention_share,competitors,cited_urls,note

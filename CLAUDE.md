@@ -17,6 +17,7 @@ Marketing-strategy skills for Claude Code — positioning, competitive analysis,
 | `.gitignore`                                                     | Git ignore patterns                                                                                                                                  |
 | `CLAUDE.md`                                                      | Project instructions, loaded every message                                                                                                           |
 | `plugins/cc-concept/.claude-plugin/plugin.json`                  | Plugin manifest                                                                                                                                      |
+| `plugins/cc-concept/skills/ai-visibility/SKILL.md`               | Skill: Check whether AI answers name and cite the organization, find causes, plan own-page fixes and real mentions elsewhere                         |
 | `plugins/cc-concept/skills/audience-personas/SKILL.md`           | Skill: Develop audience personas or ICPs via interview or synthesis from customer data                                                               |
 | `plugins/cc-concept/skills/campaign-concept/SKILL.md`            | Skill: Build a campaign concept with upfront success metrics and hand it off to cc-content as brief.md                                               |
 | `plugins/cc-concept/skills/channel-advisor/SKILL.md`             | Skill: Recommend a RACE-sequenced channel mix for a goal, audience, and budget                                                                       |
@@ -51,9 +52,14 @@ Files the cc-concept and cc-content skills create in consumer projects (this plu
 | Keyword map               | `context/seo-keyword-map.md` + `.csv`   | Primary keyword per URL and market, redirects, cannibalization flags from `keyword-map`                                        |
 | Rank tracking set         | `context/seo-tracking-set.md` + `.csv`  | Budgeted tracked keywords with reasons and review cadence from `rank-tracking-set`                                             |
 | SEO opportunities         | `context/seo-opportunities.md` + `.csv` | Ranked fix list (striking distance, CTR gaps, audit by traffic), title/meta suggestions, before/after from `seo-opportunities` |
+| AI visibility             | `context/ai-visibility.md` + 2 `.csv`   | Questions per page, how AI answers name the organization, causes, offsite plan for real mentions from `ai-visibility`          |
 | Content strategy          | `context/content-strategy.md`           | Editorial framework, pillars, cadence from `editorial-strategy`; gates cc-content                                              |
 | Strategy plan             | `context/strategy-plan-<slug>.md`       | Saved step sequence and progress per goal from `strategy-orchestrator`; holds no strategy results                              |
 | Campaign brief / GTM plan | `context/brief.md` / `context/gtm.md`   | Campaign concept or launch plan from `campaign-concept` or `gtm-plan`                                                          |
+
+## Tests
+
+Run `node --test tests/ai-visibility/ai-visibility.test.mjs` from the repo root (Node 18+, no dependencies) after editing `ai-visibility`, `_shared/ai-visibility.md`, `_shared/seo-tooling.md`, or the lines about AI visibility in other skills. When the behavior changes, re-run the affected dry-run scenarios in `tests/ai-visibility/README.md`.
 
 ## Don't
 

@@ -25,7 +25,7 @@ The user can ask for one part; the rest is skipped and older results carry over:
 
 - **Questions only:** Steps 0–3, 7–9.
 - **Offsite plan only:** Steps 0–2, the markets from Step 3, then 6–9.
-- **Re-check or import of results:** Steps 0–2, then 4–9 with the existing question set.
+- **Re-check or import of results:** Steps 0–2, then 4–9 with the existing question set. Without one, run Step 3 first and take the questions from the results, offering to add more up to the usual number; the names and namesakes are needed for counting.
 
 ## Step 0: Recall learnings
 
@@ -42,7 +42,7 @@ Read the `## Context files` table in `CLAUDE.md`. Match these needs against the 
 - **Audience, competitive landscape, positioning** — who asks, who else is named
 - **Search Console or Bing Webmaster Tools exports**, AI reports included
 
-**Tooling.** This skill uses these capabilities, all optional: AI visibility, Domain metrics, SERP analysis. Detect them per `../_shared/seo-tooling.md` → Detection. Without an AI visibility tool, say once that answers can be checked by hand.
+**Tooling.** This skill uses these capabilities, all optional: AI visibility, Domain metrics (only a connected Search Console or Bing Webmaster Tools tool), SERP analysis. Detect them per `../_shared/seo-tooling.md` → Detection. Without an AI visibility tool, say once that answers can be checked by hand, unless the user already brings results.
 
 ## Step 2: Briefing check — gated needs
 
@@ -53,26 +53,27 @@ This skill gates on **one** need: **organization background**. If it's missing, 
 **Calibrate.** Ask only what Steps 0–2 don't answer, in one message, with a proposal for each:
 
 - **Markets.** Reuse them from `seo-research.md` or the keyword map.
-- **Platforms.** Two per market, the ones the audience most likely uses, with a short reason. Consider regional platforms where they matter (e.g. Naver in South Korea, Baidu in China, Yandex in Russia). Leave out platforms that aren't available in the market.
+- **Platforms.** Two per market, the ones the audience most likely uses, with a short reason; without a source for it, call it an assumption. Consider regional platforms where they matter (e.g. Naver in South Korea, Baidu in China, Yandex in Russia). Leave out platforms that aren't available in the market.
 - **Names.** Organization and product names with their spellings, former names, and other companies with the same name.
 - **Competitors.** Up to five per market.
-- **Way of checking.** By tool, by hand, or not now (see Step 4).
+- **Way of checking.** By tool, by hand now, by hand later, or not at all (see Step 4).
 
 **Collect questions.** Real wording first: the `### Questions` list in `seo-research.md`, People Also Ask, support and sales questions, Search Console's search groups, Bing's grounding queries. Then derive the rest from clusters, personas and the offer, and mark them as derived. Prompt volumes from tools only help with the order and are marked `estimate`.
 
-**Choose.** 12 questions per market, unless the user wants more: 9 unbranded, spread over `learn`, `compare` and `decide`, and 3 branded about facts people ask for (price, availability, suitability). Branded questions only test whether statements are right.
+**Choose.** 12 questions per market, unless the user wants more: 9 unbranded, spread over `learn`, `compare` and `decide`, and 3 branded about facts people ask for (price, availability, suitability). Branded questions only test whether statements are right; their stage is `decide`.
 
 - Write each question in the market's own language, the way people there ask. Never translate another market's set.
+- For a local offer, name the place in most `compare` and `decide` questions; nobody gets recommended for a whole country there.
 - Clusters with the verdict `skip` get no question.
-- Each question has one page that should answer it, if there is one. Judge `page_status` from the page's text; without access it is `not checked`.
+- Each question has one page that should answer it, if there is one. Judge `page_status` from the page's text; without access it is `not checked`, and the question doesn't count as one without a page.
 
 **Questions add to the keyword rules; they don't replace them.** A page keeps its one primary keyword and may answer several questions. For a question without a page, check in this order: can an existing page cover it, is it a topic for `/cc-concept:seo-research` with its contribution check, or does it need a planned row in `/cc-concept:keyword-map`? Never create one page per question.
 
-Show the set as a table per market and get a yes before anything is checked. Rows the user confirms become `approved`, edited ones `changed`.
+Show the set as a table per market and get a yes before anything is checked. Rows the user confirms become `approved`, edited ones `changed`. This yes also covers saving the question set.
 
 ## Step 4: Check
 
-Follow `checking.md` → By tool, By hand or No check, as agreed in Step 3. For a check by hand, name the number of answers before the user starts, and stop after handing over the rows and the instructions; the run continues when the results come back. Save the question set first, so the user can return in another session.
+Follow `checking.md` → By tool, By hand or No check, as agreed in Step 3. For a check by hand, name the number of answers before the user starts, and save the question set first, so the user can return in another session. Then hand over the rows and the instructions. If the user checks now, the run continues when the results come back. If they check later, go on with Steps 5–9 as for No check, and name the open check in the summary.
 
 Count per `checking.md` → Counting, and add the results as a new round to the checks file. Import Search Console's and Bing's AI reports as evidence for own pages only, per `../_shared/seo-tooling.md` → Data imports.
 
@@ -81,21 +82,21 @@ Count per `checking.md` → Counting, and add the results as a new round to the 
 1. **Status** per question and platform, per `checking.md` → Status.
 2. **Causes**, per `checking.md` → Causes. Without checked answers, name the possible obstacles on own pages instead.
 3. **Comparison** with an earlier round, if there is one, per `checking.md` → Re-check.
-4. **Top 5 next steps** across own pages and offsite, at most five, each with who does it and why. Access problems come first, then wrong statements, then questions close to a purchase or another conversion goal. Don't fill the list up.
+4. **Top 5 next steps** across own pages and offsite, at most five, each with who does it and why. Access problems come first, then wrong statements, then questions close to a purchase or another conversion goal. Don't fill the list up. Where something couldn't be looked at, the step is called a check, not a fix.
 
 ## Step 6: Offsite plan
 
 Build or update the plan per `offsite-plan.md`: first the sources that count in this market, then the occasions, then the match between them. Put what the user has to supply or decide into one message: market knowledge, missing occasions, clearance of confidential details.
 
-The first step of the plan is one source with one occasion that is ready, or nearly ready. Without an occasion, it is the work that creates one.
+The first step of the plan is the nearest one that can really be done: a source that needs no occasion, such as a correct listing, or one source with one occasion that is ready or nearly ready. If there is neither, it is the work that creates an occasion, and the sources are marked as for later.
 
 ## Step 7: Internal quality check
 
 **Non-negotiables** (all must pass; fix and re-check):
 
-- Both CSVs have the headers from `data-formats.md`; locked columns are unchanged; no older check row was changed.
+- The CSVs this run wrote have the headers from `data-formats.md`; locked columns are unchanged; no older check row was changed, except filling in `not checked` rows.
 - Every question is in its market's language, and every ID is unique.
-- Nothing missing is shown as 0, and every check row names its round, platform, date and method.
+- Nothing missing is shown as 0, and every check row names its round, platform, date and method; only rows still to be filled in have `not checked` as their date.
 - Shares are shown with their counts, and nothing is called a rank or a score.
 - Nothing from `../_shared/ai-visibility.md` → Not recommended is recommended, and no effect is promised.
 - No names of customers or private persons appear in the files.
@@ -139,11 +140,11 @@ Add once: the labels describe these answers; they aren't a statistical statement
 
 ## Step 9: Register output and log learnings
 
-Write the files. `context/ai-visibility.md` has these sections: `## Setup`, `## Findings`, `## Next steps`, `## Offsite plan`, `## Caveats`, `## Next check`, `## Change log`. The change summary shown before writing lists new and changed questions, the new round, changed findings, and changed sources and occasions.
+Write the files. `context/ai-visibility.md` has these sections: `## Setup`, `## Findings`, `## Next steps`, `## Offsite plan`, `## Caveats`, `## Next check`, `## Change log`; leave out sections no run has produced yet. The change summary shown before writing lists new and changed questions, the new round, changed findings, and changed sources and occasions.
 
-Suggest the next check in three months, or eight weeks after a larger change.
+Suggest the next check three months after the last one, or eight weeks after a larger change. If nothing has been checked yet, suggest the first check instead.
 
-If the `## Context files` table in `CLAUDE.md` has no row for it yet, add one; never a second row:
+If the `## Context files` table in `CLAUDE.md` has no row for it yet, add one; never a second row. Name only files that exist:
 
 ```markdown
 | AI visibility | `context/ai-visibility.md` | AI visibility: questions per page and market, how AI answers name and cite the organization, causes, next steps, offsite plan with sources and occasions for real mentions; data in `context/ai-visibility-questions.csv` and `context/ai-visibility-checks.csv` |

@@ -6,11 +6,11 @@ In `context/ai-visibility.md`, the plan is the section `## Offsite plan` with th
 
 ## Sources
 
-Which third parties matter in this market, at most 10 per market, ordered by how many questions cite them. Ties go to sources that name competitors but not the organization.
+Which third parties matter in this market, at most 10 per market, ordered by how many questions cite them. Without checked answers, sources the user names come first, then those found in several searches. Ties go to sources that name competitors but not the organization.
 
-| Source           | Type                                                                                                               | Cited for      | Names competitors          | Names us                 | Legitimate way in                                                 | What would earn it                          | Who    | Decision                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------ | -------------- | -------------------------- | ------------------------ | ----------------------------------------------------------------- | ------------------------------------------- | ------ | ------------------------------- |
-| [domain or page] | [trade media, association, directory, comparison or review site, community, video or podcast, encyclopedia, other] | [question IDs] | [names / no / not checked] | [yes / no / not checked] | [e.g. editorial contact, membership, listing form, guest article] | [the matching occasion, or what is missing] | [role] | [proposed / approved / dropped] |
+| Source           | Type                                                                                                               | Cited for                       | Names competitors          | Names us                 | Legitimate way in                                                 | What would earn it                                                               | Who    | Decision                        |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------- | -------------------------- | ------------------------ | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------ | ------------------------------- |
+| [domain or page] | [trade media, association, directory, comparison or review site, community, video or podcast, encyclopedia, other] | [question IDs, or "web search"] | [names / no / not checked] | [yes / no / not checked] | [e.g. editorial contact, membership, listing form, guest article] | [the matching occasion, what is missing, or "needs no occasion", e.g. a listing] | [role] | [proposed / approved / dropped] |
 
 - Take them from the cited pages in the checks file. Without checked answers, use the "candidates from web search, not from AI answers" and keep that label.
 - Ask once for the user's own knowledge: which media, associations, events and sites do customers in this market trust? Mark these as "named by the user".
@@ -23,13 +23,13 @@ Which third parties matter in this market, at most 10 per market, ordered by how
 
 What the organization has that others would report on, cite or recommend.
 
-| Occasion   | Basis                                     | Suits                          | News test               | Missing                                                 | Next step     | Decision                        |
-| ---------- | ----------------------------------------- | ------------------------------ | ----------------------- | ------------------------------------------------------- | ------------- | ------------------------------- |
-| [one line] | [context file, or "the user, YYYY-MM-DD"] | [sources from the table above] | [passed / own channels] | [figures, customer's permission, expert, pictures, ...] | [step — role] | [proposed / approved / dropped] |
+| Occasion   | Basis                                     | Suits                          | News test                                                    | Missing                                                 | Next step     | Decision                        |
+| ---------- | ----------------------------------------- | ------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------- | ------------- | ------------------------------- |
+| [one line] | [context file, or "the user, YYYY-MM-DD"] | [sources from the table above] | [passed / open: what is missing / own channels / not needed] | [figures, customer's permission, expert, pictures, ...] | [step — role] | [proposed / approved / dropped] |
 
 Look for occasions in the own contributions in `seo-research.md`, customer cases, own data, expert knowledge, partnerships, events and real news in the context files. Never invent one, and never make a small thing sound big.
 
-If nothing turns up, say so and ask up to three questions that could uncover something, for example:
+If nothing turns up that suits a third party, say so and ask up to three questions that could uncover something, for example:
 
 - Which question do customers ask you that nobody answers properly in public?
 - What do you know or count that others in your field don't?
@@ -41,13 +41,13 @@ If there is still nothing, write "No occasion at the moment" and name what would
 
 ## News test
 
-Every occasion answers three questions before it goes to others:
+For press work, trade articles and talks, every occasion answers three questions first. Listings, reviews and communities need facts, not news: there, the test is `not needed`.
 
 1. **What is new?** Something that wasn't known, possible or measured before. A new website or an anniversary usually isn't.
 2. **Why does it matter to this source's audience?** Not to the organization.
-3. **Who outside the organization can confirm it?** A customer, a partner, a researcher, published data.
+3. **Who outside the organization can confirm it?** A customer, a partner, a researcher. Own data counts when it is published with its method, so that others can check it.
 
-If one answer is missing, the occasion goes to own channels instead, with the reason. Don't drop it silently.
+If the third answer is missing but can be obtained, the test stays `open`, with what is missing. If the first or second one is missing, the occasion goes to own channels, with the reason. Don't drop it silently.
 
 ## Help per route
 

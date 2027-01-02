@@ -98,6 +98,8 @@ For each artifact you find, note its Summary column (the one-line description) �
 
 Using the engagement type from Step 2, consult `docs/research/strategy-orchestrator.md` § _Stage-by-Stage Necessity Matrix_ (the table listing engagement types and which stages are Y/O/N). Identify which stages are **Y** (required) and **O** (optional but often valuable).
 
+When the plan includes both, SEO research comes before the editorial strategy, because the strategy builds on its topics and verdicts.
+
 Brand voice is not a stage in that matrix. Add it yourself: it is **required** whenever content production is required, and it comes after positioning, after editorial strategy and SEO research when the plan includes them, and before the first `cc-content` drafting skill, because every drafting skill loads the voice guide.
 
 Site keyword architecture and Rank tracking are not stages in that matrix either. Add **Site keyword architecture** (`/cc-concept:keyword-map`) when the goal involves a new website, a relaunch or a site restructure, after SEO research when both are in the plan. Add **Rank tracking** (`/cc-concept:rank-tracking-set`) only when the user wants positions watched, after the keyword map. Add **SEO quick wins** (`/cc-concept:seo-opportunities`) when the goal is more organic traffic from an existing site that has search data, after the keyword map when both are in the plan.
@@ -114,8 +116,8 @@ For each **required** or **optional** stage, map it to the skill(s) that produce
 | **Competitive research**      | `/cc-concept:competitive-research`                                                                                                    | Produces `context/competitive-landscape.md`; required for positioning and GTM                                               |
 | **Positioning**               | `/cc-concept:positioning`                                                                                                             | Produces positioning statement and brand narrative; gates content strategy and campaign concept                             |
 | **Campaign/GTM planning**     | `/cc-concept:gtm-plan` (for product launch, market expansion, brand reposition) or `/cc-concept:campaign-concept` (for campaign push) | GTM produces a phased launch plan; campaign-concept produces a brief for cc-content                                         |
-| **Content strategy**          | `/cc-concept:editorial-strategy`                                                                                                      | Produces editorial framework (pillars, topics, cadence); gates all cc-content creation skills                               |
 | **SEO/keyword research**      | `/cc-concept:seo-research`                                                                                                            | Optional but often feeds content strategy; produces validated topic clusters                                                |
+| **Content strategy**          | `/cc-concept:editorial-strategy`                                                                                                      | Produces editorial framework (pillars, topics, cadence); gates all cc-content creation skills                               |
 | **Site keyword architecture** | `/cc-concept:keyword-map`                                                                                                             | Optional; required for relaunches and new sites. Maps one primary keyword per URL, plans redirects; runs after SEO research |
 | **Rank tracking**             | `/cc-concept:rank-tracking-set`                                                                                                       | Optional; only when positions will be watched. Selects a budgeted tracking list; runs after the keyword map                 |
 | **SEO quick wins**            | `/cc-concept:seo-opportunities`                                                                                                       | Optional; existing sites with search data. Ranks fixes into a top 5 with a skip list; runs after the keyword map            |
@@ -137,7 +139,7 @@ For each required stage, check whether an artifact from Step 3 passes the skip t
 - **SEO/keyword research:** Skip if keyword-validated topic clusters already exist and are recent; consider a refresh if the market is shifting.
 - **Site keyword architecture:** Skip if a keyword map exists, covers the current page structure, and most rows are `approved`; redo before a relaunch or a large structure change.
 - **Rank tracking:** Skip if a tracking set exists and its next review date hasn't passed.
-- **SEO quick wins:** Skip if `seo-opportunities.md` exists and its next run date hasn't passed.
+- **SEO quick wins:** Skip if `seo-opportunities.md` exists with a top 5 (a file with only a directory diagnosis doesn't count) and its next run date hasn't passed.
 - **Brand voice:** Skip if a voice guide is registered for the language and text types the plan needs. For a brand repositioning, or when the positioning was just changed, recommend refining the existing guide instead of skipping it.
 
 ---
@@ -166,9 +168,9 @@ Goal: Launch a new software product to SMBs
 
 4. /cc-concept:gtm-plan — Required for new product: structure launch phases, milestones, and go/no-go criteria. (Not skipped: no GTM plan on file.)
 
-5. /cc-concept:editorial-strategy — Required for new product: define content pillars and cadence that support launch messaging. (Not skipped: no content strategy on file.)
+5. /cc-concept:seo-research — Optional for launch: validated topics for the editorial strategy, sorted by what the team can add itself; better organic discoverability after launch. (Recommended but not required.)
 
-6. /cc-concept:seo-research — Optional for launch: keyword research will validate pillar topics and improve organic discoverability post-launch. (Recommended but not required.)
+6. /cc-concept:editorial-strategy — Required for new product: define content pillars and cadence that support launch messaging. (Not skipped: no content strategy on file.)
 
 7. /cc-content:brand-voice — Required before drafting: build the voice guide from the new positioning and personas, so every launch piece sounds the same. (Not skipped: no voice guide on file.)
 

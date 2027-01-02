@@ -32,6 +32,8 @@ Note silently if present (do not ask about): current marketing channels, budget,
 prior strategy performance review (`strategy-performance-review` output) if registered —
 factor validated/invalidated channel bets into the recommendation.
 
+If AI visibility results with an offsite plan are registered, use its `### Occasions` and `### Sources` for earned media: take only rows that aren't `dropped`, keep the user's decisions, and never present a mention as guaranteed.
+
 ## Step 2: Gating — Three-State Model
 
 This skill gates on **exactly two** needs: **business goals** and **target audience**.

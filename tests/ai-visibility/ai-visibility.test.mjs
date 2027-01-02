@@ -118,3 +118,23 @@ test("offsite plan keeps mentions real", () => {
     assert.ok(text.includes(`**${route}**`), route);
   assert.ok(read("ai-visibility/SKILL.md").includes("## Step 6: Offsite plan"));
 });
+
+test("existing skills are connected", () => {
+  assert.match(read("seo-research/SKILL.md"), /^### Questions$/m);
+  assert.match(read("seo-opportunities/SKILL.md"), /`note` says "AI answer"/);
+  for (const skill of [
+    "keyword-map",
+    "editorial-strategy",
+    "competitive-research",
+    "channel-advisor",
+    "gtm-plan",
+    "campaign-concept",
+    "strategy-orchestrator",
+    "marketing-advisor",
+  ])
+    assert.match(
+      read(`${skill}/SKILL.md`),
+      /AI visibility|ai-visibility/,
+      skill,
+    );
+});

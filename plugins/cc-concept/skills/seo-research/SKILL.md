@@ -182,6 +182,12 @@ Give each verdict a short reason. High volume never overrules `skip`. When a `sk
 
 **Tool instead of text.** When searchers want to calculate, compare or look something up, add a format hint to the reason: a calculator, a comparison tool or a searchable list.
 
+Proceed to Step 4e.
+
+## Step 4e: Keep the questions
+
+Keep the real questions found on the way (question variants from the Keyword data tool, People Also Ask, forums, support and sales) per cluster, at most 10 each, for `/cc-concept:ai-visibility` and for writers. Write them word for word, without names or other personal details, and name the kind of source: `People Also Ask`, `tool`, `forum`, `support`, `sales`. Never invent one. If none turned up, leave the section out.
+
 Proceed to Step 5.
 
 ## Step 5: Internal quality check
@@ -229,6 +235,12 @@ Present the output in a single delimited block. Leave out sections the run didn'
 
 [Count per verdict. For skip: "Name a topic to bring it back."]
 
+### Questions
+
+| Market | Pillar Topic | Question | Source |
+| --- | --- | --- | --- |
+| [de-DE] | [Pillar keyword] | [word for word] | [People Also Ask / tool / forum / support / sales] |
+
 ### Conversion targets
 
 | Market | Keyword | Goal action | Intent verdict | Note |
@@ -251,7 +263,7 @@ Present the output in a single delimited block. Leave out sections the run didn'
 
 Write the document to `context/seo-research.md` by convention, as a living context file per `../_shared/skill-contract.md` → Living context files. The change summary shown before writing lists added, changed and removed clusters, conversion targets and term decisions, every changed verdict, and the own contributions as they will be written. In term-variant mode, write only decided terms; if no term was decided this session, write nothing. If only Step 4c ran, a term was decided and no `seo-research.md` exists yet, create it with only the `## Term decisions` section.
 
-**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted. Contribution verdicts carry over with their cluster; clusters without one count as `not checked`. If a cluster was renamed, merged or split so that it answers a different question, judge it anew, even if the old verdict was the user's choice, drop the old volume and difficulty unless they were measured for the new pillar keyword, and say so. The verdict of a removed cluster goes with it.
+**Partial re-runs.** Clusters, conversion targets and term decisions this run didn't touch carry over unchanged, keeping their original source and retrieval date; only what this run researched is replaced. Rows from files written before this rule get `not checked` for the missing market or provenance fields; don't re-research them unprompted. Contribution verdicts carry over with their cluster; clusters without one count as `not checked`. If a cluster was renamed, merged or split so that it answers a different question, judge it anew, even if the old verdict was the user's choice, drop the old volume and difficulty unless they were measured for the new pillar keyword, and say so. The verdict of a removed cluster goes with it. Collected questions carry over with their cluster too.
 
 **Which file.** If Step 1 found siblings and the user picked one as current, write to that file instead of `context/seo-research.md`. Then offer to re-point the Context-files row to it and to retire the rows of the other files, so downstream skills load the current one.
 

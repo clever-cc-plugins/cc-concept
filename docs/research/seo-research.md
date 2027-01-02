@@ -841,6 +841,8 @@ In comparison and vendor analysis content, brands should apply the "honesty prin
 
 ### **Optimizing for LLMs and AI Answer Engines**
 
+> **Note (2027-01-02):** Later research qualifies the figures in this section. The 30–40 % uplift comes from a lab test with an old model, and the citation shares vary widely by platform, period and study. Use `plugins/cc-concept/skills/_shared/ai-visibility.md` instead.
+
 The rise of AI search platforms, including ChatGPT, Perplexity, and Google's AI Overviews, has changed how users discover information online23. To maintain visibility across these platforms, content must be structured specifically for AI retrieval systems23.
 
 * **Original Data and Concrete Statistics:** Research from Princeton University and IIT Delhi found that content featuring original statistics and concrete data achieves 30-40% higher visibility in LLM responses46.  

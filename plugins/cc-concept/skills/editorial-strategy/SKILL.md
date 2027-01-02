@@ -28,6 +28,8 @@ the **Summary** column semantically — never against a label or filename:
 
 Note silently if present, never ask about: brand voice, existing content inventory, competitive landscape, SEO research (`seo-research` output: keyword-validated topic clusters, search volume, conversion targets, term decisions), and a prior strategy performance review (`strategy-performance-review` output) if registered — factor validated/invalidated pillar bets into the strategy. If SEO research is loaded, build each pillar's topic clusters from its keyword-validated topic clusters where they fit the pillar, prefer clusters marked `realistic`, and use its term decisions for naming.
 
+**AI visibility.** If AI visibility results are registered, offer questions without a page, except `dropped` ones, as topics, grouped under the cluster they belong to. The contribution verdicts below decide: no topic from a `skip` cluster, and `open` ones become research tasks. Questions without a cluster are named as candidates for `/cc-concept:seo-research`. Occasions from the offsite plan may become topics when the user wants to use them on own channels.
+
 **Contribution verdicts.** SEO research may hold a `### Contribution check` table with a verdict per cluster. Follow it and don't judge the topics again:
 
 - Build topic clusters only from clusters marked `go` or `not applicable`, including `go (user's choice)`. Clusters without a verdict count as `not checked` and stay usable; don't present them as checked, and mention in one line that `/cc-concept:seo-research` can judge them.

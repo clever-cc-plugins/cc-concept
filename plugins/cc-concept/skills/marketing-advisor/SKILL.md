@@ -41,6 +41,7 @@ Before answering, check whether the question falls squarely within a more specif
 - `keyword-map` — which page targets which keyword, overlapping pages (cannibalization), or relaunch redirects
 - `rank-tracking-set` — which keywords to track, or a rank-tracking budget
 - `seo-opportunities` — what to fix first on an existing site from its search data: pages close to page one, low click-through rates, site audit priorities, which section lost search traffic, or whether a past SEO fix worked
+- `ai-visibility` — whether ChatGPT, AI Overviews or other AI answers name and recommend the organization, wrong statements there, or how to earn mentions that AI answers pick up
 - `strategy-performance-review` — whether a positioning, channel, content-strategy, GTM, or campaign bet played out against the numbers
 - `content-ideation` — content angle/inspiration questions (only if available in the current session's toolset)
 - `long-tail-copy` — drafting a specific piece of content (only if available in the current session's toolset)

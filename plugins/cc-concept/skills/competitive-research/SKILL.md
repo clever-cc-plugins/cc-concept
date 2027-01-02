@@ -108,6 +108,7 @@ competitive-content teardown structure). The framework covers:
 - Social presence (platforms, follower counts, posting frequency, engagement rate)
 - Backlink/referring-domain profile
 - Earned media / press mentions
+- Presence in AI answers: only when AI visibility results are registered; take the counts and the cited third-party pages from there, and don't test it yourself
 
 **F. Conversion architecture**
 

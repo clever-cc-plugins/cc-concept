@@ -1,6 +1,6 @@
 # AI visibility (GEO) for cc-concept and cc-content: design
 
-_Draft 2027-01-02. Covers both plugins. Based on the five reports in `docs/research/research-results-geo-aio-by-*.md`._
+_Approved 2027-01-02. Covers both plugins. Based on the five reports in `docs/research/research-results-geo-aio-by-*.md`._
 
 ## Why
 

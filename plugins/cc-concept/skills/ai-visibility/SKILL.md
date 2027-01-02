@@ -70,6 +70,19 @@ This skill gates on **one** need: **organization background**. If it's missing, 
 
 Show the set as a table per market and get a yes before anything is checked. Rows the user confirms become `approved`, edited ones `changed`.
 
+## Step 4: Check
+
+Follow `checking.md` → By tool, By hand or No check, as agreed in Step 3. For a check by hand, name the number of answers before the user starts, and stop after handing over the rows and the instructions; the run continues when the results come back. Save the question set first, so the user can return in another session.
+
+Count per `checking.md` → Counting, and add the results as a new round to the checks file. Import Search Console's and Bing's AI reports as evidence for own pages only, per `../_shared/seo-tooling.md` → Data imports.
+
+## Step 5: Findings and next steps
+
+1. **Status** per question and platform, per `checking.md` → Status.
+2. **Causes**, per `checking.md` → Causes. Without checked answers, name the possible obstacles on own pages instead.
+3. **Comparison** with an earlier round, if there is one, per `checking.md` → Re-check.
+4. **Top 5 next steps** across own pages and offsite, at most five, each with who does it and why. Access problems come first, then wrong statements, then questions close to a purchase or another conversion goal. Don't fill the list up.
+
 ## Step 7: Internal quality check
 
 **Non-negotiables** (all must pass; fix and re-check):
